@@ -1,9 +1,9 @@
 {
   "algorithm": "web-renderer-paper-frontmatter-v1",
-  "binding_sha256": "3e70ebc0c97911717393012c39a5b2e1092994d7ec23b644203632bf7db1ceef",
+  "binding_sha256": "0c03c15281c3e2270251dd32e9d8e317b53424c0da1afb9c8ff2ca7a8e1b5bc3",
   "combined_path": "output/web/_combined_manuscript.md",
-  "combined_sha256": "b50b5bb5d20f56131e2c08e3b4e14346bcc3f3a4a835cb85261ef01a19911a81",
-  "combined_size_bytes": 200824,
+  "combined_sha256": "34787a11b7bef319ac93c6c301779e1c9116e7b83920ee065854cc2463aa6390",
+  "combined_size_bytes": 200742,
   "input_root_kind": "hydrated",
   "ordered_inputs": [
     {
@@ -21,8 +21,8 @@
     {
       "ordinal": 3,
       "path": "output/manuscript/00_abstract.md",
-      "sha256": "d555db2f2e86356c7a7274079727ed47a54e7cea0a508864b8303d39cbd91356",
-      "size_bytes": 1942
+      "sha256": "711e7f0ee78b4a68b421a9249783d4bae269f43388c74757cf8ebf6c7214c50d",
+      "size_bytes": 2259
     },
     {
       "ordinal": 4,
@@ -81,8 +81,8 @@
     {
       "ordinal": 13,
       "path": "output/manuscript/10_reproducibility.md",
-      "sha256": "dc232c28c46febf4e9bd7717328593be09352a86583e2c3208caa6cf1f6410c2",
-      "size_bytes": 11104
+      "sha256": "cc3d0fbb608295fd9313f877112a96947eedd5b4cda4ee2192b43513895a2834",
+      "size_bytes": 11040
     },
     {
       "ordinal": 14,
@@ -93,8 +93,8 @@
     {
       "ordinal": 15,
       "path": "output/manuscript/12_gnn_supplement.md",
-      "sha256": "65e7ff230091b9b07c1aad322322d38fbb06f4097744c54a6b6ec999293eae77",
-      "size_bytes": 12597
+      "sha256": "9254ce1e38615772db354a6c04e453a06fe837c9fa9939f37c2425d4a3323167",
+      "size_bytes": 12262
     },
     {
       "ordinal": 16,
@@ -103,7 +103,7 @@
       "size_bytes": 30
     }
   ],
-  "ordered_inputs_sha256": "c0cb6d3120137f4bad74056abc42b06ff3e6e0123de4603506bc88199a7b56d9",
+  "ordered_inputs_sha256": "0ccebe51c81cc4f40eedb2de55eddc05e997638d0071b577be7cad2654229ed7",
   "project": "working/active_cardference",
   "schema_version": "template-manuscript-composition-v1"
 }

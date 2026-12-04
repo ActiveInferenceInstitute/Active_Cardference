@@ -4,12 +4,12 @@
       "exists": true,
       "file_count": 1,
       "size_mb": "7.99",
-      "total_size_bytes": 8376306,
+      "total_size_bytes": 8377135,
       "largest_files": [
         {
           "name": "active_cardference_combined.pdf",
           "size_mb": "7.99",
-          "size_bytes": 8376306,
+          "size_bytes": 8377135,
           "path": "pdf/active_cardference_combined.pdf"
         }
       ],
@@ -21,7 +21,7 @@
       "exists": true,
       "file_count": 273,
       "size_mb": "23.90",
-      "total_size_bytes": 25065486,
+      "total_size_bytes": 25065742,
       "largest_files": [
         {
           "name": "source-web-fonts.js",
@@ -125,7 +125,7 @@
       "exists": true,
       "file_count": 4,
       "size_mb": "0.08",
-      "total_size_bytes": 81578,
+      "total_size_bytes": 81023,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -203,12 +203,12 @@
       "exists": true,
       "file_count": 1,
       "size_mb": "7.99",
-      "total_size_bytes": 8376306,
+      "total_size_bytes": 8377135,
       "largest_files": [
         {
           "name": "active_cardference_combined.pdf",
           "size_mb": "7.99",
-          "size_bytes": 8376306,
+          "size_bytes": 8377135,
           "path": "active_cardference_combined.pdf"
         }
       ],
@@ -218,19 +218,19 @@
     }
   },
   "total_files": 322,
-  "total_size_mb": 55.74199104309082,
+  "total_size_mb": 55.743287086486816,
   "largest_files": [
     {
       "name": "active_cardference_combined.pdf",
       "size_mb": "7.99",
-      "size_bytes": 8376306,
+      "size_bytes": 8377135,
       "category": "root",
       "path": "active_cardference_combined.pdf"
     },
     {
       "name": "active_cardference_combined.pdf",
       "size_mb": "7.99",
-      "size_bytes": 8376306,
+      "size_bytes": 8377135,
       "category": "pdf",
       "path": "pdf/active_cardference_combined.pdf"
     },
@@ -293,13 +293,13 @@
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 7.98826789855957,
-    "web": 23.90431022644043,
+    "pdf": 7.989058494567871,
+    "web": 23.90455436706543,
     "figures": 8.374832153320312,
     "data": 0.004942893981933594,
-    "reports": 0.07779884338378906,
+    "reports": 0.0772695541381836,
     "benchmarks": 7.403571128845215,
-    "root": 7.98826789855957
+    "root": 7.989058494567871
   },
   "inventory_mode": "stable-local-output-v1",
   "inventory_scope": "stage5-delivery-mirror",

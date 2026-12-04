@@ -1,0 +1,28 @@
+{
+  "project_name": "working/active_cardference",
+  "total_events": 2,
+  "errors": 0,
+  "warnings": 2,
+  "events": [
+    {
+      "severity": "WARNING",
+      "category": "MARKDOWN_LINK",
+      "message": "Bare URL found: 'https://doi.org/10.5281/zenodo.24837982>'",
+      "code": "MARKDOWN.LINK_BARE_URL",
+      "file_path": "projects/working/active_cardference/manuscript/00_abstract.md",
+      "line_number": null,
+      "fix_suggestion": "Wrap the URL in a Markdown link with informative text: [link text](url)",
+      "context": {}
+    },
+    {
+      "severity": "WARNING",
+      "category": "MARKDOWN_LINK",
+      "message": "Bare URL found: 'https://github.com/ActiveInferenceInstitute/Active_Cardference>'",
+      "code": "MARKDOWN.LINK_BARE_URL",
+      "file_path": "projects/working/active_cardference/manuscript/00_abstract.md",
+      "line_number": null,
+      "fix_suggestion": "Wrap the URL in a Markdown link with informative text: [link text](url)",
+      "context": {}
+    }
+  ]
+}

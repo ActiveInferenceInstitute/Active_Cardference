@@ -166,14 +166,14 @@
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <4edea2b4edfdd4025aa8389805b8be54> <4edea2b4edfdd4025aa8389805b8be54> ]}
+\special{pdf:trailerid [ <1159181772c5b06eb0191f1364bb2a00> <1159181772c5b06eb0191f1364bb2a00> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <4edea2b4edfdd4025aa8389805b8be54> <4edea2b4edfdd4025aa8389805b8be54> ]}
+\pdftrailer{/ID [ <1159181772c5b06eb0191f1364bb2a00> <1159181772c5b06eb0191f1364bb2a00> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <4edea2b4edfdd4025aa8389805b8be54> <4edea2b4edfdd4025aa8389805b8be54> ]}
+\pdfvariable trailerid {[ <1159181772c5b06eb0191f1364bb2a00> <1159181772c5b06eb0191f1364bb2a00> ]}
 \fi
 
 \title{Active Inference at the Card Table}
@@ -224,7 +224,7 @@
 {\small\sffamily Active Inference Institute\par}
 {\small\sffamily\href{https://orcid.org/0000-0001-6232-9096}{ORCID: 0000-0001-6232-9096}\par}
 \vspace{0.08em}
-{\small\sffamily DOI: forthcoming (Zenodo deposit pending)\par}
+{\small\sffamily DOI: \href{https://doi.org/10.5281/zenodo.24837982}{10.5281/zenodo.24837982}\par}
 \vspace{0.35em}
 \makeatletter
 {\@date\par}
@@ -335,6 +335,14 @@ roster, and deals that produced it.
 \textbf{Keywords} active inference, card games, expected free energy,
 imperfect information, Generalized Notation Notation, reproducible
 benchmarking
+
+\textbf{Suggested citation.} Friedman, D. A. (2026). \emph{Active
+Inference at the Card Table: Generalized Notation Notation Models, Game
+Replay, and Matched-Deal Experiments} (Preprint v1). Zenodo.
+\url{https://doi.org/10.5281/zenodo.24837982}
+
+GitHub repository:
+\url{https://github.com/ActiveInferenceInstitute/Active_Cardference}
 
 \section{Why card play tests inference from private
 observations}\label{introduction}
@@ -4067,7 +4075,7 @@ source revision, shard pairs, and merged ordered evidence. Follow its
 verification commands to rebuild the manuscript receipt from those
 shards and compare the receipt and merged blocks with the archived
 files.
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/af72a663439ab747a2866416594b3ea879e784c5/output/benchmarks/learning-study-cee4b482}{Learning
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/paper-v1/output/benchmarks/learning-study-cee4b482}{Learning
 study archive}.
 
 The archive-only diagnostic checks a narrower question using the
@@ -4092,7 +4100,7 @@ values, and digests. The tensor plate prints every entry with rounded
 decimal labels. The exported JSON preserves the declared values and is
 bound by the figure receipt. The model-tensor atlas displays separately
 derived probability slices from the analytical Kuhn probe.
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/af72a663439ab747a2866416594b3ea879e784c5/output/\%66igures/kuhn_play_tensors.json}{Full-precision
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/output/\%66igures/kuhn_play_tensors.json}{Full-precision
 Kuhn play tensors}.
 
 The hydration check verifies numeric substitutions against the digests
@@ -4160,16 +4168,16 @@ declared dependencies, and uses an engine-projected view of the acting
 seat \citep{smekal2023gnn, dacosta2020discrete}.
 
 The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/kuhn_play.gnn.md}{Kuhn
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/kuhn_play.gnn.md}{Kuhn
 play document} supplies every array in the tensor reference
 fig.~\ref{fig:kuhn-model-reference}.
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/draw5_play.gnn.md}{Five-card
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/draw5_play.gnn.md}{Five-card
 Draw} uses the same schema and encodes each legal replacement mask
 through the cards it retains.
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/hanabi_play.gnn.md}{Hanabi}
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/hanabi_play.gnn.md}{Hanabi}
 encodes clues and card moves with the evidence visible to the acting
 seat. The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/README.md}{shipped
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/README.md}{shipped
 model catalog} lists the corresponding documents for the other games.
 These profiles score the legal moves exposed by the rule engine. War's
 automatic path has no player decision.
@@ -4232,9 +4240,10 @@ the move actually committed. The agent uses each eligible control to
 forecast observations, combines expected log preference with the
 predicted information gain about its model states, and ranks moves using
 that score and the policy prior. The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/output/\%66igures/kuhn_play_tensors.json}{full-precision
-tensor data} and the recorded inference example show the same declared
-model fig.~\ref{fig:inference-atlas}, sec.~\ref{sec:active-inference}.
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/output/\%66igures/kuhn_play_tensors.json}{full-precision
+tensor data for this edition} and the recorded inference example show
+the same declared model fig.~\ref{fig:inference-atlas},
+sec.~\ref{sec:active-inference}.
 
 \begin{figure}
 \centering
@@ -4377,16 +4386,16 @@ The analytical documents declare model structure and derivation
 settings. Entries such as
 \breaktt{cards:A\_source=derived(shoe=eight\_deck)} in the Baccarat
 document describe how its binding obtains the numeric arrays. The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/specs/kuhn_aif_p1.gnn.md}{Kuhn
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/specs/kuhn_aif_p1.gnn.md}{Kuhn
 probe} starts from the first seat, represents opponent rank and a coarse
 betting node, and uses a specified opponent policy. The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/leduc_aif_p1.gnn.md}{Leduc
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/leduc_aif_p1.gnn.md}{Leduc
 probe} models the betting and board-reveal sequence under its rank and
 opponent abstractions. The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/blackjack_aif_p1.gnn.md}{Blackjack
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/blackjack_aif_p1.gnn.md}{Blackjack
 probe} derives hit and stand consequences under its dealer and shoe
 assumptions. The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/baccarat_aif_p1.gnn.md}{Baccarat
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/baccarat_aif_p1.gnn.md}{Baccarat
 probe} enumerates coup outcome probabilities under the specified finite
 shoe and maps outcomes to wager settlement. These models provide
 distinct analytic checks and examples for inspection
@@ -4415,11 +4424,11 @@ commands exercise backend equivalence and upstream conformance.
 \end{Shaded}
 
 For the shipped play profiles, the
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/validation/golden/model_inference_audit.json}{trajectory
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/validation/golden/model_inference_audit.json}{trajectory
 audit} independently enumerates model states, checks propagated priors
 and policy arithmetic, and checks the correspondence between modeled
 controls and enabled engine moves. The
-\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/e92bb3ee812398c714a9b11f0e403de270003b98/output/benchmarks/learning-study-cee4b482}{learning
+\href{https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/paper-v1/output/benchmarks/learning-study-cee4b482}{learning
 archive} separately records the frozen evaluation, source identities,
 training checkpoints, and ordered payoffs. The archived experiments used
 the local reader and NumPy. These checks establish the calculations on

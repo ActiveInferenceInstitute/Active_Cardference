@@ -5,20 +5,20 @@
       "sha256": "eab9219d75c91feed19060a1cfc634dc0130050426a887c54456c638c7d32bf7"
     },
     "output/pdf/active_cardference_combined.pdf": {
-      "bytes": 8376306,
-      "sha256": "a0a1873611bce4377893ed25b5cc7a452999ddf938c66b5d0c254c2e94fff404"
+      "bytes": 8377135,
+      "sha256": "c815b934055f5e3ac1f2e980f431149da0faa4c57063dddec31362981a9fa737"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 67647,
-      "sha256": "da2436d5bb411815305c96085c531a453a358e0ee7bf31cebc4d94a65c5ba993"
+      "sha256": "ae2362c932230103c003b40a0afba65d1fa946cf71dea7277519b6208ceb1826"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 6568,
-      "sha256": "1531b3b07d12454c1e050844dfde23a676148326298f4ed998a9aa65cd7d636b"
+      "sha256": "ed54ddfd3ab9266b808de5ebecb9c01fa009ad641cd6764d682b8ce007e1df7f"
     },
     "output/web/index.html": {
-      "bytes": 344861,
-      "sha256": "834648e491f678b85888f9ef09a0c49a5f3f3e356e0e2d3283c8a66933de61cd"
+      "bytes": 345098,
+      "sha256": "dc18526211f80ac8cb9ab0baafde7de92aa1b4b5940ba0fc3c55094843f82898"
     }
   },
   "manuscript_date": "2026-12-03",
@@ -27,17 +27,17 @@
     "commits_since": 0,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "d8dffe06354853362e6cfc2c3af72f0216341256ca9fbd5ad0161f56f4b3b36b",
-    "previous_source_commit": "6c0b3ff132bb339eb15f23b3e6f39f3740d4c8c4"
+    "previous_receipt_sha256": "2f42c82fc623e1bae7dad402f842028e90bbe0d10391dde42c9d35e9ad0d8121",
+    "previous_source_commit": "b0d728a3de3af8577196f1366b57dc59cd4d0359"
   },
   "project": "working/active_cardference",
-  "receipt_sha256": "1531b3b07d12454c1e050844dfde23a676148326298f4ed998a9aa65cd7d636b",
+  "receipt_sha256": "ed54ddfd3ab9266b808de5ebecb9c01fa009ad641cd6764d682b8ce007e1df7f",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "6c0b3ff132bb339eb15f23b3e6f39f3740d4c8c4",
-  "source_commit_subject": "Keep the local Cardference gate instructions authoritative",
-  "source_commit_time_utc": "2026-12-04T00:02:19Z",
-  "source_date_epoch": "1796342539",
-  "source_tree": "460c3a70afa9ba75abec275bc85e3bea9dfcfb62",
+  "source_commit": "b0d728a3de3af8577196f1366b57dc59cd4d0359",
+  "source_commit_subject": "Record Linux Cardference gate metrics",
+  "source_commit_time_utc": "2026-12-04T16:50:45Z",
+  "source_date_epoch": "1796403045",
+  "source_tree": "130efbbc51964f8f688b6cd41e1bc31100ce5526",
   "stages": [
     "render",
     "validate",
