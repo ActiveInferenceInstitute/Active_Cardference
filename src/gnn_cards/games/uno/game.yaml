@@ -1,0 +1,10 @@
+game: uno
+label: UNO
+variant: classic 108-card single round
+deck: uno108
+players: 2
+players_min: 2
+players_max: 4
+phases: deal, play, after_draw, settle
+hooks: hooks.py
+turn_limit: 400

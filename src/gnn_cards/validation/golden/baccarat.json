@@ -1,0 +1,301 @@
+{
+  "record": "baccarat-exact-edges",
+  "spec": "handoff \u00a711.5 (fixed-rule baccarat; exact edges by enumeration)",
+  "game": "baccarat",
+  "deck": "repeat(french52,8)",
+  "method": "exact enumeration over the ten value classes, no Monte Carlo",
+  "generated_by": "PYTHONPATH=src .venv/bin/python -m gnn_cards.validation.baccarat_golden --seed 20261102 --deals 24",
+  "root_seed": 20261102,
+  "bit_generator": "PCG64DXSM",
+  "rules": {
+    "decks": 8,
+    "banker_commission": 0.05,
+    "tie_payout": 8.0,
+    "player_draws_through": 5,
+    "banker_draws_through": 5,
+    "natural_total": 8,
+    "bets": [
+      "banker",
+      "player",
+      "tie"
+    ],
+    "shoe_instances": 416,
+    "value_counts": {
+      "0": 128,
+      "1": 32,
+      "2": 32,
+      "3": 32,
+      "4": 32,
+      "5": 32,
+      "6": 32,
+      "7": 32,
+      "8": 32,
+      "9": 32
+    }
+  },
+  "enumeration": {
+    "value_classes": 10,
+    "opening_sequences": 10000,
+    "rounded_to": 12,
+    "probabilities": {
+      "player": 0.446246609343,
+      "banker": 0.458597422632,
+      "tie": 0.095155968024
+    },
+    "edges": {
+      "banker": 0.010579057842,
+      "player": 0.012350813289,
+      "tie": 0.143596287787
+    },
+    "targets": {
+      "banker": 0.0106,
+      "player": 0.0124,
+      "tie": 0.144
+    },
+    "tableau": {
+      "0": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "1": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "2": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "3": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true
+      ],
+      "4": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "5": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false
+      ],
+      "6": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "7": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "8": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "9": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  "analyzer": {
+    "source": "gnn_cards.eval.baccarat_exact",
+    "probabilities": {
+      "player": 0.44624660934317073,
+      "banker": 0.4585974226322891,
+      "tie": 0.09515596802363396
+    },
+    "edges": {
+      "banker": 0.010579057842496131,
+      "player": 0.012350813289118356,
+      "tie": 0.14359628778729427
+    },
+    "max_probability_difference": 0.0,
+    "max_edge_difference": 0.0,
+    "tableau_cells": 100,
+    "tableau_differences": 0
+  },
+  "engine_check": {
+    "deals": 24,
+    "bets": [
+      "banker",
+      "tie"
+    ],
+    "agree": true,
+    "mismatches": [],
+    "outcomes": {
+      "player": 13,
+      "banker": 10,
+      "tie": 1
+    },
+    "card_counts": {
+      "5": 7,
+      "4": 10,
+      "6": 7
+    },
+    "digest": "c437d2e3c58bbfffa8ea40a015d7e4e4914d22beb49d311a6e426daa28ad37dc"
+  },
+  "checks": {
+    "acceptance": [
+      {
+        "rule": "the exact probabilities sum to one",
+        "observed": 0.9999999999990938,
+        "passed": true
+      },
+      {
+        "rule": "the banker edge matches handoff \u00a711.5's target to tolerance 0.0001",
+        "observed": 0.010579057842496131,
+        "target": 0.0106,
+        "passed": true
+      },
+      {
+        "rule": "the player edge matches handoff \u00a711.5's target to tolerance 0.0001",
+        "observed": 0.012350813289118356,
+        "target": 0.0124,
+        "passed": true
+      },
+      {
+        "rule": "the tie edge matches handoff \u00a711.5's target to tolerance 0.0005",
+        "observed": 0.14359628778729427,
+        "target": 0.144,
+        "passed": true
+      },
+      {
+        "rule": "the rules-driven enumeration equals the independent analyzer to 1e-12",
+        "observed": 0.0,
+        "passed": true
+      },
+      {
+        "rule": "every banker tableau cell equals the analyzer's",
+        "observed": 0,
+        "passed": true
+      },
+      {
+        "rule": "the engine path and the rule core agree on every deal, settlement indices included",
+        "observed": true,
+        "passed": true
+      }
+    ]
+  },
+  "example": {
+    "deal_order": [
+      {
+        "rank": "4",
+        "suit": "c"
+      },
+      {
+        "rank": "2",
+        "suit": "d"
+      },
+      {
+        "rank": "4",
+        "suit": "h"
+      },
+      {
+        "rank": "3",
+        "suit": "s"
+      }
+    ],
+    "player_total": 8,
+    "banker_total": 5,
+    "natural": true,
+    "outcome": "player",
+    "cards_used": 4,
+    "settlement": {
+      "banker": 1,
+      "player": 4,
+      "tie": 1
+    },
+    "payouts": {
+      "banker": -1.0,
+      "player": 1.0,
+      "tie": -1.0
+    }
+  },
+  "references": [
+    "Handoff \u00a711.5 (baccarat: fixed rules, exact edges to four decimals by enumeration)",
+    "The eight-deck Punto Banco tableau as published (banker draws on 0..2 always, and against the player's third card as tabled)"
+  ],
+  "notes": [
+    "The numbers are enumerated, not sampled: every ordered opening sequence of card values is weighted by its exact falling-factorial probability, and the third cards follow the tableau. Nothing here depends on a seed; the seed is recorded for the engine receipt only.",
+    "The tie edge is checked at 5e-4 because \u00a711.5 publishes it to one decimal (14.4 %), while the banker and player edges are published to four and checked at 1e-4.",
+    "The engine receipt plays two fixed-bet seats (banker and tie) so both a paid and a pushed bet appear; it compares the dealt cards, the payoffs and the settlement index of seat 0 with the rule core on the same shoe."
+  ]
+}

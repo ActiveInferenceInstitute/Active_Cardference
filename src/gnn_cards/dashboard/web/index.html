@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play card games, inspect GNN models, and explore Cardference validation evidence.">
+  <title>Cardference dashboard</title>
+  <link rel="stylesheet" href="/table.css">
+  <link rel="stylesheet" href="/lab.css">
+  <script src="/table.js" defer></script>
+  <script src="/lab.js" type="module"></script>
+</head>
+<body>
+  <a class="skip" id="skip-view" href="#play-view">Skip to content</a>
+  <header class="masthead">
+    <div class="mark" aria-hidden="true">♠</div>
+    <div>
+      <p class="brand">Research dashboard</p>
+      <h1>Cardference</h1>
+    </div>
+    <p class="location">Local session</p>
+  </header>
+
+  <div class="view-tabs" role="tablist" aria-label="Dashboard views">
+    <button type="button" role="tab" id="tab-play" data-view="play" aria-controls="play-view" aria-selected="true">Play table</button>
+    <button type="button" role="tab" id="tab-models" data-view="models" aria-controls="models-view" aria-selected="false" tabindex="-1">GNN models</button>
+    <button type="button" role="tab" id="tab-methods" data-view="methods" aria-controls="methods-view" aria-selected="false" tabindex="-1">Methods &amp; results</button>
+  </div>
+
+  <main>
+    <div class="layout" id="play-view" role="tabpanel" aria-labelledby="tab-play" tabindex="0">
+    <section class="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title">Set up a table</h2>
+      <form id="setup-form">
+        <label for="game">Game</label>
+        <select id="game" name="game" disabled>
+          <option>Loading games…</option>
+        </select>
+        <p id="game-detail" class="hint"></p>
+        <div id="lineup" hidden>
+          <div class="seat-settings">
+            <div><label for="players">Seats</label><select id="players"></select></div>
+            <div><label for="human-seat">Your seat</label><select id="human-seat"></select></div>
+          </div>
+          <div id="strategy-settings">
+            <label id="strategy-label" for="strategy">Peer strategy</label>
+            <select id="strategy" name="strategy" disabled>
+              <option>Loading strategies…</option>
+            </select>
+            <p id="strategy-detail" class="hint"></p>
+            <details id="custom-lineup" class="custom-lineup">
+              <summary>Customize peer seats</summary>
+              <div id="peer-seats"></div>
+            </details>
+          </div>
+        </div>
+        <div id="advisor-settings" hidden>
+          <label for="advisor">Your GNN advisor</label>
+          <select id="advisor" name="advisor" aria-describedby="advisor-detail"></select>
+          <p id="advisor-detail" class="hint"></p>
+        </div>
+        <p id="mode-detail" class="hint" hidden></p>
+        <button id="deal" class="primary" type="submit" disabled>Deal hand</button>
+      </form>
+      <button id="retry-catalog" type="button" hidden>Reload catalog</button>
+      <p id="setup-error" role="alert" class="error"></p>
+      <details class="catalog">
+        <summary>Decks and games</summary>
+        <p class="hint">Select a game under its deck recipe to set up a table.</p>
+        <dl id="deck-list"></dl>
+      </details>
+    </section>
+
+    <section class="stage" id="table-panel" aria-labelledby="table-title" tabindex="-1">
+      <header class="table-heading">
+        <div>
+          <p id="table-variant" class="eyebrow">Heads-up fixed-limit</p>
+          <h2 id="table-title">Texas Hold’em</h2>
+        </div>
+        <p id="phase" class="phase">Ready to deal</p>
+      </header>
+
+      <p id="active-roster" class="table-note active-roster"></p>
+      <div class="felt" aria-label="Card table">
+        <div class="seat" id="opponent-row">
+          <h3>Opponent</h3>
+          <p id="opponent-note" class="table-note">Cards face down</p>
+          <ul id="opponent-hand" class="cards" aria-label="Opponent cards"></ul>
+        </div>
+        <div id="board-row" class="board">
+          <h3>Community cards</h3>
+          <ul id="board" class="cards" aria-label="Community cards"></ul>
+        </div>
+        <div class="pot" id="pot" hidden>
+          <span>Pot</span><strong id="pot-value"></strong>
+        </div>
+        <div id="table-zones" class="table-zones" hidden></div>
+        <div id="table-facts" class="table-facts" hidden></div>
+        <div class="seat" id="your-row">
+          <h3>Your hand</h3>
+          <p id="player-note" class="table-note"></p>
+          <ul id="your-hand" class="cards" aria-label="Your cards"></ul>
+        </div>
+      </div>
+
+      <section class="decision" aria-labelledby="decision-title">
+        <h3 id="decision-title" tabindex="-1">Ready to deal</h3>
+        <p id="decision-status" class="hint" role="status">Choose a game and deal a hand.</p>
+        <div id="moves" class="moves"></div>
+        <p id="action-error" class="error" role="alert"></p>
+      </section>
+
+      <details id="live-inference" class="live-inference" open hidden>
+        <summary>Live GNN beliefs</summary>
+        <p class="hint" id="belief-context"></p>
+        <p class="hint" id="belief-inputs"></p>
+        <p class="hint">Forecast states represent ordinal decision-value cues.</p>
+        <p class="hint belief-key"><span>Prior</span><span>Posterior</span></p>
+        <div id="belief-factors" class="belief-factors"></div>
+        <div class="belief-actions">
+          <p id="belief-action" class="hint"></p>
+          <button id="belief-apply" type="button">Play GNN recommendation</button>
+          <a id="belief-model" href="#models">Inspect model matrices</a>
+        </div>
+        <details class="belief-policies">
+          <summary>Legal actions and expected free energy</summary>
+          <p class="hint">Actions can share a model policy. The legal posterior normalizes over distinct policies.</p>
+          <div class="lab-table-scroll" id="belief-policy-table" tabindex="0" role="region"
+            aria-label="Scores for legal actions"></div>
+        </details>
+        <details id="belief-history" hidden>
+          <summary>Recent actions that updated your beliefs</summary>
+          <ol id="belief-choices"></ol>
+        </details>
+      </details>
+
+      <details class="history">
+        <summary>Table history</summary>
+        <ol id="history"><li>Public moves will appear here.</li></ol>
+      </details>
+    </section>
+    </div>
+
+    <section class="lab-layout" id="models-view" role="tabpanel" aria-labelledby="tab-models" tabindex="0" hidden>
+      <aside class="lab-rail" aria-labelledby="models-heading">
+        <h2 id="models-heading">GNN models</h2>
+        <label for="model-select">Model</label>
+        <select id="model-select" disabled><option>Loading models…</option></select>
+        <div id="model-identity"></div>
+        <details id="model-dimensions" hidden>
+          <summary>Model dimensions</summary>
+          <div id="dimension-values"></div>
+        </details>
+      </aside>
+      <div class="lab-content">
+        <p class="lab-status" id="model-status" role="status">Loading model catalog…</p>
+        <button id="model-retry" type="button" hidden>Retry loading models</button>
+        <div id="model-inspector" hidden>
+          <header class="lab-heading">
+            <p class="eyebrow">Tensor inspector</p>
+            <h2 id="model-title"></h2>
+            <p class="hint" id="model-description"></p>
+          </header>
+          <section class="lab-panel" aria-labelledby="tensor-heading">
+            <div class="lab-tensor-header">
+              <div>
+                <label for="tensor-select">Tensor</label>
+                <select id="tensor-select"></select>
+              </div>
+              <div id="tensor-export"></div>
+            </div>
+            <p class="lab-status" id="tensor-status" role="status"></p>
+            <button id="tensor-retry" type="button" hidden>Retry loading tensor</button>
+            <div id="tensor-inspector" hidden>
+              <div class="lab-tensor-summary">
+                <h3 id="tensor-heading"></h3>
+                <span class="lab-shape" id="tensor-shape"></span>
+              </div>
+              <p class="hint" id="tensor-description"></p>
+              <div class="lab-controls" id="tensor-controls"></div>
+              <div class="lab-paging" id="tensor-paging"></div>
+              <p class="lab-status" id="matrix-range" role="status"></p>
+              <figure class="lab-figure">
+                <div id="tensor-heatmap"></div>
+                <figcaption id="heatmap-caption"></figcaption>
+              </figure>
+              <details id="matrix-details" open>
+                <summary>Exact values for this slice</summary>
+                <div class="lab-table-scroll" id="tensor-table" tabindex="0" role="region" aria-label="Exact tensor values"></div>
+              </details>
+              <details>
+                <summary>Normalization and declared values</summary>
+                <div id="tensor-facts"></div>
+              </details>
+            </div>
+          </section>
+          <details id="model-provenance">
+            <summary>Document, binding, and derivation</summary>
+            <div id="model-source"></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-layout" id="methods-view" role="tabpanel" aria-labelledby="tab-methods" tabindex="0" hidden>
+      <aside class="lab-rail" aria-labelledby="methods-heading">
+        <h2 id="methods-heading">Methods &amp; results</h2>
+        <label for="report-select">Validation record</label>
+        <select id="report-select" disabled><option>Loading records…</option></select>
+        <a class="lab-link" href="#benchmark-methods">Go to benchmark methods</a>
+        <a class="lab-link" href="/api/evidence" download="cardference-evidence.json">Download evidence JSON</a>
+      </aside>
+      <div class="lab-content">
+        <p class="lab-status" id="evidence-status" role="status">Loading validation records…</p>
+        <button id="evidence-retry" type="button" hidden>Retry loading evidence</button>
+        <div id="evidence-content" hidden>
+          <article id="validation-report"></article>
+          <section id="benchmark-methods" class="lab-section" tabindex="-1" aria-labelledby="benchmark-heading">
+            <h2 id="benchmark-heading">Benchmark methods</h2>
+            <div id="benchmark-content"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

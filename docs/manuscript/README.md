@@ -1,0 +1,35 @@
+# Read and reproduce the Cardference paper
+
+## Read Preprint v1
+
+- [Zenodo article and version DOI](https://doi.org/10.5281/zenodo.24837982)
+- [GitHub release and complete offline archive](https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/tag/paper-v1)
+
+- [Manuscript PDF](../../output/pdf/active_cardference_combined.pdf)
+- [HTML reader](../../output/web/index.html)
+- [Figure catalogue](figure_catalogue.md)
+
+For offline reading, keep the complete `output/` directory together and open
+`output/web/index.html`. The combined reader supplies the numbered sections and
+bibliography. Individual chapter pages link to that edition for references
+outside the current chapter. See the [bundled asset
+notices](../licensing.md#offline-reader-assets) when sharing a copy.
+
+## Follow a result to its evidence
+
+- [Reproducibility section](../../manuscript/10_reproducibility.md) maps claims
+  to the underlying artifacts and recorded commands.
+- [Benchmark study](../benchmarks/README.md) covers the protocol, reported
+  comparisons, and how to reproduce the receipts.
+- [Render binding](../../output/reports/render_binding.json) identifies the
+  reviewed source tree and records artifact digests.
+- [Artifact manifest](../../output/reports/artifact_manifest.json) inventories
+  the files carried by the rendered delivery.
+
+## Build or prepare a release
+
+Use the [rendering pipeline](rendering_pipeline.md) for the locked Template,
+hydration, two-pass render, and release binding check. The [manuscript editing
+guide](../../manuscript/AGENTS.md) owns source conventions. The [publication
+guide](../publication.md) covers article metadata, software citation, and the
+final review before publication.

@@ -1,0 +1,6 @@
+game: hearts
+deck: french52
+players: 4
+phases: pass, play, settle
+hooks: hooks.py
+variant: four-seat single hand with rotating pass

@@ -1,0 +1,7 @@
+# Leduc Hold'em: six cards, one private card each, one board card, two rounds.
+# Rules live in hooks.py and rules.py; the declared phases must match the module.
+game: leduc
+deck: leduc6
+players: 2
+hooks: hooks.py
+phases: deal, play, settle

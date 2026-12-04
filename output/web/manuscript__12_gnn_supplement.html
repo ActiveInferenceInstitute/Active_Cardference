@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>12_gnn_supplement.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="15" id="sec:gnn-supplement"><span
+class="header-section-number">15</span> How tensor declarations support
+numerical verification</h1>
+<h2 data-number="15.1"
+id="shipped-model-files-and-what-they-specify"><span
+class="header-section-number">15.1</span> Shipped model files and what
+they specify</h2>
+<p>Cardference uses Generalized Notation Notation (GNN) to describe
+discrete generative models. The shipped play documents declare
+categorical likelihoods, action-conditioned transitions, log
+preferences, initial state priors, and policy priors. The runtime binds
+these declarations to the game. It supplies the named state labels and
+the observation and action encoders, checks the arrays and their
+declared dependencies, and uses an engine-projected view of the acting
+seat <span class="citation"
+data-cites="smekal2023gnn dacosta2020discrete">(<a href="index.html#ref-smekal2023gnn" role="doc-biblioref">Smékal and Friedman
+2023</a>; <a href="index.html#ref-dacosta2020discrete" role="doc-biblioref">Da
+Costa et al. 2020</a>)</span>.</p>
+<p>The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/kuhn_play.gnn.md">Kuhn
+play document</a> supplies every array in the tensor reference fig. <a
+href="#fig:kuhn-model-reference">33</a>. <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/draw5_play.gnn.md">Five-card
+Draw</a> uses the same schema and encodes each legal replacement mask
+through the cards it retains. <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/hanabi_play.gnn.md">Hanabi</a>
+encodes clues and card moves with the evidence visible to the acting
+seat. The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/README.md">shipped
+model catalog</a> lists the corresponding documents for the other games.
+These profiles score the legal moves exposed by the rule engine. War’s
+automatic path has no player decision.</p>
+<p>The following selected lines from the Kuhn play document illustrate
+the source syntax. <code>GNNVersionAndFlags</code> names the notation
+version used by the document. The upstream parser’s software release is
+pinned separately in <code>specs/gnn-pin.json</code> <span
+class="citation" data-cites="friedman2026gnn">(<a href="index.html#ref-friedman2026gnn" role="doc-biblioref">Friedman
+2026</a>)</span>.</p>
+<pre class="text"><code>## GNNVersionAndFlags
+GNN v1.1
+
+## StateSpaceBlock
+s_f0[3,1,type=int]
+s_f1[3,1,type=int]
+o_m0[3,1,type=int]
+A_m0[3,3,type=float]
+B_f1[3,3,12,type=float]
+
+## Connections
+s_f0-A_m0
+s_f0-B_f1
+B_f1&gt;s_f1
+u_c1-B_f1
+
+## InitialParameterization
+C_m1={(-2.000000000000000,0.000000000000000,2.000000000000000)}
+
+## Time
+ModelTimeHorizon=1
+
+## CardGameBinding
+cards:game=kuhn
+cards:deck=kuhn3
+cards:seat_mode=relative
+cards:controls=pass,bet,fold,call
+cards:A_source=declared(context_and_consequence)
+cards:B_source=declared(sticky_context_and_control_forecast)</code></pre>
+<p>The likelihood <code>A_m0</code> is indexed by observed rank, then
+current outlook. The transition <code>B_f1</code> is indexed by
+successor consequence, current outlook, then control. The control axis
+groups pass, bet, fold, and call, in that order, with adverse, neutral,
+and favorable cues within each group. A probability column sums over the
+leading observation or successor axis. The log-preference vector
+<code>C_m1</code> follows the order of consequence observations, and
+<code>C_m0</code> follows the order of context observations. The state
+priors <code>D_f0</code> and <code>D_f1</code> follow factor-state
+order, and <code>E</code> follows the renderer’s policy table.</p>
+<p>At the opening, the encoded rank conditions the outlook. The forecast
+likelihood <code>A_m1</code> is the identity, and a uniform evidence
+vector in that modality contributes a constant during filtering. At
+subsequent focal decisions, the previous belief is propagated with the
+control of the move actually committed. The agent uses each eligible
+control to forecast observations, combines expected log preference with
+the predicted information gain about its model states, and ranks moves
+using that score and the policy prior. The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/output/%66igures/kuhn_play_tensors.json">full-precision
+tensor data</a> and the recorded inference example show the same
+declared model fig. <a href="index.html#fig:inference-atlas">2</a>, sec. <a href="index.html#sec:active-inference">8</a>.</p>
+<figure id="fig:kuhn-model-reference">
+<a class="figure-full-size-link" href="../figures/kuhn_model_reference.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 33, Which arrays determine the audited Kuhn move?"><img src="../figures/kuhn_model_reference.png"
+alt="Every declared Kuhn play array, including two likelihoods, the uncontrolled outlook transition, all twelve move-and-cue consequence transitions, signed log preferences, initial priors, and the policy prior before legality filtering. The accompanying JSON gives the full-precision values and named axes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 33: Which arrays determine the
+audited Kuhn move? Likelihood rows are observations and columns are
+parent states. Outlook transition rows are successor outlooks, and
+consequence transition rows are forecast categories. Consequence slices
+are grouped by move and cue. The plate labels rounded probabilities, log
+preferences, state priors, and the policy prior for the declared
+executable model. The linked tensor export supplies full precision.
+These arrays define a seat-relative ordinal forecast.</figcaption>
+</figure>
+<h2 data-number="15.2" id="recompute-the-opening-score-ordering"><span
+class="header-section-number">15.2</span> Recompute the opening scores
+for pass and bet</h2>
+<p>The following calculation selects axes by their declared labels and
+uses the same tensor operations as the <a href="index.html#kuhn-worked-opening">worked opening</a>. It computes only the
+consequence terms that differ between the legal moves in this example.
+Both moves share the outlook term and have the same policy prior.</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.aif.decision_models <span class="im">import</span> profile_codec</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.api <span class="im">import</span> Observation</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.dashboard.model_inspection <span class="im">import</span> inspect_tensor</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> <span class="st">&quot;kuhn-play&quot;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>likelihood <span class="op">=</span> inspect_tensor(model, <span class="st">&quot;A_m0&quot;</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>transition <span class="op">=</span> inspect_tensor(model, <span class="st">&quot;B_f1&quot;</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>prior <span class="op">=</span> np.asarray(inspect_tensor(model, <span class="st">&quot;D_f0&quot;</span>)[<span class="st">&quot;values&quot;</span>])</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>preference <span class="op">=</span> np.asarray(inspect_tensor(model, <span class="st">&quot;C_m1&quot;</span>)[<span class="st">&quot;values&quot;</span>])</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>rank_labels <span class="op">=</span> likelihood[<span class="st">&quot;axes&quot;</span>][<span class="dv">0</span>][<span class="st">&quot;labels&quot;</span>]</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>rank_table <span class="op">=</span> np.asarray(likelihood[<span class="st">&quot;values&quot;</span>])</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>forecast_table <span class="op">=</span> np.asarray(transition[<span class="st">&quot;values&quot;</span>])</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>_, encode_action <span class="op">=</span> profile_codec(<span class="st">&quot;kuhn&quot;</span>)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rank, expected <span class="kw">in</span> ((<span class="st">&quot;Queen&quot;</span>, <span class="st">&quot;pass&quot;</span>), (<span class="st">&quot;King&quot;</span>, <span class="st">&quot;bet&quot;</span>)):</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    rank_index <span class="op">=</span> rank_labels.index(rank)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    observation <span class="op">=</span> Observation(player<span class="op">=</span><span class="dv">0</span>, visible<span class="op">=</span>{}, private<span class="op">=</span>{<span class="st">&quot;card_index&quot;</span>: rank_index})</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    outlook <span class="op">=</span> prior <span class="op">*</span> rank_table[rank_index]</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    outlook <span class="op">/=</span> outlook.<span class="bu">sum</span>()</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> {}</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> move <span class="kw">in</span> (<span class="st">&quot;pass&quot;</span>, <span class="st">&quot;bet&quot;</span>):</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        control <span class="op">=</span> encode_action(observation, move)[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>        forecast <span class="op">=</span> forecast_table[:, :, control] <span class="op">@</span> outlook</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        support <span class="op">=</span> forecast <span class="op">&gt;</span> <span class="dv">0</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        entropy <span class="op">=</span> <span class="op">-</span>np.dot(forecast[support], np.log(forecast[support]))</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>        scores[move] <span class="op">=</span> np.dot(preference, forecast) <span class="op">+</span> entropy</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">assert</span> <span class="bu">max</span>(scores, key<span class="op">=</span>scores.<span class="fu">__getitem__</span>) <span class="op">==</span> expected</span></code></pre></div>
+<p>The calculation uses the same declared outlook and consequence axes
+as the inspected model. The card-aware response calculation eq. <a href="index.html#eq:aif-kuhn-posterior">25</a> instead conditions on a
+rank-specific betting likelihood. Its input is an opponent strategy, so
+the full tensor reference for the opening forecast cannot supply it.</p>
+<h2 data-number="15.3"
+id="inspect-a-slice-and-run-a-fixed-or-adaptive-agent"><span
+class="header-section-number">15.3</span> Inspect a slice and run a
+fixed or adaptive agent</h2>
+<p>In the checkout, start Python with
+<code>uv run --locked python</code> using the project’s pinned
+<code>uv</code>. An environment with the distribution installed also
+works. The following code prints the runtime parser identity, model
+document digest, and transition matrix for a favorable bet cue in the
+row and column order reported by the inspector.</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.dashboard.model_inspection <span class="im">import</span> (</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    inspect_model,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    inspect_tensor,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>info <span class="op">=</span> inspect_model(<span class="st">&quot;kuhn-play&quot;</span>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>tensor <span class="op">=</span> inspect_tensor(<span class="st">&quot;kuhn-play&quot;</span>, <span class="st">&quot;B_f1&quot;</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>rows, columns, controls <span class="op">=</span> tensor[<span class="st">&quot;axes&quot;</span>]</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>choice <span class="op">=</span> controls[<span class="st">&quot;labels&quot;</span>].index(<span class="st">&quot;bet / favorable cue&quot;</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>matrix <span class="op">=</span> np.asarray(tensor[<span class="st">&quot;values&quot;</span>])[..., choice]</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> np.allclose(matrix.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>), <span class="dv">1</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(info[<span class="st">&quot;runtime_parser&quot;</span>])</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(info[<span class="st">&quot;document&quot;</span>][<span class="st">&quot;sha256&quot;</span>])</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rows[<span class="st">&quot;labels&quot;</span>], columns[<span class="st">&quot;labels&quot;</span>])</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(matrix)</span></code></pre></div>
+<p>The fixed agent uses those shipped arrays. Learning modes
+<code>"a"</code>, <code>"b"</code>, and <code>"ab"</code> fit the
+likelihoods, transitions, or both. The learner accumulates
+belief-weighted counts from the seat’s encoded cues and executed
+controls. A category derived from the seat’s settled payoff supplies
+evidence for the final consequence transition. Counts apply at
+settlement. The fit preserves structural zeros, deterministic columns,
+and the declared preferences and priors. Checkpoints bind the fitted
+arrays and their Dirichlet concentrations to the source document digest.
+Import freezes updates by default, while
+<code>adapt_checkpoint=True</code> resumes adaptation secs. <a href="index.html#sec:active-inference">8</a>, <a href="index.html#sec:benchmark-methods">10</a>.</p>
+<p>The next example runs complete Kuhn hands. The fixed and adaptive
+agents start from the same model and deal. The fitted checkpoint is
+evaluated under a separate seed and checked for mutation.</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.aif <span class="im">import</span> build_game_gnn_agent</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.agents.trivial <span class="im">import</span> FirstLegalAgent</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.core.rng <span class="im">import</span> SeedTree</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.engine.orchestrator <span class="im">import</span> Orchestrator</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> gnn_cards.games <span class="im">import</span> load_game</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>game <span class="op">=</span> load_game(<span class="st">&quot;kuhn&quot;</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>fixed <span class="op">=</span> build_game_gnn_agent(<span class="st">&quot;kuhn&quot;</span>, seat<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>adaptive <span class="op">=</span> build_game_gnn_agent(<span class="st">&quot;kuhn&quot;</span>, seat<span class="op">=</span><span class="dv">0</span>, learning<span class="op">=</span><span class="st">&quot;ab&quot;</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_hand(agent, seed):</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    peers <span class="op">=</span> [agent, FirstLegalAgent()]</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Orchestrator(game, peers, SeedTree(seed)).play_episode(<span class="dv">0</span>)</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>run_hand(fixed, seed<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>run_hand(adaptive, seed<span class="op">=</span><span class="dv">7</span>)</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>checkpoint <span class="op">=</span> adaptive.learning_checkpoint()</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> checkpoint <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> checkpoint[<span class="st">&quot;episodes&quot;</span>] <span class="op">==</span> <span class="dv">1</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>frozen <span class="op">=</span> build_game_gnn_agent(<span class="st">&quot;kuhn&quot;</span>, seat<span class="op">=</span><span class="dv">0</span>, checkpoint<span class="op">=</span>checkpoint)</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>run_hand(frozen, seed<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> frozen.learning_checkpoint() <span class="op">==</span> checkpoint</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(checkpoint[<span class="st">&quot;updates&quot;</span>])</span></code></pre></div>
+<h2 data-number="15.4" id="analytical-probes-and-verification"><span
+class="header-section-number">15.4</span> Analytical probes for checking
+the declared arrays</h2>
+<p>The analytical documents declare model structure and derivation
+settings. Entries such as
+<code>cards:A_source=derived(shoe=eight_deck)</code> in the Baccarat
+document describe how its binding obtains the numeric arrays. The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/specs/kuhn_aif_p1.gnn.md">Kuhn
+probe</a> starts from the first seat, represents opponent rank and a
+coarse betting node, and uses a specified opponent policy. The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/leduc_aif_p1.gnn.md">Leduc
+probe</a> models the betting and board-reveal sequence under its rank
+and opponent abstractions. The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/blackjack_aif_p1.gnn.md">Blackjack
+probe</a> derives hit and stand consequences under its dealer and shoe
+assumptions. The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/gnn/templates/baccarat_aif_p1.gnn.md">Baccarat
+probe</a> enumerates coup outcome probabilities under the specified
+finite shoe and maps outcomes to wager settlement. These models provide
+distinct analytic checks and examples for inspection tbl. <a href="index.html#tbl:gnn-models">3</a>, fig. <a href="index.html#fig:model-tensor-atlas">9</a>.</p>
+<p>The installed application verifies the shipped document bytes and
+parses them with the pinned upstream GNN package. Cardference binds the
+results and runs NumPy state and policy inference during play.
+<code>./run.sh gnn</code> compares this upstream binding with
+Cardference’s local reference on the same bytes, including tensor and
+policy-table agreement and numerical agreement on synthetic observations
+fig. <a href="index.html#fig:gnn-execution-paths">12</a>. The optional
+<code>aif</code> extra supplies the pymdp backend for fixed models. Its
+equivalence fixtures compare posteriors, policy scores, and policy
+probabilities for analytical Kuhn and Blackjack. They also check prior
+propagation in analytical Kuhn and across synthetic cue sequences for
+the shipped play models <span class="citation"
+data-cites="heins2022pymdp pymdp2026software">(<a href="index.html#ref-heins2022pymdp" role="doc-biblioref">Heins et al. 2022</a>;
+<a href="index.html#ref-pymdp2026software" role="doc-biblioref"><span
+class="nocase">infer-actively</span> 2026</a>)</span>. The following
+checkout commands exercise backend equivalence and upstream
+conformance.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--locked</span> <span class="at">--extra</span> dev <span class="at">--extra</span> aif</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="va">GATE_REQUIRE_PYMDP</span><span class="op">=</span>1 <span class="ex">./run.sh</span> test</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./run.sh</span> gnn</span></code></pre></div>
+<p>For the shipped play profiles, the <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/e92bb3ee812398c714a9b11f0e403de270003b98/src/gnn_cards/validation/golden/model_inference_audit.json">trajectory
+audit</a> independently enumerates model states, checks propagated
+priors and policy arithmetic, and checks the correspondence between
+modeled controls and enabled engine moves. The <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/e92bb3ee812398c714a9b11f0e403de270003b98/output/benchmarks/learning-study-cee4b482">learning
+archive</a> separately records the frozen evaluation, source identities,
+training checkpoints, and ordered payoffs. The archived experiments used
+the local reader and NumPy. These checks establish the calculations on
+their specified inputs. Classical game records and matched policy
+comparisons supply additional evidence about the game rules and policy
+outcomes fig. <a href="index.html#fig:model-inference-audit">7</a>, sec. <a href="index.html#sec:classical-results">11</a>.</p>
+<hr />
+</main>
+</body>
+</html>

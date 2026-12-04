@@ -1,0 +1,267 @@
+{
+  "record": "poker-frequencies-exact",
+  "spec": "handoff \u00a711.1 (five-card frequencies) and \u00a711.2 (seven-card best-five frequencies); \u00a711's acceptance is an exact enumeration match",
+  "deck": "french52",
+  "method": "exact rank-pattern decomposition: every rank pattern of the hand is weighted by its exact suit-assignment count, so all C(52, 5) and C(52, 7) hand sets are accounted for by integer products",
+  "generated_by": "PYTHONPATH=src .venv/bin/python -m gnn_cards.validation.poker_frequencies_golden --seed 20261102 --sample 2000 --deals 200000",
+  "root_seed": 20261102,
+  "bit_generator": "PCG64DXSM",
+  "five_card": {
+    "sets": 2598960,
+    "counts": {
+      "high_card": 1302540,
+      "one_pair": 1098240,
+      "two_pair": 123552,
+      "three_of_a_kind": 54912,
+      "straight": 10200,
+      "flush": 5108,
+      "full_house": 3744,
+      "four_of_a_kind": 624,
+      "straight_flush": 40
+    },
+    "frequencies": {
+      "high_card": 0.501177394035,
+      "one_pair": 0.422569027611,
+      "two_pair": 0.047539015606,
+      "three_of_a_kind": 0.021128451381,
+      "straight": 0.003924646782,
+      "flush": 0.001965401545,
+      "full_house": 0.00144057623,
+      "four_of_a_kind": 0.000240096038,
+      "straight_flush": 1.5390772e-05
+    },
+    "published": {
+      "straight_flush": 40,
+      "four_of_a_kind": 624,
+      "full_house": 3744,
+      "flush": 5108,
+      "straight": 10200,
+      "three_of_a_kind": 54912,
+      "two_pair": 123552,
+      "one_pair": 1098240,
+      "high_card": 1302540
+    },
+    "enumeration": {
+      "sets": 2598960,
+      "counts": {
+        "high_card": 1302540,
+        "one_pair": 1098240,
+        "two_pair": 123552,
+        "three_of_a_kind": 54912,
+        "straight": 10200,
+        "flush": 5108,
+        "full_house": 3744,
+        "four_of_a_kind": 624,
+        "straight_flush": 40
+      },
+      "route": "gnn_cards.eval.evaluators.enumerate_five_card_counts"
+    }
+  },
+  "seven_card": {
+    "sets": 133784560,
+    "counts": {
+      "high_card": 23294460,
+      "one_pair": 58627800,
+      "two_pair": 31433400,
+      "three_of_a_kind": 6461620,
+      "straight": 6180020,
+      "flush": 4047644,
+      "full_house": 3473184,
+      "four_of_a_kind": 224848,
+      "straight_flush": 41584
+    },
+    "frequencies": {
+      "high_card": 0.174119195818,
+      "one_pair": 0.438225457407,
+      "two_pair": 0.234955364057,
+      "three_of_a_kind": 0.048298697548,
+      "straight": 0.046193820871,
+      "flush": 0.030254941228,
+      "full_house": 0.025961022707,
+      "four_of_a_kind": 0.001680672269,
+      "straight_flush": 0.000310828096
+    },
+    "published": {
+      "straight_flush": 41584,
+      "four_of_a_kind": 224848,
+      "full_house": 3473184,
+      "flush": 4047644,
+      "straight": 6180020,
+      "three_of_a_kind": 6461620,
+      "two_pair": 31433400,
+      "one_pair": 58627800,
+      "high_card": 23294460
+    }
+  },
+  "starting_hands": {
+    "classes": 169,
+    "pair": 78,
+    "suited": 312,
+    "offsuit": 936,
+    "combos": 1326
+  },
+  "classifier_sample": {
+    "hands": 2000,
+    "seed": 20261102,
+    "stream": "poker/classifier-sample/deck",
+    "classes_seen": {
+      "flush": 65,
+      "four_of_a_kind": 2,
+      "full_house": 41,
+      "high_card": 355,
+      "one_pair": 866,
+      "straight": 93,
+      "straight_flush": 1,
+      "three_of_a_kind": 79,
+      "two_pair": 498
+    },
+    "disagreements": [],
+    "agree": true
+  },
+  "monte_carlo": {
+    "deals": 200000,
+    "seed": 20261102,
+    "stream": "poker/monte-carlo/deck",
+    "observed": {
+      "high_card": 100001,
+      "one_pair": 84852,
+      "two_pair": 9457,
+      "three_of_a_kind": 4207,
+      "straight": 762,
+      "flush": 399,
+      "full_house": 277,
+      "four_of_a_kind": 41,
+      "straight_flush": 4
+    },
+    "statistic": 4.745856,
+    "dof": 8,
+    "alpha": 0.001,
+    "upper_tail_probability": 0.784361872,
+    "passed": true,
+    "full_scale": {
+      "deals": 100000000,
+      "status": "not_run",
+      "command": "PYTHONPATH=src .venv/bin/python -m gnn_cards.validation.poker_frequencies_golden --deals 100000000",
+      "reason": "handoff \u00a711 accepts an exact enumeration match as the acceptance route, and the exact table with the full C(52, 5) enumeration is this record's evidence. The shipped sampler runs at the measured 4.65 us per hand (200,000 deals in 0.93 s), so the full-scale run is about eight minutes of CPU; nothing full-scale runs on push because Actions minutes are metered."
+    }
+  },
+  "checks": {
+    "acceptance": [
+      {
+        "rule": "every five-card class count equals handoff \u00a711.1's table",
+        "observed": {},
+        "passed": true
+      },
+      {
+        "rule": "the five-card counts sum to C(52, 5) = 2,598,960",
+        "observed": 2598960,
+        "passed": true
+      },
+      {
+        "rule": "the shipped closed-form product formula agrees with the decomposition",
+        "observed": {
+          "straight_flush": [
+            40,
+            40
+          ],
+          "four_of_a_kind": [
+            624,
+            624
+          ],
+          "full_house": [
+            3744,
+            3744
+          ],
+          "flush": [
+            5108,
+            5108
+          ],
+          "straight": [
+            10200,
+            10200
+          ],
+          "three_of_a_kind": [
+            54912,
+            54912
+          ],
+          "two_pair": [
+            123552,
+            123552
+          ],
+          "one_pair": [
+            1098240,
+            1098240
+          ],
+          "high_card": [
+            1302540,
+            1302540
+          ]
+        },
+        "passed": true
+      },
+      {
+        "rule": "the full C(52, 5) enumeration by the shipped brute-force route agrees",
+        "observed": {
+          "high_card": 1302540,
+          "one_pair": 1098240,
+          "two_pair": 123552,
+          "three_of_a_kind": 54912,
+          "straight": 10200,
+          "flush": 5108,
+          "full_house": 3744,
+          "four_of_a_kind": 624,
+          "straight_flush": 40
+        },
+        "passed": true
+      },
+      {
+        "rule": "every seven-card class count equals the published best-five table",
+        "observed": {},
+        "passed": true
+      },
+      {
+        "rule": "the seven-card counts sum to C(52, 7) = 133,784,560",
+        "observed": 133784560,
+        "passed": true
+      },
+      {
+        "rule": "the decomposition's rules agree with evaluate_seven on every sampled hand",
+        "observed": [],
+        "target": 2000,
+        "passed": true
+      },
+      {
+        "rule": "the sampled five-card counts pass the chi-square at alpha = 0.001",
+        "observed": 4.745856,
+        "dof": 8,
+        "upper_tail_probability": 0.784361872,
+        "passed": true
+      },
+      {
+        "rule": "the starting-hand classes cover every two-card combo",
+        "observed": {
+          "classes": 169,
+          "pair": 78,
+          "suited": 312,
+          "offsuit": 936,
+          "combos": 1326
+        },
+        "passed": true
+      }
+    ],
+    "passed": true
+  },
+  "references": [
+    "Handoff \u00a711.1 (five-card poker hand frequencies, exact)",
+    "Handoff \u00a711.2 (seven-card Hold'em hand-class frequencies; 1,326 starting combos and 169 strategic classes)",
+    "Published best-five seven-card table (Wikipedia, 'Poker probability'), used as the target the decomposition is checked against"
+  ],
+  "notes": [
+    "Nothing in the frequencies is sampled. A rank pattern with m cards of a rank has C(4, m) suit assignments; the flush assignments split off by which ranks one suit covers, and at most one suit can cover five of seven cards, so the four suits' assignments are disjoint.",
+    "The five-card table stands on three independent routes that agree exactly: this decomposition, the shipped closed-form product formula, and the shipped full C(52, 5) enumeration. The enumeration stays in the record because it is measured and bounded -- about six seconds -- rather than slow enough to hide behind a marker.",
+    "The seven-card table's credibility rests on the five-card one. The first version of the flush decomposition missed that the ranks a suit does not cover must also avoid it (C(3, m), not C(4, m)); checking the five-card table against handoff \u00a711.1 caught that before any seven-card number was believed.",
+    "The seven-card space is not brute-forced. Its exact counterpart is a bounded sample classified per hand against evaluate_seven -- 2,000 hands, no disagreement -- plus the sampled chi-square on the five-card table.",
+    "The chi-square upper tail is the closed form for an even number of degrees of freedom; nine classes give eight. The full-scale 10^8-deal run is recorded as not_run with its command and its measured rate: it would only re-confirm what the exact routes already fix, so the decision is recorded rather than the run.",
+    "A pattern's class is its best five cards: quads and a full house cannot hold five cards of one suit, so a flush never has to outrank them."
+  ]
+}

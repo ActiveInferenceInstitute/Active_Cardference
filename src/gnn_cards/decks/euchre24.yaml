@@ -1,0 +1,4 @@
+deck: euchre24
+base: french52
+composition: filter(french52, rank in 9..A)
+multiplicity: 1

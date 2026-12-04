@@ -1,0 +1,7 @@
+# Blackjack: six decks, S17, double after split, late surrender, 3:2 naturals.
+# Rules live in hooks.py and rules.py; the declared phases must match the module.
+game: blackjack
+deck: repeat(french52,6)
+players: 2
+hooks: hooks.py
+phases: deal, play, settle

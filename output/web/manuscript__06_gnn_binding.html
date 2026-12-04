@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>06_gnn_binding.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="9" id="sec:gnn-binding"><span
+class="header-section-number">9</span> Executable GNN models for
+forecasts and legal decisions</h1>
+<h2 data-number="9.1"
+id="what-a-gnn-declaration-fixes-about-variables-factors-and-action-semantics"><span
+class="header-section-number">9.1</span> What a GNN declaration fixes
+about variables, factors, and action semantics</h2>
+<p>Generalized Notation Notation represents a generative model as a
+structured text document. The original proposal connects linguistic,
+visual, and executable representations so that a model can be reviewed
+independently of a particular runtime <span class="citation"
+data-cites="smekal2023gnn">(<a href="index.html#ref-smekal2023gnn" role="doc-biblioref">Smékal and Friedman 2023</a>)</span>. In this
+implementation, the document declares a model name, state space,
+connections, parameterization, time, and ontology annotations. The
+<code>Equations</code> section describes the model for readers. The
+renderer implements the inference algorithm in sec. <a href="index.html#sec:active-inference">8</a>. The Cardference-specific extension,
+<code>CardGameBinding</code>, uses the <code>cards:</code> namespace to
+record the game, deck description, focal seat, and declared sources of
+the likelihood, transition, and preference arrays. The engine still owns
+rules and legal moves. A model may deliberately abstract a deck or rule
+that the engine simulates at greater fidelity.</p>
+<div id="def:gnn-binding" class="definition" title="Model binding">
+<p><strong>Definition 7 (Model binding).</strong> A model binding
+connects a parsed GNN document to executable arrays and a game-specific
+seat interface. Declared factor and modality indices fix the model axes.
+The play profiles provide the arrays as literal parameters. Analytical
+probes can supply arrays by derivation under an explicit abstraction
+and, where applicable, an opponent policy.</p>
+</div>
+<p>The storage convention for <a href="#def:gnn-binding">Definition
+7</a> puts the outcome or successor-state axis first and the control
+axis of each transition last. The dependency lists specify the order of
+the intervening axes.</p>
+<p><span id="eq:gnn-layout"><span class="math display">\[
+A_m\bigl[o,(s_j)_{j\in\mathcal A_m}\bigr],
+\qquad
+B_f\bigl[s&#39;_f,(s_j)_{j\in\mathcal B_f},u_f\bigr].
+\qquad{(30)}\]</span></span></p>
+<p>In eq. <a href="#eq:gnn-layout">30</a>, likelihood columns sum over
+observations and transition columns sum over successor states, for every
+combination of parent states and, for transitions, each control. The
+loader checks these shapes, the declared dependencies, and probability
+normalization. It supplies a single control value for a factor with no
+declared control. Missing edges may leave dependencies implicit, while a
+declared edge that contradicts the derivation is a conformance failure.
+The document’s preference scale and time horizon supply defaults. The
+binding API also accepts explicit abstraction overrides, whose effective
+model should be recorded alongside the document.</p>
+<p>The remaining arrays use different index sets. Each <span
+class="math inline">\(C_m\)</span> assigns log preferences to the same
+observation labels as the leading axis of <span
+class="math inline">\(A_m\)</span>. Each <span
+class="math inline">\(D_f\)</span> is a base prior on the current states
+of factor <span class="math inline">\(f\)</span>. The index of <span
+class="math inline">\(E\)</span> identifies a row of the enumerated
+policy table. If <span class="math inline">\(k_f\)</span> is the number
+of control values for factor <span class="math inline">\(f\)</span> and
+<span class="math inline">\(H\)</span> is the planning horizon, the
+table enumerates <span class="math inline">\((\prod_f k_f)^H\)</span>
+control sequences. Each row lists a control vector per modeled step,
+with control columns in model factor order, including singleton columns
+for factors with no declared control. Reporting this table makes the
+entries of <span class="math inline">\(E\)</span> interpretable
+independently of engine action IDs. Engine legality is applied at the
+actual decision as described in sec. <a href="index.html#sec:active-inference">8</a>.</p>
+<h2 data-number="9.2"
+id="how-shipped-model-documents-specialize-the-full-game-interface"><span
+class="header-section-number">9.2</span> How shipped model documents
+specialize the full game interface</h2>
+<p>Every registered game with player decisions has a shipped play
+profile. Each GNN document declares its complete <span
+class="math inline">\(A\)</span>, <span
+class="math inline">\(B\)</span>, <span
+class="math inline">\(C\)</span>, <span
+class="math inline">\(D\)</span>, and <span
+class="math inline">\(E\)</span> arrays and a seat-relative control
+vocabulary. The profile can bind to any supported seat and table size.
+War remains an automatic engine path with no player policy.</p>
+<p>The play profiles use a latent outlook and a predicted consequence.
+The outlook evolves from the previous outlook and is constrained by a
+categorical cue from the acting seat. The consequence transition depends
+on outlook and the control applied. Concrete engine moves map to
+combinations of a semantic control and a move-specific cue. For example,
+a Five-card Draw replacement mask contributes evidence about the
+retained holding. A Hanabi clue uses the projected partner hand, while a
+play uses the focal seat’s own clue constraints. Other games use their
+rule-specific public and private evidence. The codec covers every
+enabled move and assigns each a position in the same policy table used
+by the renderer.</p>
+<p>The graphical abstract and the full tensor reference figs. <a href="index.html#fig:inference-atlas">2</a>, <a href="index.html#fig:kuhn-model-reference">33</a> use the same GNN declaration as
+the agent in play. In the likelihoods <span
+class="math inline">\(A_0\)</span> and <span
+class="math inline">\(A_1\)</span>, rows are observation categories and
+columns are the states of the parent factor. In <span
+class="math inline">\(B_0\)</span>, rows are successor outlooks and
+columns are current outlooks. The same current outlook conditions each
+slice of <span class="math inline">\(B_1\)</span>, whose rows give the
+forecast consequences. Each slice fixes a move and its cue. The
+preference vectors <span class="math inline">\(C_0,C_1\)</span> index
+the observation categories, the base priors <span
+class="math inline">\(D_0,D_1\)</span> index the factor states, and the
+policy prior <span class="math inline">\(E\)</span> follows the control
+order in the transition slices. Together these arrays support the
+opening queen calculation in eq. <a href="index.html#eq:aif-kuhn-play-forecast">23</a>. sec. <a href="index.html#sec:gnn-supplement">15</a> links the executable declaration and
+demonstrates how to read a named transition slice, reproduce the score
+ordering of the two openings, and use the fixed and adaptive
+profiles.</p>
+<p>The literal transition and preference parameters are declared model
+assumptions. The state space summarizes decision context and ordinal
+decision value. Forecast labels such as “gains chips” denote a favorable
+modeled consequence. A favorable fold cue can represent avoided exposure
+even when the engine settles chips already committed as a loss. The
+playable Baccarat cue rows express a prior assumption about wager value.
+The separate exact Baccarat probe supplies the physical coup outcome
+probabilities. Distinct moves can share a modeled control and receive
+equal scores. The one-step policy rollout is a bounded strategic
+baseline. The engine applies the full rules and settles the original
+game.</p>
+<p>The analytical GNN models for Kuhn, Blackjack, Leduc, and Baccarat
+support controlled comparisons such as isolating the hit-or-stand
+transition or enumerating baccarat outcomes under a finite shoe. tbl. <a
+href="#tbl:gnn-models">3</a> gives the scope of each derivation. In the
+Kuhn probe, one can ask how a fixed opponent profile affects the
+forecast through the encoded betting node. A separate statistical model
+would be needed to infer rank-conditioned betting frequencies from a
+mixture of folds and showdowns, where only some opponent ranks become
+visible <span class="citation" data-cites="southey2005bayes">(<a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al.
+2005</a>)</span>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 3: Model scope of the analytical GNN probes."><table id="tbl:gnn-models" data-responsive-table="true">
+<caption>Table 3: Model scope of the analytical GNN probes.</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Document</th>
+<th>Modeled decision and abstraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kuhn</td>
+<td>The focal player’s rank, opponent rank, and a coarse public betting
+node. The initial opponent prior excludes the focal rank. The node
+transition averages over opponent ranks and the terminal likelihoods
+marginalize over the collapsed paths.</td>
+</tr>
+<tr>
+<td>Blackjack</td>
+<td>Hit or stand under an infinite-shoe model by default. Observed hand
+and upcard condition the initial belief. The model excludes double,
+split, surrender, and the natural-blackjack bonus.</td>
+</tr>
+<tr>
+<td>Leduc</td>
+<td>Betting across a public state machine with a board reveal. Rank
+factors use independent uniform draws and a fixed opponent policy, an
+abstraction of the finite deck.</td>
+</tr>
+<tr>
+<td>Baccarat</td>
+<td>A wager chosen before a coup, with the outcome distribution
+enumerated under the modeled drawing rules and shoe. The model does not
+make a choice during the coup.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Finite sums and recurrences generate the tensors directly under the
+model’s assumptions. Product-of-marginals filtering and abstraction of
+the full game each introduce a separate approximation. In Kuhn, for
+example, the document names a learned opponent in its transition-source
+description. The current renderer uses a supplied fixed opponent policy
+or the derivation’s fixed default. The generic Dirichlet learner belongs
+to the separate single-factor path. The binding receipt retains both the
+declaration and the effective derivation metadata, including the
+opponent policy name when present. Model Lab labels these probes
+separately from the play profiles. The trajectory audit follows the
+profiles used during play. fig. <a href="index.html#fig:game-capabilities">5</a>
+relates that coverage to the game catalog and classical evidence.</p>
+<h2 data-number="9.3"
+id="reading-a-runtime-tensor-and-its-base-prior-predictions"><span
+class="header-section-number">9.3</span> Reading bound tensors and
+predictions before observing a hand</h2>
+<p>Model Lab selects the shipped documents by expected byte digest,
+parses the verified snapshot, and invokes the same game-specific binding
+and NumPy renderer used to build a model. Its default inspection exposes
+every executable entry together with the tensor shape, ordered axes,
+labels, derivation settings, and policy table. The record retains the
+declared shape and parsed values where available. For example, the Kuhn
+document prints its uniform initial rank vector in rounded decimal form,
+while the runtime constructs a uniform probability vector from the rank
+count. A declaration can also leave a tensor implicit, as with the
+static transitions of the rank factors. Showing the two sources
+separately makes it possible to see which data came from the document
+and which came from the derivation.</p>
+<p>Let <span class="math inline">\(T[i,x]\)</span> denote an exported
+array with leading index <span class="math inline">\(i\)</span> and all
+remaining indices collected in <span class="math inline">\(x\)</span>.
+For probability arrays, the inspector reports the number of slices, the
+range of individual entries, finiteness, and the largest deviation from
+a unit sum.</p>
+<p><span id="eq:gnn-normalization"><span class="math display">\[
+\delta(T)=\max_x\left|\sum_i T[i,x]-1\right|.
+\qquad{(31)}\]</span></span></p>
+<p>For <span class="math inline">\(A\)</span> and <span
+class="math inline">\(B\)</span>, eq. <a
+href="#eq:gnn-normalization">31</a> checks each conditional distribution
+across its outcome or successor-state axis. For <span
+class="math inline">\(D\)</span> and <span
+class="math inline">\(E\)</span>, it checks the entire prior vector.
+These checks use floating-point tolerances. The corresponding check for
+<span class="math inline">\(C\)</span> is finiteness, because the stored
+entries are scores in log space. A stochastic column can still encode
+the wrong event or a placeholder for a move that is illegal in the
+engine. A tensor’s SHA-256 digest covers the array entries serialized as
+little-endian double-precision values in C order. Verification of the
+semantics also requires the independently reported shape, axis labels,
+and binding provenance. The tensor digest and the document digest
+identify different byte sequences.</p>
+<figure id="fig:model-tensor-atlas">
+<a class="figure-full-size-link" href="../figures/model_tensor_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Conditional distributions in the analytical GNN probes."><img src="../figures/model_tensor_atlas.png"
+alt="Four conditional tables from analytical GNN probes use a shared probability scale. Kuhn and Baccarat show outcome likelihoods at fixed states. Blackjack outlines hard sixteen in a hit transition matrix and labels its bust probability. Leduc shows the identity likelihood from the modeled board rank to its observation." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 9: Conditional distributions in
+the analytical GNN probes. The rows give observations or next states,
+and the columns give the conditioning state. Kuhn conditions on the
+public betting node with focal queen and opponent jack fixed. Blackjack
+gives the next hand after a hit during play, with hard sixteen outlined
+and its bust probability called out. Leduc maps the modeled board
+category to its observation. Baccarat gives settlement by wager for a
+resolved tie. Color encodes probability on the same scale across these
+deterministic runtime tensor slices.</figcaption>
+</figure>
+<p>The slices in fig. <a href="#fig:model-tensor-atlas">9</a> retain
+each model’s variable order. A selected view exposes the pattern of an
+actual runtime column or matrix, while the export permits checking the
+unshown slices. In the blackjack hand transition, for example, the
+previous hand, round phase, and hit-or-stand control have separate axes.
+The hand labels distinguish hard and soft totals that share a numerical
+value.</p>
+<figure id="fig:play-transition-atlas">
+<a class="figure-full-size-link" href="../figures/play_transition_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Declared forecasts in the playable GNN models."><img src="../figures/play_transition_atlas.png"
+alt="One three-by-three forecast transition slice per playable GNN model. Columns show adverse, balanced, and favorable latent outlook. Rows name the game&#x27;s next forecast categories. Each panel fixes the first listed move class and neutral cue. The printed probabilities are rounded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 10: Declared forecasts in the
+playable GNN models. Each panel fixes the first listed move class under
+the neutral cue. Read down a column for the distribution over successor
+consequence categories conditional on the current latent outlook. Cell
+color uses the full-precision transition probabilities exposed by Model
+Lab, and the text rounds them for comparison. Each column belongs to a
+deterministic model tensor, with categories for ordinal decision
+value.</figcaption>
+</figure>
+<p>In fig. <a href="#fig:play-transition-atlas">10</a>, each column is
+the forecast distribution after a specified control and cue, conditional
+on the latent outlook. The consequence modality reads this factor
+through an identity likelihood. A uniform weight vector represents
+absence of observed future consequences. Its expected log likelihood is
+constant across the forecast states under the renderer’s symmetric
+probability floor. Beliefs about consequences therefore carry the
+influence of earlier moves through the transition without taking a
+future outcome as current evidence.</p>
+<p>For an observation modality <span class="math inline">\(m\)</span>,
+the base-prior prediction contracts its likelihood tensor against the
+base factor marginals. Model Lab uses the renderer’s ordinary
+expected-observation contraction with the <span
+class="math inline">\(D\)</span> arrays. For each predicted observation
+vector <span class="math inline">\(p_m^D\)</span>, it reports the number
+of positive entries and the Shannon entropy in bits <span
+class="citation" data-cites="shannon1948mathematical">(<a href="index.html#ref-shannon1948mathematical" role="doc-biblioref">Shannon
+1948</a>)</span>.</p>
+<p><span id="eq:gnn-prior-predictive"><span class="math display">\[
+\begin{aligned}
+p_m^D(o)&amp;=\sum_{s^{\mathcal A_m}}A_m(o\mid s^{\mathcal A_m})
+                        \prod_{f\in\mathcal A_m}D_f(s_f),\\
+H_2(p_m^D)&amp;=-\sum_{o:\,p_m^D(o)&gt;0} p_m^D(o)\log_2 p_m^D(o).
+\end{aligned}
+\qquad{(32)}\]</span></span></p>
+<p>The entropy in eq. <a href="#eq:gnn-prior-predictive">32</a> uses the
+standard zero-probability convention. The implementation evaluates the
+logarithm with the renderer’s numerical floor and converts from nats to
+bits. These are marginal predictions before conditioning on a particular
+hand or applying a policy. The entropy can describe how spread out the
+model’s initial observation distribution is. It is a different quantity
+from the mutual information in the policy score and from the posterior
+uncertainty of an opponent’s card at a specific decision.</p>
+<figure id="fig:base-prior-predictive">
+<a class="figure-full-size-link" href="../figures/base_prior_predictive.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Predicted observations under the analytical probes’ base factor priors."><img src="../figures/base_prior_predictive.png"
+alt="The diagram weights likelihood A by base latent priors D and sums over latent states. For each modality, a strip shows the resulting observation probabilities, a dot shows entropy in bits, and a separate column gives the positive category count over the total. The Leduc board prior is concentrated on no card yet." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 11: Predicted observations under
+the analytical probes’ base factor priors. Each strip shows one modality
+in tensor order. Gray marks positions outside its category list, and
+white marks categories with zero probability. The points give Shannon
+entropy in bits. The support column counts positive-probability
+categories out of the total. The Leduc board prediction concentrates on
+the category for no board card yet. These predictions marginalize the
+likelihood before conditioning on a hand or applying a
+policy.</figcaption>
+</figure>
+<p>In fig. <a href="#fig:base-prior-predictive">11</a>, modalities with
+a deterministic initial readout contrast with modalities whose initial
+prediction spreads probability over categories. The same model may yield
+a concentrated posterior after the focal player’s hand is observed. That
+update uses the conditioned inference path in sec. <a href="index.html#sec:active-inference">8</a>.</p>
+<h2 data-number="9.4"
+id="how-pinned-parsing-and-backend-checks-establish-structural-and-numerical-agreement"><span
+class="header-section-number">9.4</span> How pinned parsing and backend
+checks establish structural and numerical agreement</h2>
+<p>The application verifies each shipped GNN document’s byte digest and
+parses it with the pinned upstream
+<code>generalized-notation-notation</code> distribution. Cardference
+reads the card-game binding metadata from the same declaration. It binds
+the parsed variables, connections, and numeric parameters to its state
+labels and game encoders. The resulting model uses the NumPy backend by
+default for play, and Model Lab inspects the same bound arrays.
+<code>specs/gnn-pin.json</code> identifies the upstream release, source
+commit, and parser-file digests. The loader checks the installed
+distribution version and the pinned parser files before parsing <span
+class="citation" data-cites="friedman2026gnn">(<a href="index.html#ref-friedman2026gnn" role="doc-biblioref">Friedman
+2026</a>)</span>.</p>
+<p>The conformance gate compares this runtime with a model bound from
+Cardference’s local reference reader. Both readers receive the same
+document snapshot. The gate checks the structure, declared parameter
+values, and upstream semantic, transition-orientation, and consistency
+diagnostics. It also compares the bound tensors, factor dependencies,
+and policy table. Starting from each model initializer, it runs NumPy
+state and policy inference on synthetic observations using shared
+modeled controls. The receipt records the document digest and the
+agreement in state posteriors, policy probabilities, signed expected
+free energy, and propagated priors. For the analytical examples, the
+binding derives arrays under the specified game assumptions. The
+seat-level audit separately checks decisions using live game
+observations and legal moves figs. <a href="index.html#fig:model-inference-audit">7</a>, <a
+href="#fig:gnn-execution-paths">12</a>.</p>
+<figure id="fig:gnn-execution-paths">
+<a class="figure-full-size-link" href="../figures/gnn_execution_paths.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, How Cardference runs and checks a GNN declaration."><img src="../figures/gnn_execution_paths.png"
+alt="The default path parses shipped GNN bytes with the pinned upstream reader, then binds the card-game model for NumPy and Model Lab. The conformance gate compares with a local reference reader and tests both bindings on synthetic observations. Separate fixed-play and analytical fixtures compare the optional pymdp backend with NumPy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 12: How Cardference runs and
+checks a GNN declaration. The application reads verified document bytes
+with the pinned upstream parser. Cardference binds the parsed structure
+and parameters with the card-game metadata, and NumPy updates beliefs
+and scores policies using the engine’s seat evidence. Model Lab inspects
+the bound arrays. The conformance gate compares this binding with the
+local reference reader on the same document and runs both models with
+synthetic observations and shared modeled controls. The receipt
+identifies the source document and comparison. Separate fixtures
+exercise optional pymdp.</figcaption>
+</figure>
+<p>GNN’s <code>run_pymdp_simulation</code> reference entry point
+consumes a categorical likelihood with observation and state axes, along
+with its associated transition, preferences, and priors. Cardference
+binds the declaration’s indexed tensors and applies the engine’s seat
+observations and legal moves through its own game adapter <span
+class="citation" data-cites="friedman2026gnn">(<a href="index.html#ref-friedman2026gnn" role="doc-biblioref">Friedman
+2026</a>)</span>.</p>
+<p>A normalized tensor also needs a consistent interpretation. For
+example, permuting two forecast outcome categories in a likelihood can
+preserve its shape and column sums. If the matching preference scores
+retain their old order, the policy can assign value to the wrong outcome
+while both parsers still agree on the document. Model Lab exposes the
+named axes and their values. The trajectory audit separately exercises
+the observation encoder and the mapping from enabled moves to
+controls.</p>
+<p>The optional pymdp backend calls the <code>Agent</code> API of
+<code>inferactively-pymdp</code> on Cardference’s bound arrays <span
+class="citation" data-cites="heins2022pymdp pymdp2026software">(<a href="index.html#ref-heins2022pymdp" role="doc-biblioref">Heins et al. 2022</a>;
+<a href="index.html#ref-pymdp2026software" role="doc-biblioref"><span
+class="nocase">infer-actively</span> 2026</a>)</span>. The pymdp
+constructor infers factor cardinalities from self-parent transition
+axes. When a factor lacks that axis, the adapter repeats the same
+conditional table across the added self-state positions before
+constructing the pymdp agent. Marginalizing the added axis leaves the
+original transition probabilities. The extension is local to the pymdp
+adapter.</p>
+<p>Equivalence fixtures compare NumPy and pymdp factor posteriors,
+policy probabilities, and signed expected-free-energy scores in double
+precision for analytical Kuhn and Blackjack. A Kuhn sequence also checks
+empirical prior propagation. Additional fixtures check those quantities
+over synthetic cue sequences for every shipped fixed play model. The
+reported play and learning experiments used Cardference’s local reader
+and NumPy at their recorded source revisions, with legal moves supplied
+by the engine. Their archived receipts identify those runs. The current
+conformance gate tests agreement across readers tbl. <a href="index.html#tbl:reproduction-artifacts">7</a>.</p>
+<p>The structural tests check the declared dimensions against the bound
+tensors, posterior sizes, and policy table for each document. These
+tests use controlled observation vectors. The trajectory audit also
+exercises the actual game encoders and action mappings. The inspection
+tests compare the exported entries, axis sizes, policy row order, byte
+encoding, and base-prior predictions with a model bound directly from
+the same document. A separate byte-change test checks that editing the
+document invalidates inspection. These integration tests share the
+underlying derivation, so their scope is fidelity to that derivation.
+The deterministic inference audit adds a direct joint enumeration
+reference for the state update and independent prior propagation and
+policy-score calculations. Payoff comparisons and equilibrium claims
+require game-level evidence under the declared rules and matchup.</p>
+<hr />
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+game: draw5
+deck: french52
+players: 2
+phases: deal, first_bet, draw, final_bet, showdown, settle
+hooks: hooks.py
+ante: 1
+first_bet: 2
+final_bet: 4

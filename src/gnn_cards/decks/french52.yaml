@@ -1,0 +1,6 @@
+deck: french52
+attributes:
+  rank: {domain: [2, 3, 4, 5, 6, 7, 8, 9, T, J, Q, K, A], order: ace_high}
+  suit: {domain: [c, d, h, s], color: {c: black, s: black, d: red, h: red}}
+composition: product(rank, suit)
+multiplicity: 1

@@ -1,0 +1,2895 @@
+{
+  "entries": [
+    {
+      "contract_match": true,
+      "path": "output/benchmarks/learning-study-cee4b482/README.md",
+      "sha256": "50ed597a7a20dcf256f9b93bd21b974ef840a3b2f1bcaa3511caf0c12e45d491",
+      "size_bytes": 2219,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/benchmarks/learning-study-cee4b482/gnn_learning_study.json",
+      "sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "size_bytes": 1929707,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/benchmarks/learning-study-cee4b482/learning-study-cee4b482.tar.gz",
+      "sha256": "c322376c9b3eea2e22404b8296b30120b4aa4904ca1e3eb9db266c1d5d968535",
+      "size_bytes": 3900304,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/benchmarks/learning-study-cee4b482/verification.json",
+      "sha256": "cff7167829b2198f707b5e2003e9c72769c9539f99e873e355227ccaccf91795",
+      "size_bytes": 2200,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/benchmarks/learning-study-original/gnn_learning_study.json",
+      "sha256": "35090687edab23f9489a7b25a18d32228206d72b4b65f719a878a0f8caaf0910",
+      "size_bytes": 1928777,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/data/manuscript_variables.json",
+      "sha256": "eab9219d75c91feed19060a1cfc634dc0130050426a887c54456c638c7d32bf7",
+      "size_bytes": 5183,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/baccarat_tableau.png",
+      "sha256": "24cedfef609f459494b77b7bee6b2fc52d69f97cf925acae90d14dcd4cd38e4c",
+      "size_bytes": 156666,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/base_prior_predictive.png",
+      "sha256": "ea3c222fc121092b011d53ad7a8eb7761d74bd3bc079708ee1de9ecc86a01cae",
+      "size_bytes": 202363,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/dealer_oracle.png",
+      "sha256": "45d7e93a2450fac7588c95316f8d9d97e5af59eed52c250fef4ec00a2904ab20",
+      "size_bytes": 158279,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/deck_game_map.png",
+      "sha256": "52479246225cd26dd9697d32e7d97b21fbc32907c85c7ddd5e70af03b15c7e4a",
+      "size_bytes": 190450,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/duplicate_design.png",
+      "sha256": "b28e32aad5b25909f63edbe4f7c062626a54b3cd6856bfc7f798c63833d8330c",
+      "size_bytes": 134389,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/engine_atlas.png",
+      "sha256": "7244e35c34cd9879fff8139e4337e2ebb3986402ce133daa2a214471ae5b7824",
+      "size_bytes": 226776,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/figure_receipt.json",
+      "sha256": "57220c8fb1fddc09f6649f6f92262c8b22d2dbad4bd4fe0ae20382de242767b1",
+      "size_bytes": 17042,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/figure_registry.json",
+      "sha256": "4a0774828816b2df4859e3f12d3b1a13e02c545008e19ef5f0c8553f198a98af",
+      "size_bytes": 13131,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/game_capabilities.png",
+      "sha256": "a4b7feb23e1aad27c8207462fdfeb3fe4ee5690b627e77aa103b6cda97d43773",
+      "size_bytes": 161512,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/gnn_execution_paths.png",
+      "sha256": "3b21125d82f5a3c6a4a7b07497551a8ee63887790dab027406f13bae31595bb8",
+      "size_bytes": 247359,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/gnn_learning_curves.png",
+      "sha256": "98d751710b09c8734cae614cb452975cb46746c4e21ba8fc2b3d9862f980d3e3",
+      "size_bytes": 382088,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/gnn_learning_curves_continued.png",
+      "sha256": "e20e2975c5918aeba5071c0f70d7a37fe3a7428dea2a1988fa46be7e70aa18d7",
+      "size_bytes": 375108,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/gnn_learning_parameters.png",
+      "sha256": "cbac626c06d82e85cbb531e789f45cacb2149286ee8e7c6046bdacfa4b38f506",
+      "size_bytes": 180628,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/gnn_learning_variation.png",
+      "sha256": "3ad528305156428f8e6981fba954bd76686ac84dc7c35abd835bd665e357ca56",
+      "size_bytes": 248598,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/graphical_abstract.png",
+      "sha256": "23efc1e4bc8f3cd7849462eeaf7fb27b461fa803ca5b96d4aa1f74fd29af7b0f",
+      "size_bytes": 227063,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/inference_atlas.png",
+      "sha256": "a31c7ca7270d9c91e0049586170ee4216025637da004ec07115b5cbe2331198f",
+      "size_bytes": 294678,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/kuhn_model_reference.png",
+      "sha256": "c568574a399f6a0307c54b34a4daf9b5b43034f458a4f65fa3cdb683f416a795",
+      "size_bytes": 529301,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/kuhn_play_tensors.json",
+      "sha256": "90573c78154537361b29d8b64fb6aa6ceea95d92c15c401cb169740ac2f4330f",
+      "size_bytes": 23370,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/model_belief_trajectories.png",
+      "sha256": "71a3c9fce6c963ffeca5b06d431bda70a3990778c6f49550f9b95193c2c23ddb",
+      "size_bytes": 314635,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/model_inference_audit.png",
+      "sha256": "0f5f627a0dff06d86d584bff70d80afa91b9066e87c762abdbab7758626cdbaa",
+      "size_bytes": 240661,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/model_tensor_atlas.png",
+      "sha256": "ea3a62fafacc87edcbef1f9aee74dcafe2384e10a07ccf8df06e905f05fbe60a",
+      "size_bytes": 268128,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/play_transition_atlas.png",
+      "sha256": "4f6cdf43161577b59627e3b1eecdecdb74b40cedc771ae25d13be31a8e2c8439",
+      "size_bytes": 402100,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/poker_oracles.png",
+      "sha256": "a28dad0ec1bb5ebfd148780de47b9c74efed3fe079dce8799df91ab0e20925ac",
+      "size_bytes": 126344,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/poker_rounds.png",
+      "sha256": "29ade6100054249544169b506cf3d3652f02d8aa7f229a78bd581dcff7ddd921",
+      "size_bytes": 179786,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/poker_space.png",
+      "sha256": "30ee408fa0c70d65bb0d7a543394b52667a808e2ce6800d80deb478cf488a850",
+      "size_bytes": 197151,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/robustness_focal.png",
+      "sha256": "3f68b6449099ef6662651d9c99ff933437ebcb4ba9a4f3d3d2c28a65f01677df",
+      "size_bytes": 260652,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/robustness_focal_continued.png",
+      "sha256": "8ff941525e2d5ce65cc1057344d6c11cea717ec95907e8428b8843633cf8cb5d",
+      "size_bytes": 283265,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/robustness_ratings.png",
+      "sha256": "0ffe4d4a9abc37aa0043b6bb15350f1b56b6630bb8a23f12452541fd7f355488",
+      "size_bytes": 209974,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/robustness_seeds.png",
+      "sha256": "6ebe91c90e7d324c58bf65dbc5a1b0eea164057c0b83434d676d9ed0725eb445",
+      "size_bytes": 202007,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/strategy_focal_abstract.png",
+      "sha256": "d32a1733c925b636f829b08d379fa428190dff51e9fefca0f713ff209355f267",
+      "size_bytes": 306894,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/strategy_matchup_abstract.png",
+      "sha256": "5362e28215f027cae737e202d7cf63c982aceece84dc513c99c797730eb9eeca",
+      "size_bytes": 343660,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/study_compute_cost.png",
+      "sha256": "98c2f1f0751d3792a68a5e60a4c13f273f9b9256006515ae9f75d3f15e6285c4",
+      "size_bytes": 530764,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/study_head_to_head.png",
+      "sha256": "0943d0fc439ac1e3744fd233f976134eb99f77ba9d6ccd016dfcd0c5b95da458",
+      "size_bytes": 209812,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/study_paired_payoffs.png",
+      "sha256": "aa4c17fe3b046856459fe6ddbc1d6b1b0f15266c14bc800064777c7bf2eccb44",
+      "size_bytes": 231888,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/study_paired_payoffs_continued.png",
+      "sha256": "e00ea67488597b12b4fe5758a317fa40c4c37801e5390b1cfadd1b6d5ad2c256",
+      "size_bytes": 247341,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/validation_atlas.png",
+      "sha256": "cf22bbe92656958f7bbf5ff2bf7d31e29c9cdc7f4383dec8beabcf480fa42e12",
+      "size_bytes": 302527,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/figures/war_stops.png",
+      "sha256": "5022c1ba17552f91cde797149e5fcbfe6857ffc7ef233c20fcc9a6cf96b75da5",
+      "size_bytes": 155258,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/pdf/active_cardference_combined.pdf",
+      "sha256": "a0a1873611bce4377893ed25b5cc7a452999ddf938c66b5d0c254c2e94fff404",
+      "size_bytes": 8376306,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/archived_learning_diagnostics.json",
+      "sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+      "size_bytes": 8324,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/hydration_receipt.json",
+      "sha256": "da2436d5bb411815305c96085c531a453a358e0ee7bf31cebc4d94a65c5ba993",
+      "size_bytes": 67647,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/manuscript_composition.json",
+      "sha256": "84a024e4f463dff7b1c786f6da45dbcc9bbceba3c31d1b969b85d9c8b53a83f1",
+      "size_bytes": 3720,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/reports/render_binding.json",
+      "sha256": "d8c92094059b27ea741afeb2ee54f4dab5aa3e4f2d3507ebe46394f4bf7be656",
+      "size_bytes": 1868,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/_combined_manuscript.md",
+      "sha256": "b50b5bb5d20f56131e2c08e3b4e14346bcc3f3a4a835cb85261ef01a19911a81",
+      "size_bytes": 200824,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/asset-manifest.json",
+      "sha256": "67312c90a49c9a2854f832389ddf544d7ff5f54bb565500417829f31d54b1417",
+      "size_bytes": 52210,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/CONTRIBUTING.md",
+      "sha256": "89e1f87f7daa9271da9e6c437fe7b05ccd7e29c1ee0e297e782d8a3d7def63ec",
+      "size_bytes": 13948,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size_bytes": 11358,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/README.md",
+      "sha256": "9519dee783f7de787b1020d8cc9d5a3bc0d75b7f12257b429d59c705ec102694",
+      "size_bytes": 9885,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/assistive-mml.js",
+      "sha256": "8dee0419cc058dfb9b1702dd433a10656eab9096cfd8e1226096abcdad8377c4",
+      "size_bytes": 3454,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/complexity.js",
+      "sha256": "47f16a2f055bb36b483731d757b740a04d8e93868e20a047f5fb13e49432c374",
+      "size_bytes": 12504,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/explorer.js",
+      "sha256": "5fd8001067e4a4f5edf7bee4107917bbb7bbc55021b7360890290453e75985af",
+      "size_bytes": 47176,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/semantic-enrich.js",
+      "sha256": "a938f9d5ea97175e021abb25c4908af8cd1e2e532d54bd6aa7ada2bde948285e",
+      "size_bytes": 4566,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/speech.js",
+      "sha256": "ae267236e791ddf77b745b4b3918895d318866c2ff95c3081d903c4d77d42ff8",
+      "size_bytes": 20160,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/a11y/sre.js",
+      "sha256": "2c298b532a5864c5ab7e086c3d590eebfeea49a687709fa731ac63061b133849",
+      "size_bytes": 250727,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/adaptors/jsdom.js",
+      "sha256": "817411eab7e785def9679914fa14f0b80b083fa95f133d6e7288f2155dce8730",
+      "size_bytes": 3122,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/adaptors/linkedom.js",
+      "sha256": "6b66203cfb6d3c94450c7f0d674aa9e16a38cdda7405f480a39cb10bfdfd6c2e",
+      "size_bytes": 3575,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/adaptors/liteDOM.js",
+      "sha256": "5a47ad9ccf5312ad77e10987f29b9869fce943a6821d1b7c4fc311993a0c6828",
+      "size_bytes": 13586,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/core.js",
+      "sha256": "42dd47fdeefac04eb174ae041e85ccba2cc74794ac1f8abe62f3aaf0292b59aa",
+      "size_bytes": 124103,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/asciimath.js",
+      "sha256": "149ba0c43be751d66d7bc3429070388f4344af52279ced7b06086761ed84062d",
+      "size_bytes": 103858,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml/entities.js",
+      "sha256": "b834cfcce2be1ebb9286c6214cb6ce776d5dee48f24f7d067b9a4dc1c6522e68",
+      "size_bytes": 29055,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml/extensions/mml3.js",
+      "sha256": "ee3d5ff00f530cc43908a11380c14814c9d2cb727bafb69e288fc14d9f87c26f",
+      "size_bytes": 27625,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml/extensions/mml3.sef.json",
+      "sha256": "0f0eef793f3b97df3b10c386e23528938eb82f7d180affe694397e7346f03a87",
+      "size_bytes": 192556,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/mml.js",
+      "sha256": "da9332cc7e138b69832435dd7eb5621de303904babd973b32d80778055161b4f",
+      "size_bytes": 8505,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/action.js",
+      "sha256": "12f3fd4881913b68e9fa2e0fec9ed9ab12766a63bf1a876054942933cf382dba",
+      "size_bytes": 1673,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/ams.js",
+      "sha256": "d7b94bc1ad3d77ed67041a1d0be68a21019bdf97b7fb62b66f44364c48b47800",
+      "size_bytes": 20891,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/amscd.js",
+      "sha256": "4802d71dc3551ad99ce30c9b27f134e68c7ddef737c5330dc848b52d247e9fc5",
+      "size_bytes": 4085,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/autoload.js",
+      "sha256": "c6bd640aa218e249e13c8332b3fd28970294a4d143600fbf9396b77513dde6a0",
+      "size_bytes": 3161,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bbm.js",
+      "sha256": "296f8b327eb6e571d625fe9c36ea92a539f81bd57f81099dbe4b396ee00b2c46",
+      "size_bytes": 2049,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bboldx.js",
+      "sha256": "6ca2519b4db59c5bce5e4d6c0d2cc7db412d39e62ee3076231fbe69510c85c07",
+      "size_bytes": 7303,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bbox.js",
+      "sha256": "e64f41f888f5df6d749f55d9c3ab07aa2d7161f2e045c8502794f81eaba6a846",
+      "size_bytes": 2102,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/begingroup.js",
+      "sha256": "da80b4b4b0894aa65af1c67bbb1b0d51071fd59ab2343125d22790bbd61034f2",
+      "size_bytes": 4098,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/boldsymbol.js",
+      "sha256": "f7f3415069429d1d70a371961213bd20b78d928b097cdaa2df84848fa6467110",
+      "size_bytes": 2290,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/braket.js",
+      "sha256": "c36fede11fb3612b44831aa91291d8873bc3bc6dbe63d845e07e096d23cf9dc6",
+      "size_bytes": 4574,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/bussproofs.js",
+      "sha256": "d7e81a012646a1a57b680b78bfa2572812fd2093e1fcd10267e6ab82bcc988e6",
+      "size_bytes": 12096,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/cancel.js",
+      "sha256": "236a5a983bf07170e941073537ea5370f6862c613fd53d8a73294f449bdcfa93",
+      "size_bytes": 2085,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/cases.js",
+      "sha256": "b42f9dc4e27fe75c49fc0e633ee776c9d48762026eaef3c041afca7291097912",
+      "size_bytes": 4107,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/centernot.js",
+      "sha256": "c321e8a8c4b644dc7a5d8fe94d96ea5fad6c2da9def82dcc7797d1d86fad5ac9",
+      "size_bytes": 1978,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/color.js",
+      "sha256": "440ac2fc4f7a8b64e9eef2fea6f5681afb9036b57361f02d6a1cf03113c8bee8",
+      "size_bytes": 6654,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/colortbl.js",
+      "sha256": "efcb66256336adec642e975e39583efe15f312b45594d83c2dbca9d7e1ab8d89",
+      "size_bytes": 3015,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/colorv2.js",
+      "sha256": "c13c24f98298ffc333bd55814780eaaa8fb693d5aeb47e8d1db282da2de9afeb",
+      "size_bytes": 1354,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/configmacros.js",
+      "sha256": "c78fee196b983c76f904941337a2e50140ad3db533d22b433bdccfe4eb934529",
+      "size_bytes": 2418,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/dsfont.js",
+      "sha256": "08ca01b61527e4731a2cf1a1e3918ed76403d74e7be5edd563cca07ad18ad3f8",
+      "size_bytes": 1804,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/empheq.js",
+      "sha256": "5396ede7c71c610592a84abc4a6c923a1419254d1bdb1664a75bed1ff77b8b06",
+      "size_bytes": 5776,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/enclose.js",
+      "sha256": "025b3b22addfb255318c8025f815b0a866decd0ba5c9e703380e5938aad8d00c",
+      "size_bytes": 1561,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/extpfeil.js",
+      "sha256": "92a62ecc6ac1d35e6a0fbffe488df958892c612c6b565d9b5ea945e5a3c861f5",
+      "size_bytes": 2275,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/gensymb.js",
+      "sha256": "02e048fbfb9c57a4d73956da2fc753259285cfb34d9e8c67634fbe2f19b64eb3",
+      "size_bytes": 1420,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/html.js",
+      "sha256": "7b44445208c13e31b0bff2782ee2ab8d266e83f71a4510ec6c42051ee6265439",
+      "size_bytes": 2643,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/mathtools.js",
+      "sha256": "8404f205a638882972121282788aa2f12fd0073735fe6b7338b56592f75e1f82",
+      "size_bytes": 22269,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/mhchem.js",
+      "sha256": "0c7f381e9430c60d4777b27c5ead77504e3f9f94f905dd42451658199f979a39",
+      "size_bytes": 38768,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/newcommand.js",
+      "sha256": "8948df8ba8a6576fee8e2bd1b54ca17c994d0cd5e1614a27c742b306e797d4fc",
+      "size_bytes": 8609,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/noerrors.js",
+      "sha256": "6fc55b14b8a30ccf739b72c85ccf0795b169e13c70571cf582500a7ad0b9c477",
+      "size_bytes": 1073,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/noundefined.js",
+      "sha256": "ff6259ac0ed8299d843b6322c9e8f0510cd69d05009ae967ccd651137bad5155",
+      "size_bytes": 1214,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/physics.js",
+      "sha256": "8fe52feb18137b4fee13e46d3c0b2a4f8f3c013fd044afa7b476b9451ba11276",
+      "size_bytes": 19378,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/require.js",
+      "sha256": "6b183f49d8a6405e13fb144985d32b866c3b451fb065d1acff75fde9edce9ec5",
+      "size_bytes": 3847,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/setoptions.js",
+      "sha256": "b0bd6d65178e36046cac33e723f7a234d86753cfbfe9239438f61b454d8bb4c4",
+      "size_bytes": 3559,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/tagformat.js",
+      "sha256": "964f2c241383922a2720258da79eaf9e1f3f7cb3c37505aadd151d41289073e8",
+      "size_bytes": 1803,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/texhtml.js",
+      "sha256": "0b013ad027fa538fec76b6bfea334479b0aecaed21c76c8e70896d196fd86699",
+      "size_bytes": 2334,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/textcomp.js",
+      "sha256": "c4043889e9ff264cee5ccfe65c4359d62ccb79a5ff4f68da33e898286c36d69b",
+      "size_bytes": 4965,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/textmacros.js",
+      "sha256": "189b9e128e151b101c98d6de9b6a71373942b00cb5e3d81dcfed670a8f2b9dac",
+      "size_bytes": 9994,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/unicode.js",
+      "sha256": "6a2f8f999477acd11efd03e15307f6e8bd9d2015f39a9575e5ef52416555727f",
+      "size_bytes": 3416,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/units.js",
+      "sha256": "6df12c26d251dd6e58b52f88cf68302497f05b1cd30771728893efd1ace17620",
+      "size_bytes": 1948,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/upgreek.js",
+      "sha256": "9938c31a9ef3d7fa11f2c9b31caa7f167c3197ff1d5fe50415d954dfeec8be33",
+      "size_bytes": 1989,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex/extensions/verb.js",
+      "sha256": "966760213aadc9be8382b58fceac9b0f98e9779265c2f3be976d14c2c73980da",
+      "size_bytes": 1609,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex-base.js",
+      "sha256": "0fc39ea0232472bcdad1201078f957e2943700a438b25c3082f46a5fefa3c5f5",
+      "size_bytes": 107634,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/input/tex.js",
+      "sha256": "334ed40b1786db7fd08a9ace97f2a0823ec8559288f852b9fd79209e615cd18e",
+      "size_bytes": 148186,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/loader.js",
+      "sha256": "8adf230777d0293c748159a2748b86436f2ead846c9120ecc44005cf0162e79e",
+      "size_bytes": 10779,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-chtml-nofont.js",
+      "sha256": "8dbfa5262451891244bf419b262ced082fff8a022c058839def686f6a71ccf35",
+      "size_bytes": 705724,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-chtml.js",
+      "sha256": "8d61acea5a1ef6f24b9c2317939ffbf86059a5a2d2727545576343b8db15dd0d",
+      "size_bytes": 814290,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-svg-nofont.js",
+      "sha256": "cc350e467b1c7699e11b7801b84c6137d23c914cf476ab27951ab2bbc19a5718",
+      "size_bytes": 692232,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/mml-svg.js",
+      "sha256": "7fb2b0d6a9317bf223cda339d23c520f5c1d708c92fa015e55bb8f243976c274",
+      "size_bytes": 1667422,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main-setup.mjs",
+      "sha256": "4b5d2ed891a8187d28c7af607055cec668db63a0efceea4e749816343a7141b7",
+      "size_bytes": 238,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main.cjs",
+      "sha256": "758ab6895502e137456b02e49afa5775b121d22cc1f5402d7815ccee4cb5c220",
+      "size_bytes": 134,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main.js",
+      "sha256": "1b28732fe32051ca27038e520ce017c04978cc6910ea9bd1fbb3afccbb3abf38",
+      "size_bytes": 160038,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/node-main.mjs",
+      "sha256": "c1d9b7b302911dcf497db800e6b6379ae76e06bc6d96a2045387ee9f72b0b04d",
+      "size_bytes": 130,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/output/chtml.js",
+      "sha256": "e2207b0d548f149599f8718bb5b5d777938a229eba3d45605cc635d4daa6083e",
+      "size_bytes": 170430,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/output/svg.js",
+      "sha256": "8c1bfccec44b59bf79077a1a8ea940eb00ca2242f73933a1affb8de151d44d41",
+      "size_bytes": 156968,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/package.json",
+      "sha256": "9e67d63dc89d3918940744d500fa647be69237557ee6820e7b0bbfd1245d92f9",
+      "size_bytes": 2435,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/require.mjs",
+      "sha256": "399cff836df7d7cfa42bc5459d69e334074b50a9473b42bd8beac21108ac0536",
+      "size_bytes": 87,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/af.json",
+      "sha256": "217f66e09ef8e529ae5a9766743be3cbd1b1a7c10cd585118951d0b2dab65799",
+      "size_bytes": 265538,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/base.json",
+      "sha256": "11957a3cb228674cbdb0b6faf95dc462525ab6e98836e94ef56ee6ed23a8632d",
+      "size_bytes": 212257,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/ca.json",
+      "sha256": "e4acd24e5451e739183201152d3b825a80643bbe24a558c8dd87fcf779f3189a",
+      "size_bytes": 246552,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/da.json",
+      "sha256": "5fdb2dd80e02204830d518f118d83631af1cff17e34cd401643a469b46c512be",
+      "size_bytes": 246592,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/de.json",
+      "sha256": "1f287fba2a92f40ce0da3a792c76219cd0670cfc85cea0afc95d906a62333361",
+      "size_bytes": 282047,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/en.json",
+      "sha256": "f8007b522fa58710ffd495402adeefeba40b5aa76d8fcbf88b1561ec7cf02176",
+      "size_bytes": 361983,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/es.json",
+      "sha256": "49ad325456cbbd4f0697c38c1f50b6a7442607f852861d9e841af64d00a31dc7",
+      "size_bytes": 250126,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/euro.json",
+      "sha256": "564c10b1ecae3d161a50fbf13965b9d326d24d8c5e172152a16253f6334375ac",
+      "size_bytes": 12781,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/fr.json",
+      "sha256": "cac5b2805cdc2203c13b549bab4b3257a5241483279b34f01a7bf79247a14034",
+      "size_bytes": 274459,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/hi.json",
+      "sha256": "e2c3c649ef4f20d2468db696433858c5d45494b235aab01ede8ee0c77388209a",
+      "size_bytes": 392603,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/it.json",
+      "sha256": "e7cac9b00cc799809174baa6b6a7b29c8b08eb708de2cd059de129bd013a122c",
+      "size_bytes": 280062,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/ko.json",
+      "sha256": "849a5f8eef8887589da4d3c1d503ef817dc2c9b352a4ea896150bf32152371db",
+      "size_bytes": 391103,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/nb.json",
+      "sha256": "a996b0be579879340cff2293b9f2c786d1436a523d3c25cfad8ca3d992122e26",
+      "size_bytes": 258986,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/nemeth.json",
+      "sha256": "16f30ad5bc7db02bbcce4623b108626f1a73d65660799891f23efd76dcaa333e",
+      "size_bytes": 227472,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/nn.json",
+      "sha256": "0399c3cf0f3ad8febf24eaaac2cd362b0cdbe87cb568c9be5f9466f8dbd398fc",
+      "size_bytes": 260399,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/mathmaps/sv.json",
+      "sha256": "f5d9abd834735e541479d8bf817f481eecaa05a794c624aad08d94f6106d91c2",
+      "size_bytes": 270191,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/require.d.mts",
+      "sha256": "946701066b1225bbb539cb3b7b9dfadfea309b7dfb728dc28e59599af97c102d",
+      "size_bytes": 44,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/require.mjs",
+      "sha256": "399cff836df7d7cfa42bc5459d69e334074b50a9473b42bd8beac21108ac0536",
+      "size_bytes": 87,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/sre/speech-worker.js",
+      "sha256": "2c5b0691ac3f7cb7bae7ff22f8c0e86f4ea8e166f6fa98b89e4f1c271e4f61aa",
+      "size_bytes": 413128,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/startup.js",
+      "sha256": "cab06bae4a7feaaa35e46864114aff781916f67372d75e07886edd502a999654",
+      "size_bytes": 16304,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-chtml-nofont.js",
+      "sha256": "e0024269e6d2664938408b4da2cc9df590f3522d3a6411df4f02676b2f51f48e",
+      "size_bytes": 853004,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-chtml.js",
+      "sha256": "32ac4b624e6ef7a6315c5ece6152e4b510ab1b4c54b85af1271b0ce86f3b2aea",
+      "size_bytes": 961589,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-chtml-nofont.js",
+      "sha256": "bde73c8e18827fc02a4d17f3c1cd48a2dc1680913274ab431177cbec92ace1d2",
+      "size_bytes": 853136,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-chtml.js",
+      "sha256": "aa846556b4b93409d74924a231f157c0af02f686c6d752326dee21dbe6d0611e",
+      "size_bytes": 961702,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-svg-nofont.js",
+      "sha256": "74e6bc7f05f6e5edfbbd3cb70ff350bf63c9fbb0046012b9d66de07cc2e40f64",
+      "size_bytes": 839644,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-mml-svg.js",
+      "sha256": "c954a0b8af4d6f3c2a7e12079df995e1d1e502a717a806f05af7def65b0051f9",
+      "size_bytes": 1814834,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-svg-nofont.js",
+      "sha256": "e14574ce02d185601ae5be1ab6241fab173a58d3e67cc11b6d36564570d7760e",
+      "size_bytes": 839512,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/tex-svg.js",
+      "sha256": "8fcdaf8760790105412b6b5a087cf189f84abc8ed81731190363352dfcbbb44b",
+      "size_bytes": 1814721,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/ui/lazy.js",
+      "sha256": "436f35757f9422fb516f026d8126eb24ec5612d5533149defd919d94e702ebb2",
+      "size_bytes": 6350,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/ui/menu.js",
+      "sha256": "1b4eb85af603b8e57ea842c3f83182a447c45bb3e27100dcda5085a82f54e07e",
+      "size_bytes": 73514,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/mathjax/ui/safe.js",
+      "sha256": "bbbeac7ac57ffe3207545e70fdd16fe005d5b2cbd3cd92ffe8f5b2c53aa8baf1",
+      "size_bytes": 6202,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/PUA.js",
+      "sha256": "faeeb94bcfc5cf4c6a15568ef9bce2ba55fbd60b00ade76c100e439e2b39dfc6",
+      "size_bytes": 21136,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/accents-b-i.js",
+      "sha256": "81ae817fe6dc5da1dd4f4d2f3ba7669ac1d58c3e6f06374b84d3e238873287b2",
+      "size_bytes": 13491,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/accents.js",
+      "sha256": "74cec63adf385dd3c985047af47283a760b076cdaf163fa3f0c68291c3a7de06",
+      "size_bytes": 7489,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/arabic.js",
+      "sha256": "fc4cb124ef82594db782ca227d6b97ae7691514ac82efb1b8b67f950963f0285",
+      "size_bytes": 4325,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/arrows.js",
+      "sha256": "d9bfe607be458d1676f200ce0d56567468a2d24409de6ed1846e4e6284404f5b",
+      "size_bytes": 13332,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/braille-d.js",
+      "sha256": "ed2e1a3e81a51c4da908c04c0a4ac6cfd2597f3ea10c4bb128dad12f73ba783e",
+      "size_bytes": 6081,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/braille.js",
+      "sha256": "f871346efc413d43f14d7e129adcee9c51d9506a377ea6e140ba09e09dfc79b6",
+      "size_bytes": 6084,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/calligraphic.js",
+      "sha256": "e3fd30e7c0790a206c04034c311068ccc3676ef2827bf7a3558e1e3b9d5d1faf",
+      "size_bytes": 1903,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/cherokee.js",
+      "sha256": "74a92e133c362d42d2d9c2a9c4ff9d99b18bc63d4bcbe4b1adaad2d712eb4509",
+      "size_bytes": 9878,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/cyrillic-ss.js",
+      "sha256": "e265e264d9fab0b2bb19069378fef47b948319879b2e60f1f6907d0174be982e",
+      "size_bytes": 25968,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/cyrillic.js",
+      "sha256": "c92285cf373060e09ed4cd57a05cde6c38f51572359223a42bed387dac7fbb0b",
+      "size_bytes": 26519,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/devanagari.js",
+      "sha256": "de19b77c41530d8fadda465db91b979f24281c2fac2ded9a178c33e60c645b2c",
+      "size_bytes": 3487,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/double-struck.js",
+      "sha256": "967a71c5a28c5f54e03f6f62f28c598ab0981b2b70b42decd8d54429e762c7cf",
+      "size_bytes": 2438,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/fraktur.js",
+      "sha256": "a68b67725b09cdb805e215e53bab0175c90c130ecde97bb4e6368955e673e6a5",
+      "size_bytes": 3925,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/greek-ss.js",
+      "sha256": "48438e243787933d1c96fd394b2dbc67ac4181fd0b5c1e69601cd33390333839",
+      "size_bytes": 31582,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/greek.js",
+      "sha256": "e4de8cf88a4b6a46e4d2a23e3c02dd20bae754455edf9d1cbdcf8478dcba83e3",
+      "size_bytes": 43018,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/hebrew.js",
+      "sha256": "c78b5568be49f01daa506a8f6e18d56ffc72a46ae917518c73356501bc945196",
+      "size_bytes": 15999,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin-b.js",
+      "sha256": "677e2442e55f1809c86ed0d8dd2ef7a5dd21d98f9b69499c108f22ed737be5e3",
+      "size_bytes": 13059,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin-bi.js",
+      "sha256": "f1d81b45c1203bef4dc079642874ba007c2759ece16557b43b381c69283ed298",
+      "size_bytes": 18357,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin-i.js",
+      "sha256": "d69a0aa5cbc52884cd49acdba537fc19519c52ec1cd74440efedf5b26ceca7da",
+      "size_bytes": 18390,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/latin.js",
+      "sha256": "c6fb09a835ad4f75832ea5f71cd6f04bf297043ff84fcb8d754d4f39b541cf3a",
+      "size_bytes": 13614,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/marrows.js",
+      "sha256": "2b3debf0248576cf186cd6a661b86c382b417f27723a9796ba520e85747260b2",
+      "size_bytes": 3803,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/math.js",
+      "sha256": "b0ecd3f212b526d083e039732495388fe3338bfff5ef3c4bbeb936e0f8cd3202",
+      "size_bytes": 9487,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/monospace-ex.js",
+      "sha256": "c5e669284461292e33e57efb0c39c6c99ec3652751ee7332e3a83b6bbea7c391",
+      "size_bytes": 26417,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/monospace-l.js",
+      "sha256": "50f3e52dac3b9a3ff56d6e7580a7698d9bb147adbfce765bae2c49da0c52613b",
+      "size_bytes": 13021,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/monospace.js",
+      "sha256": "844b13fb200d74a05d6223476c10bcd8ab8b820a7b86cdd72d36ac5ce05b2100",
+      "size_bytes": 5167,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/mshapes.js",
+      "sha256": "7d967474501cde4fc3fb9d73b2382e4239e9b6f48d88713cd1e6a376c50b2856",
+      "size_bytes": 2832,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/phonetics-ss.js",
+      "sha256": "c97c4eb8581ed64b309fa75fad141243db10b13b1ae300b4c9ff0c103b2d8b4a",
+      "size_bytes": 14216,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/phonetics.js",
+      "sha256": "55369f1d856848bbeeb3cbe07613de271b0e74470a3bb6c6e048b57195117821",
+      "size_bytes": 11523,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-b.js",
+      "sha256": "0a82fbd7eacd30ebf9bfe1223a0ceac0fc6b5a2cce44de6293d2e4768b38fb6e",
+      "size_bytes": 13508,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-bi.js",
+      "sha256": "929604727ee58c7c235bb22d02360e032aa3d67130e2d8bbe34fe23017b5c48f",
+      "size_bytes": 18577,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-ex.js",
+      "sha256": "6c3a2a815e99ee61b08a7b663dfa964578a941fa3483c8fe6c90df857da23fc0",
+      "size_bytes": 48231,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-i.js",
+      "sha256": "ecb0793591a8152877ac5f17a2d2f7160818146b1a9822fe2fa8591e9848b30a",
+      "size_bytes": 18010,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif-r.js",
+      "sha256": "ec5a44f5e83fcb7e74d814578102e01bc5c08c05b9b2f3769212e1e4176734f4",
+      "size_bytes": 13288,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/sans-serif.js",
+      "sha256": "06632edfc5bd2d36567cfc95a3f1b013c20aeb8bef55bce4a56358a163609573",
+      "size_bytes": 24097,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/script.js",
+      "sha256": "2156b2bc94ec9f36483a38745c6e69c8216c82ff38e099d01d6c8de06917698f",
+      "size_bytes": 3863,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/shapes.js",
+      "sha256": "206dc0a77318ba225cbf59c5bf7dc6bdc4b888e63010400a01a8a21207b6741b",
+      "size_bytes": 9273,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/symbols-b-i.js",
+      "sha256": "6c37eb4f5d383be98b6afd4b54e34baeab2cb03feaa2cd1b039cde05b23d2d7b",
+      "size_bytes": 5815,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/symbols.js",
+      "sha256": "df533fcba360f25c9e0a4aadd73df4c08234192cd68cd2a6cbaf8e46ad973c8b",
+      "size_bytes": 8270,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/dynamic/variants.js",
+      "sha256": "7192f518e3aa41850d197224a2658a41cb2898157600dccee9adac35f0310c8b",
+      "size_bytes": 1322,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ab.woff2",
+      "sha256": "23503d988a71210f9f8f3712bebab9de3ea41529eded8c0e9d927bca241409e8",
+      "size_bytes": 9776,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-abi.woff2",
+      "sha256": "ab618ac77e5131a73089ec6bd8a457a257fcc3f16b6b490fba08fc0e45fbd7ef",
+      "size_bytes": 10868,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ai.woff2",
+      "sha256": "988e8138c4e208b00f3333bdcd45a5fb9149a670cbce3609c208c2874e99e725",
+      "size_bytes": 11768,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ar.woff2",
+      "sha256": "8674d6def58d6312525bc878f5483ec8862eb7a0b81425e74ed3a506e7dadd3e",
+      "size_bytes": 25628,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-arl.woff2",
+      "sha256": "4e7e4a07d10f0864e0fd78ec187b5833c2c4c7c1959d8c56ddd222a5c931a3bf",
+      "size_bytes": 7120,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-b.woff2",
+      "sha256": "13ef1ee194fb2481914baf0e3e6fccac4e5e40fcb6e024808d28e289833232ac",
+      "size_bytes": 8768,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-be.woff2",
+      "sha256": "0c755ea083e396f5d8980478d8827838af0deeb6913f2e758c0c7dd0d104011d",
+      "size_bytes": 9676,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-bi.woff2",
+      "sha256": "45ccafa759bc0f3b18b535bf255697ffd7feaa033411913c8cb17dc709dcd0ca",
+      "size_bytes": 9536,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-br.woff2",
+      "sha256": "b8a880952eeeef2a2652f50dc8630fc364c7381f4f85b6eb0d1aa11f9e4b1f2a",
+      "size_bytes": 3512,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-brd.woff2",
+      "sha256": "a6584ad9499e6e36d4ce2bf42ed8fabeb00f4d5144b23cef1d9237a1f429def2",
+      "size_bytes": 3868,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-brk.woff2",
+      "sha256": "fe3268dc6d731e2d25a4ecb09fa877e35e8624fe154bea14354a26b3866511e1",
+      "size_bytes": 856,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-c.woff2",
+      "sha256": "31cd619b06759ea878b498d0fa0e4340f64d2293d5e7f7dc6a8e37d1a0696449",
+      "size_bytes": 5924,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cb.woff2",
+      "sha256": "871e82607c35d207b80445b1bd7d513e24b58c3dc232c28497ea7dc3ed6efad1",
+      "size_bytes": 6168,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ch.woff2",
+      "sha256": "dd5a1885ce9144515a3bc926db5572dafc38bdfad89054e9ab075b4a8cf4fa9b",
+      "size_bytes": 10200,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-chb.woff2",
+      "sha256": "6ce465433f451e5f4153863b13c98d2d25ee4828b4e9a58cded560de1fe737cf",
+      "size_bytes": 10272,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-chbi.woff2",
+      "sha256": "eec361d6a31a07abf301bf08f5e5b64aa41adc13875adc11e088b48ba78376ea",
+      "size_bytes": 11588,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-chi.woff2",
+      "sha256": "92b122e11e623ddc0d13374e86fa4ab5c86a6dc55a96682b8c047570255b572d",
+      "size_bytes": 14212,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cy.woff2",
+      "sha256": "edf2f18ca72af1b3c0adb583a3051d0d69814bdda94cc73ac205bfd0c9e3cef3",
+      "size_bytes": 21988,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyb.woff2",
+      "sha256": "8729533e2f67c3eec1de6c621838f2ce6c328d15684605cb7615c2eb482a3027",
+      "size_bytes": 21404,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cybi.woff2",
+      "sha256": "fa92c99e8f0c9c9e6a8c75e67a2a603bcf753c15077187b3ce5d7ac51ee2d758",
+      "size_bytes": 29248,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyi.woff2",
+      "sha256": "4018e0686de9f8244ca41c136af074a97bef056953c0be9b2eeae281ecd5f2d7",
+      "size_bytes": 37772,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyss.woff2",
+      "sha256": "88f5b0a10033f6d203bc02e9585c247c328e78afa5d51fc47c27e1b1dca78cc1",
+      "size_bytes": 17156,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyssb.woff2",
+      "sha256": "7b8e58f4298a59b6aed2a023268301c905454d3948c2d907d4e2f6e3f95a3a1e",
+      "size_bytes": 15036,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyssbi.woff2",
+      "sha256": "2e1facff7ad69f73c53931aaee1c4cecdd04c802611c4a0147c104c8102cf56b",
+      "size_bytes": 15616,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-cyssi.woff2",
+      "sha256": "a5175a179161b0d5113432212cf29f1c4d5ec98dc26644153adea8c7341c10f7",
+      "size_bytes": 18108,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ds.woff2",
+      "sha256": "33e45197443dd2f1634f0001b9c2b259ac9baab216c215d044761ca5f9d5300a",
+      "size_bytes": 10056,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-dv.woff2",
+      "sha256": "d683fe704d8ff39e3c31a1d26018b0131df0198f72b5ddec75b7c9ba76c30310",
+      "size_bytes": 10420,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-em.woff2",
+      "sha256": "40d86d176f0e5667b3129b2c6f6dd669b9f2e2f8ab0c464fdf9fa693aa5ae408",
+      "size_bytes": 2208,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-f.woff2",
+      "sha256": "351c04729fe810eb15cf94bcea74c223581d1d3a32543203e9a771a8ced1a474",
+      "size_bytes": 10032,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-fb.woff2",
+      "sha256": "37b1c72acfa556328c12a4e167bcd4cdc30b10724ab56deb14ef4d041cfbaf0c",
+      "size_bytes": 10572,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gk.woff2",
+      "sha256": "acdddaf6f908ef48fb552094aaedf134c068df18ea464e8e7e63d7e587a55c41",
+      "size_bytes": 25476,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkb.woff2",
+      "sha256": "78fef6e66393c136dd79fd0de84efd856d202761784cfeb70b152b1e3d81737b",
+      "size_bytes": 23444,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkbi.woff2",
+      "sha256": "ee08ca223300f8bb34ec9848215b1a25815df3d501376c1110b801c0c953ac01",
+      "size_bytes": 26208,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gki.woff2",
+      "sha256": "aafbd9fdfe43815c015bd4aa808799f3d1ffe7620cc742af83e18f9bec2fe452",
+      "size_bytes": 36180,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkss.woff2",
+      "sha256": "e16f520858391070829931a4601bbafc8914b9b48dfd126acfd7536bb4fadcf3",
+      "size_bytes": 13828,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkssb.woff2",
+      "sha256": "b3faf3c1185c187d5b4a8b00f68dadc5e7572b80da6c2cb3eae85291da584a73",
+      "size_bytes": 10828,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkssbi.woff2",
+      "sha256": "09405ef3055a0fadb8afea603ee8826b87ed8bd3139f16c7515f25d2d67edbdd",
+      "size_bytes": 11492,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-gkssi.woff2",
+      "sha256": "6596352c2f95af79325208b79d6d52328f567c9896f329bae1bec96b67c38eaa",
+      "size_bytes": 14484,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-he.woff2",
+      "sha256": "b20ed7d8e9a2adfa94898c786dec2ef308130313c2f1faa99c1d58c81b9d2ac5",
+      "size_bytes": 6620,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-heb.woff2",
+      "sha256": "7dafd7f2e680c4742cc284ba956b4a0bba643cdffbb9801da49ce473260fe97e",
+      "size_bytes": 7792,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-hebi.woff2",
+      "sha256": "d74e0d64aebf354fabff520653c53cc20c3499ea75eb2efb8196d53a5caa689a",
+      "size_bytes": 8140,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-hei.woff2",
+      "sha256": "4bd024fb59dbf93b84ca1a1ca1af01ad22448b33d58ed71e8d26a0d83517fd00",
+      "size_bytes": 9068,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-i.woff2",
+      "sha256": "4c91fab927c7e571500644d3df21b19dab34805b3f272c32b76cc7c8bef35db5",
+      "size_bytes": 10156,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lb.woff2",
+      "sha256": "d7c7c5bff4c439db82bdab3c7d96c2bff31a67bddf79b3f97b2e47cfe86b3140",
+      "size_bytes": 25696,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-li.woff2",
+      "sha256": "ef4640f8cc8971ac3addc029c2c685db81f099f81d6ef4f2383f202a6085af29",
+      "size_bytes": 37000,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lib.woff2",
+      "sha256": "5f3d813c824d4ced5d7006228289cf0cd5b8e007518f3a812b6982c9f626c8e1",
+      "size_bytes": 34604,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lo.woff2",
+      "sha256": "06c120b75bd77b0fbd3ed526c04311a8886f14de7d076e1cfe8ef4d1fe494118",
+      "size_bytes": 10136,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lr.woff2",
+      "sha256": "7d622dccbdab7cf35aacbdb471e13734739a1b85068102fa36f46b684fdca2e4",
+      "size_bytes": 36324,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-lt.woff2",
+      "sha256": "4e5d5cf526016a77fc739430db382a42faad12ed09232ddd69d104a46bf194f5",
+      "size_bytes": 4236,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-m.woff2",
+      "sha256": "4ed6a17c32199e314d0ac833ad01a7878855032eae8567e60cf739bafe9f3acc",
+      "size_bytes": 18236,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mar.woff2",
+      "sha256": "08595a1a65dbedd91657c2188dcd64fc7b9e689973a41ddc6b7304b16562127b",
+      "size_bytes": 8404,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mi.woff2",
+      "sha256": "3f358775a99f8f3be0a5c5fa3950c198d3fa43caa1fd8d432e7cd2853d1a36c2",
+      "size_bytes": 7628,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ml.woff2",
+      "sha256": "5b20280d35010ee7a733be0bfdbcb665f29b7d840a4313ad21cb577aafa1450a",
+      "size_bytes": 36308,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mm.woff2",
+      "sha256": "5c157ed83d3cea1527ddaaf78ffa486b079cce588d942929a2cdd177dcac8587",
+      "size_bytes": 27752,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-msh.woff2",
+      "sha256": "ca02b23030e417d5c0cef03f73d5139ddaf67dd11a5593abbdf464941b268d20",
+      "size_bytes": 9332,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-mx.woff2",
+      "sha256": "d03e7a6b56802a3bf08e292d088e6105ef8f8893ca405e67e628fd3cdad55605",
+      "size_bytes": 79188,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-n.woff2",
+      "sha256": "d0024b2948cdfc34b1693283459791d50e0769ff81a47f082db5bc6737e267ad",
+      "size_bytes": 97280,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ob.woff2",
+      "sha256": "d09ec10526a2124f42c4ad5d199ee6ba65e9ba98c1a257072f8a93d806cbdc49",
+      "size_bytes": 2112,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-os.woff2",
+      "sha256": "3852a2f36709b4b166fd7017a10015db6a436832d88b8a86e2821b259e590536",
+      "size_bytes": 2168,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ph.woff2",
+      "sha256": "126b1b9c5bcada9a1c30e443e270cdede8cecf5792068ad226bec2b5bd1ee005",
+      "size_bytes": 14780,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phb.woff2",
+      "sha256": "90cbd5ec0b87295c994ac229f7257b08b5f4a5dbdc09120b0cc269120bbad42c",
+      "size_bytes": 14460,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phbi.woff2",
+      "sha256": "056b595598cd3741ed5c1f591d0e57eaeee4ba602e8c67bc275a3bf23b0ba831",
+      "size_bytes": 11776,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phi.woff2",
+      "sha256": "0261ee0cabb3cd051ffbdbdc7bdac0282b594757098d534f02d04abaa0c078ba",
+      "size_bytes": 14956,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phss.woff2",
+      "sha256": "78f30aba5e84924019d8e40b42ca2aab145070027ce44e452ed191c163af562a",
+      "size_bytes": 12156,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phssb.woff2",
+      "sha256": "d809be6be9ccd908063a1269e22261baeb2272a8652c36b73569e7010bcfdc58",
+      "size_bytes": 9864,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phssbi.woff2",
+      "sha256": "9a21e89154e4810716918e1375cfe7f8d0effaecf301ef5e45f57172f1e2453a",
+      "size_bytes": 10508,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-phssi.woff2",
+      "sha256": "5612565cc6eb9cac64a3625f35e721200f7fd18875866859ff5f31c0a9f09514",
+      "size_bytes": 13468,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pu.woff2",
+      "sha256": "ed0b6bc4d3199150a2dc6a914fb4cf1420cae4e53e48c3b24d95c6aeb87dba18",
+      "size_bytes": 27716,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pub.woff2",
+      "sha256": "7afd439afd4cf0993e243b80a76a35461911421d2e40282a2603d8ab3cfdc51c",
+      "size_bytes": 17564,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pubi.woff2",
+      "sha256": "ee19ea697444f3289effaa24bfbb0b38aaa0d16f1aebdac4812fb320ab5d613a",
+      "size_bytes": 15732,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-pui.woff2",
+      "sha256": "43b7eb56814ca80e63e9bbef3046095e0e4648cfbe04e798db028b2dbfac8c65",
+      "size_bytes": 18352,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-rb.woff2",
+      "sha256": "5acc8b63131039db97d31ad211ddc23586f9596e37ddad44c2f2d354957221a0",
+      "size_bytes": 4216,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s.woff2",
+      "sha256": "a6ce7b72e236f524497e35c8350fe5938baebb2a9879545bc3bfba82e4d841e3",
+      "size_bytes": 10300,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s3.woff2",
+      "sha256": "c1b39eb7e9845caeebf13745f4f185a48d11110016bba4f4f8529dafa51d1b1e",
+      "size_bytes": 4424,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s4.woff2",
+      "sha256": "cf8d6a85fbcc63649adc6ad9f1bb0dc2f44bcb95240f8ba5fa61ec5c0d8bad07",
+      "size_bytes": 4628,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s5.woff2",
+      "sha256": "00a3fb74bec52ae36f6a3227b27955dd70dd5c21c16b9584374f40650839d657",
+      "size_bytes": 4568,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s6.woff2",
+      "sha256": "7161a49bdc0f7a91bff174d8355912b3d93d368534988d41e5fdd30c31b4c4f5",
+      "size_bytes": 4540,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-s7.woff2",
+      "sha256": "be3e03d888a5a2966e584edf7ad3bfcf0ab4c3fe7e480bfcd6e89a3979b51900",
+      "size_bytes": 4552,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sb.woff2",
+      "sha256": "0728c49d316e1cc347224633bb32afb38cc955d03f4e79bbd51d4e8cf02de254",
+      "size_bytes": 8484,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sh.woff2",
+      "sha256": "6f245bd315e73d75b9ef0eb9bb1d941c813d5ebb7008060d0366c63306e3091e",
+      "size_bytes": 16196,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-shb.woff2",
+      "sha256": "aae09f810882520ed21a438569888ca475d753927670033f1b7be16075501598",
+      "size_bytes": 2056,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-shbi.woff2",
+      "sha256": "0e5c307d49549ccb59249eee23cc797e4baaf7e842dde34af230a3cfaea2e885",
+      "size_bytes": 1836,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-shi.woff2",
+      "sha256": "19f6840f6b4b730459adf083c10ce2705382d6a80a828eb9a4e109b57c9453ce",
+      "size_bytes": 1912,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-so.woff2",
+      "sha256": "025c356fb484f54a2cfa191d99999876fc6989911e953ba9c122470b9eea1c78",
+      "size_bytes": 5328,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ss.woff2",
+      "sha256": "6539658ab3f85c769ff024b20e0fff00ce6b835534c46d32703e9b8f267a2413",
+      "size_bytes": 16212,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssb.woff2",
+      "sha256": "dc948e3bff87f944df158793c0f00c7d2882a61ec29ad57ffa5a84db69af45ef",
+      "size_bytes": 14244,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssbi.woff2",
+      "sha256": "050acbb8cdcae95b8e6336c694254e2d706f7e60949fd050e18de881ee6b59e3",
+      "size_bytes": 15392,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssbix.woff2",
+      "sha256": "eb05157614494ecb700dfe81c41e8b25e422121f027ca542af5f20924756be19",
+      "size_bytes": 30204,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssbx.woff2",
+      "sha256": "95fff1d00ae0216bfd61737c4e96555840d886c6c3d7ca0d4bf7dc16ffef10e1",
+      "size_bytes": 28528,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssi.woff2",
+      "sha256": "e98ccb3de0c399baf295325984ae2969521a2241bc27e0d7558815aa3d00d787",
+      "size_bytes": 17368,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssix.woff2",
+      "sha256": "52c40b3fda6f34aad7e9a11b6a82948aacc8b60d80286f4e3b88e00cd0b829d4",
+      "size_bytes": 30280,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sslb.woff2",
+      "sha256": "bdc5c8054e75000fd2835b5a5670be38d5267fa8028e83b6328e6d4478eaa21e",
+      "size_bytes": 21412,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssli.woff2",
+      "sha256": "8892dbba63c5b049f84259aa999b09f79398a2e05a7217280d6e95bc80bc04c2",
+      "size_bytes": 33700,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sslib.woff2",
+      "sha256": "bc0b35a10ac20969968a44bedd57e581ce35ee3376e9dc14869f6aa118dd688f",
+      "size_bytes": 22092,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sslr.woff2",
+      "sha256": "5538a39f9d7723e351240f1177e1b86d16d0376ad1dd086936c46b2fa3e1a9e2",
+      "size_bytes": 30164,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ssx.woff2",
+      "sha256": "de3a2793d56c0840f934b2cd495152ebe4531e5959302ddf915a7902e80ab614",
+      "size_bytes": 27492,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sy.woff2",
+      "sha256": "8550ed937c2b879ede089668fe3bea050c650aa7547d5b063810a5644c9c7ca0",
+      "size_bytes": 34432,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-syb.woff2",
+      "sha256": "d2696c81c288ec042f236ef472454fab960e574a2a66ec1adf5021be2df45765",
+      "size_bytes": 7912,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-sybi.woff2",
+      "sha256": "647c527e3b52c3b9f319cdfacaf4a998eba696f3cbf244e5f95589aba40561e3",
+      "size_bytes": 11484,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-syi.woff2",
+      "sha256": "a8df51bb9b8da039f03b9029e1a2cd34b4ed16372e2b65b04da56cf57a8ce87c",
+      "size_bytes": 12100,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-u.woff2",
+      "sha256": "cb8ab8d1a46092b8e818d09cfd612e8edb010aa16b4c52553d9099c92f1cf457",
+      "size_bytes": 4148,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-ue.woff2",
+      "sha256": "1e4ba2e3f72b676e3f6ca4304d2434155070a4af62aea2ef5a5fc708a1ac0847",
+      "size_bytes": 4524,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-v.woff2",
+      "sha256": "bda6cc6b5a6f517974f4172951259dfc6f893f20889e80e97956fc3879f549f0",
+      "size_bytes": 4488,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-vx.woff2",
+      "sha256": "1e274b11e400b8f16c010e5fec9bce4b6e53cbfc9f5ec6325148c848c4b5ece4",
+      "size_bytes": 3776,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml/woff2/mjx-ncm-zero.woff2",
+      "sha256": "bffb401878772d813b9da4cdfdead61436d87175a32baada00bfa7455d1b9961",
+      "size_bytes": 872,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/chtml.js",
+      "sha256": "8868803b51423c56fe86ae0101031c18cc80cb512a5ce81251130a84b79a8076",
+      "size_bytes": 109707,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/mathjax-4.0.0/newcm/package.json",
+      "sha256": "d8d8556115d9a9f09cd0cd5cce8e00300a54ae45bb7c6d5e6e631ec842f8344a",
+      "size_bytes": 5000,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/paper-cover.png",
+      "sha256": "23efc1e4bc8f3cd7849462eeaf7fb27b461fa803ca5b96d4aa1f74fd29af7b0f",
+      "size_bytes": 227063,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/assets/source-web-fonts.js",
+      "sha256": "4744b7529bd9a8b4742abea22b4c1b01fb66cd5f3ec30aa482625236854eae45",
+      "size_bytes": 1975092,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/favicon.ico",
+      "sha256": "6ca6e9ffbb22550f6d94bf216e743cc7469a7fc50d8dcf0737b11bf800de7dad",
+      "size_bytes": 121,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/index.html",
+      "sha256": "834648e491f678b85888f9ef09a0c49a5f3f3e356e0e2d3283c8a66933de61cd",
+      "size_bytes": 344861,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__00_abstract.html",
+      "sha256": "1caf560fa22d4a07175efc61c016d25ce8bf2cd031bc50d5debdddf5ece74cbd",
+      "size_bytes": 13704,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__01_introduction.html",
+      "sha256": "c4e5141dc0e48a692d77f62474d29521c39ef06a58aed2fa0f381be775ac7ec5",
+      "size_bytes": 30158,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__02_validation_snapshot.html",
+      "sha256": "2bbcae4e1014a905b0943087b99af614ee96be8c188f8f0e26951ed0bf5f7083",
+      "size_bytes": 17456,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__03_game_model.html",
+      "sha256": "c357bc498061be13100627fa1894a9c711ab211b6fbd2a8f3ee9da563e169654",
+      "size_bytes": 35240,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__04_engine.html",
+      "sha256": "70f36e976e61eb9b95cde50b33faec6e09af74367bf25f50ff7ceee8ded58b6f",
+      "size_bytes": 34318,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__05_active_inference.html",
+      "sha256": "fa727c97f927a932b6aa53a067f4adad3bbd0eaa3e2e954ecdb699c635ba96f5",
+      "size_bytes": 56173,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__06_gnn_binding.html",
+      "sha256": "0844226ad64b365a9c2ca977743caa3287675bd6e7b1d568400facce4e7291bd",
+      "size_bytes": 41200,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__07_benchmark_methods.html",
+      "sha256": "7443384fbec65552ee8fb25f11d31cd1f79341bf3f6494f7d58617f92f0c7cb3",
+      "size_bytes": 53122,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__08_results.html",
+      "sha256": "02502ae872e08f16bf06423b4dd1ae1ffeedb37b4ff235936f4f5b792b0bb66e",
+      "size_bytes": 65109,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__09_discussion.html",
+      "sha256": "943efd0f3e452dc6ac7d3ad9ca8c9bc2675e94a87f1c4e9c5e2ea9b4a574b619",
+      "size_bytes": 29437,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__10_reproducibility.html",
+      "sha256": "25d0d659c622794039513983f67115acd584191252e7edffbde6fdb56cc96e6e",
+      "size_bytes": 30841,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__11_conclusion.html",
+      "sha256": "71d6cf5e5503d3e9897284756129e30146fb098de3d353d2a66fbeb5e169b6f8",
+      "size_bytes": 13519,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__12_gnn_supplement.html",
+      "sha256": "d913a9f89cb470a3c13cc2b5dc37e048e1d5f87dc5f9513a497f4a5dbe8cafc2",
+      "size_bytes": 40106,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__99_references.html",
+      "sha256": "c838fdea894b2477d1275d2ea3846723d5dab959449f7bbab55632482573d9de",
+      "size_bytes": 37134,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__front_engine.html",
+      "sha256": "257e6246f065f7c591d30e8cc53c668df00cd309fb7225bf4a798443c8c2b9f4",
+      "size_bytes": 13047,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    },
+    {
+      "contract_match": true,
+      "path": "output/web/manuscript__front_inference.html",
+      "sha256": "0f5049d6daff9ac75b9b5ea77b5702c18a4472ecfa213c652acdc2d1b4032070",
+      "size_bytes": 12978,
+      "stage_name": "current-output-snapshot",
+      "stage_num": 0,
+      "timestamp": ""
+    }
+  ],
+  "inventory_mode": "stable-local-output-v1",
+  "issues": []
+}

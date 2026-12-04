@@ -1,0 +1,622 @@
+{
+  "record": "kuhn-equilibrium-value",
+  "spec": "handoff \u00a711.9 (Kuhn poker equilibrium and exploitability)",
+  "game": "kuhn",
+  "deck": "kuhn3",
+  "generated_by": "PYTHONPATH=src .venv/bin/python -m gnn_cards.validation.kuhn_golden --seed 20261102 --samples 20000 --iterations 5000",
+  "root_seed": 20261102,
+  "bit_generator": "PCG64DXSM",
+  "rules": {
+    "n_players": 2,
+    "deck": "kuhn3",
+    "cards_each": 1,
+    "ante": 1,
+    "bet": 1,
+    "comparison": "declared-rank-order",
+    "showdown_after_bet_stake": 2,
+    "lines": [
+      "check-check",
+      "check-bet-fold",
+      "check-bet-call",
+      "bet-fold",
+      "bet-call"
+    ],
+    "action_order": {
+      "opening": [
+        "pass",
+        "bet"
+      ],
+      "answer_check": [
+        "pass",
+        "bet"
+      ],
+      "answer_bet": [
+        "fold",
+        "call"
+      ],
+      "answer_check_bet": [
+        "fold",
+        "call"
+      ]
+    },
+    "outcome_order": [
+      "ongoing",
+      -2,
+      -1,
+      1,
+      2
+    ]
+  },
+  "oracle": {
+    "source": "gnn_cards.validation.reference_solvers.kuhn_solution",
+    "algorithm": "alternating CFR+ with linear averaging, exact chance enumeration",
+    "iterations": 5000,
+    "game_value": -0.05555556630495125,
+    "exact_value": "-1/18",
+    "exploitability": 2.7687859567509382e-05
+  },
+  "strategy": {
+    "description": "average strategy of the oracle, sampled per deal",
+    "entries": 12
+  },
+  "summary": {
+    "samples": 20000,
+    "mean_payoff_seat_zero": -0.05215,
+    "standard_error": 0.00913,
+    "estimate_error": 0.003406,
+    "z_score": 0.373,
+    "lines": {
+      "bet-call": 1656,
+      "bet-fold": 4228,
+      "pass-bet-call": 2809,
+      "pass-bet-fold": 4669,
+      "pass-pass": 6638
+    },
+    "seat_zero_win_rate": 0.50125
+  },
+  "checks": {
+    "acceptance": [
+      {
+        "rule": "|oracle value - (-1/18)| <= 0.0001",
+        "observed": 1.0749395699949371e-08,
+        "passed": true
+      },
+      {
+        "rule": "oracle exploitability <= 0.0001",
+        "observed": 2.7687859567509382e-05,
+        "passed": true
+      },
+      {
+        "rule": "|estimate - (-1/18)| <= 3.0 standard errors (regression bound, not a hypothesis test)",
+        "observed": 0.0034055555555555506,
+        "passed": true
+      },
+      {
+        "rule": "engine and rule core agree on every hand of every profile",
+        "observed": true,
+        "passed": true
+      },
+      {
+        "rule": "the engine check reaches all five terminal lines",
+        "observed": [
+          3,
+          5,
+          6,
+          7,
+          8
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "example": {
+    "deal_id": 0,
+    "cards": {
+      "seat_0": {
+        "rank": "K"
+      },
+      "seat_1": {
+        "rank": "Q"
+      }
+    },
+    "line": [
+      "bet",
+      "fold"
+    ],
+    "node": 5,
+    "seat_zero_payoff": 1.0
+  },
+  "engine_check": {
+    "deals": 10,
+    "profiles": {
+      "first-vs-first": {
+        "policy": {
+          "seat_0": "first",
+          "seat_1": "first"
+        },
+        "terminal_nodes": [
+          3
+        ],
+        "engine_payoffs": [
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          }
+        ],
+        "rule_core_payoffs": [
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          }
+        ],
+        "agree": true
+      },
+      "bet-vs-fold": {
+        "policy": {
+          "seat_0": "bet",
+          "seat_1": "fold"
+        },
+        "terminal_nodes": [
+          5
+        ],
+        "engine_payoffs": [
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          }
+        ],
+        "rule_core_payoffs": [
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          },
+          {
+            "seat_0": 1.0,
+            "seat_1": -1.0
+          }
+        ],
+        "agree": true
+      },
+      "bet-vs-call": {
+        "policy": {
+          "seat_0": "bet",
+          "seat_1": "call"
+        },
+        "terminal_nodes": [
+          6
+        ],
+        "engine_payoffs": [
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          }
+        ],
+        "rule_core_payoffs": [
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          }
+        ],
+        "agree": true
+      },
+      "pass-bet-fold": {
+        "policy": {
+          "seat_0": "fold",
+          "seat_1": "bet"
+        },
+        "terminal_nodes": [
+          7
+        ],
+        "engine_payoffs": [
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          }
+        ],
+        "rule_core_payoffs": [
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          },
+          {
+            "seat_0": -1.0,
+            "seat_1": 1.0
+          }
+        ],
+        "agree": true
+      },
+      "pass-bet-call": {
+        "policy": {
+          "seat_0": "call",
+          "seat_1": "bet"
+        },
+        "terminal_nodes": [
+          8
+        ],
+        "engine_payoffs": [
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          }
+        ],
+        "rule_core_payoffs": [
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": 2.0,
+            "seat_1": -2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          },
+          {
+            "seat_0": -2.0,
+            "seat_1": 2.0
+          }
+        ],
+        "agree": true
+      }
+    },
+    "lines_covered": [
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "all_lines_covered": true,
+    "agree": true
+  },
+  "references": [
+    "Kuhn (1950), A simplified two-person poker, Contributions to the Theory of Games 1, 97-103",
+    "Neller & Lanctot (2013), An introduction to counterfactual regret minimization, Proc. of the 2013 Summer Computer Simulation Conference"
+  ],
+  "notes": [
+    "The game value is player 1's expected payoff at equilibrium; -1/18 is exact for this rule set (ante 1, single bet of 1, third card never seen).",
+    "The estimate plays the oracle's average strategy through the rule core with per-deal CRN streams, so it is reproducible from the seed alone; the bound is three standard errors, a regression bound.",
+    "The engine check is exact: both paths take the first legal action, so their payoffs and terminal nodes must agree hand for hand."
+  ]
+}

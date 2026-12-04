@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>05_active_inference.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="8" id="sec:active-inference"><span
+class="header-section-number">8</span> How beliefs and preferences shape
+legal move choices</h1>
+<h2 data-number="8.1"
+id="from-declared-categorical-factors-to-the-posterior-belief-at-a-decision"><span
+class="header-section-number">8.1</span> From declared categorical
+factors to the posterior belief at a decision</h2>
+<p>The game engine defines which information reaches a seat. The agent
+then encodes that projection as observations of a partially observable
+Markov decision process. Its model distinguishes a hidden state <span
+class="math inline">\(s_t\)</span>, observed modalities <span
+class="math inline">\(o_t^m\)</span>, and a control <span
+class="math inline">\(u_t\)</span>. A policy <span
+class="math inline">\(\pi\)</span> specifies a sequence of controls over
+a finite horizon. Following the discrete-state construction of <span
+class="citation" data-cites="dacosta2020discrete">Da Costa et al. (<a href="index.html#ref-dacosta2020discrete" role="doc-biblioref">2020</a>)</span>,
+the model uses a likelihood <span class="math inline">\(A\)</span>,
+controlled transitions <span class="math inline">\(B\)</span>, an
+initial state distribution <span class="math inline">\(D\)</span>, and a
+policy prior <span class="math inline">\(E\)</span>. For a factorized
+model, the likelihood of an observation depends on a declared subset
+<span class="math inline">\(\mathcal A_m\)</span> of hidden factors, and
+each successor factor depends on a subset <span
+class="math inline">\(\mathcal B_f\)</span> of the preceding state. The
+play and learning experiments execute these calculations in
+Cardference’s NumPy backend. The backend receives bound arrays and the
+encoded observation from the agent sec. <a href="index.html#sec:gnn-binding">9</a>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Notation at the game and inference boundaries. The seat record \(q_i(h)\) describes information delivered by…"><table id="tbl:cardference-notation" data-responsive-table="true">
+<caption>Table 2: Notation at the game and inference boundaries. The
+seat record <span class="math inline">\(q_i(h)\)</span> describes
+information delivered by the rules. The posterior <span
+class="math inline">\(q_t\)</span> assigns probabilities to the agent’s
+declared hidden states.</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(h\)</span>,
+<span class="math inline">\(s(h)\)</span>, <span
+class="math inline">\(q_i(h)\)</span></td>
+<td style="text-align: left;">Game history, engine state, and seat <span
+class="math inline">\(i\)</span>’s permitted record</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(p_t\)</span>,
+<span class="math inline">\(q_t\)</span></td>
+<td style="text-align: left;">A model’s predicted state distribution and
+its posterior after evidence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(A\)</span>,
+<span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">Observation likelihood and controlled
+transition</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(C\)</span>,
+<span class="math inline">\(D\)</span>, <span
+class="math inline">\(E\)</span></td>
+<td style="text-align: left;">Log preferences, initial state prior, and
+policy prior</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mathcal
+L_i(h)\)</span>, <span class="math inline">\(u\)</span>, <span
+class="math inline">\(\pi\)</span></td>
+<td style="text-align: left;">Legal engine moves, a modeled control, and
+a control sequence</td>
+</tr>
+<tr>
+<td style="text-align: left;"><span
+class="math inline">\(S(\pi)\)</span>, <span
+class="math inline">\(Q(\pi)\)</span></td>
+<td style="text-align: left;">Predicted policy score and the resulting
+distribution over policies</td>
+</tr>
+</tbody>
+</table></div>
+<p><span id="eq:aif-model"><span class="math display">\[
+\begin{aligned}
+P(s_{0:T},o_{0:T},\pi)
+  ={}&amp; E(\pi)D(s_0)
+       \prod_{t=0}^{T}\prod_m A_m(o_t^m\mid s_t^{\mathcal A_m})\\
+     &amp;{}\times\prod_{t=0}^{T-1}\prod_f
+       B_f(s_{t+1}^f\mid s_t^{\mathcal B_f},u_t^f(\pi)).
+\end{aligned}
+\qquad{(10)}\]</span></span></p>
+<p>In the single-factor categorical case of eq. <a
+href="#eq:aif-model">10</a>, the empirical prior and the posterior
+follow Bayes’ rule. The initial prior is <span
+class="math inline">\(D\)</span>, and later priors use the action
+actually taken at the previous decision. Write <span
+class="math inline">\(B_u(s&#39;,s)=P(s&#39;\mid s,u)\)</span>.</p>
+<p><span id="eq:aif-prediction"><span class="math display">\[
+p_t(s) = \sum_r B_{u_{t-1}}(s,r)\,q_{t-1}(r),
+\qquad{(11)}\]</span></span></p>
+<p><span id="eq:aif-filter"><span class="math display">\[
+q_t(s) = \frac{A(o_t\mid s)p_t(s)}
+                 {\sum_r A(o_t\mid r)p_t(r)}.
+\qquad{(12)}\]</span></span></p>
+<p>The empirical prior in eq. <a href="#eq:aif-prediction">11</a> can be
+reused until another observation arrives. The single-factor agent
+refuses an observation whose evidence in eq. <a
+href="#eq:aif-filter">12</a> is zero. For positive evidence, the same
+update minimizes the variational free energy of a candidate belief <span
+class="math inline">\(q\)</span>. Here <span
+class="math inline">\(p(s,o)\)</span> is the state–observation model for
+the current decision, with the empirical prior supplying its state
+distribution <span class="citation"
+data-cites="dacosta2020discrete smith2022tutorial">(<a href="index.html#ref-dacosta2020discrete" role="doc-biblioref">Da Costa et al.
+2020</a>; <a href="index.html#ref-smith2022tutorial" role="doc-biblioref">Smith et
+al. 2022</a>)</span>.</p>
+<p><span id="eq:aif-vfe"><span class="math display">\[
+F(q;o)=\mathbb E_q[\log q(S)-\log p(S,o)]
+      =D_{\mathrm{KL}}(q\Vert p(\cdot\mid o))-\log p(o).
+\qquad{(13)}\]</span></span></p>
+<p>The second equality in eq. <a href="#eq:aif-vfe">13</a> follows from
+Bayes’ rule. The minimum over unrestricted beliefs occurs at the
+posterior because the divergence vanishes there. When a joint table is
+too large to carry from decision to decision, the runtime stores one
+distribution per factor. The NumPy renderer uses a finite sequence of
+simultaneous mean-field updates beginning at uniform marginals <span
+class="citation" data-cites="wainwright2008variational">(<a href="index.html#ref-wainwright2008variational" role="doc-biblioref">Wainwright
+and Jordan 2008</a>)</span>. Each factor update uses the previous
+sweep’s marginals for its neighbors. If <span
+class="math inline">\(\ell_m\)</span> denotes the log evidence of the
+encoded observation for modality <span class="math inline">\(m\)</span>
+and <span class="math inline">\(p_f^\epsilon=\max(p_f,\epsilon)\)</span>
+denotes the floored factor prior, the update is</p>
+<p><span id="eq:aif-mean-field"><span class="math display">\[
+q_f^{\mathrm{new}}(s_f)\propto
+  p_f^\epsilon(s_f)\exp\left(
+      \sum_{m:\,f\in\mathcal A_m}
+         \mathbb E_{\prod_{j\in\mathcal A_m\setminus\{f\}}q_j}
+             [\ell_m(s^{\mathcal A_m})]\right).
+\qquad{(14)}\]</span></span></p>
+<p>For a one-hot vector <span class="math inline">\(w_m\)</span>, only
+the observed category contributes. A supplied soft evidence vector uses
+the same expression with its entries as log weights. In both cases,
+<span class="math inline">\(\epsilon\)</span> is the machine epsilon of
+the renderer’s double-precision type.</p>
+<p><span id="eq:aif-soft-evidence"><span class="math display">\[
+\ell_m(s^{\mathcal A_m})=\sum_o w_m(o)
+  \log\!\left[\max\{A_m(o\mid s^{\mathcal A_m}),\epsilon\}\right].
+\qquad{(15)}\]</span></span></p>
+<p>Equal weights give a log geometric mean of the floored likelihood
+column. This can vary with the hidden state, so a uniform vector can
+still affect inference. The update also assigns finite log weight to a
+zero model probability. A categorical statement about the exact support
+of a model prior therefore describes the prior before the numerical
+floor. The filter uses the declared dependencies in <span
+class="math inline">\(A\)</span> and <span
+class="math inline">\(B\)</span> while approximating posterior
+correlations through products of marginals. A finite sequence of
+simultaneous sweeps carries no general convergence guarantee. fig. <a href="index.html#fig:inference-atlas">2</a> locates this belief update within a
+decision cycle.</p>
+<p>The approximation enters at two stages. With one parent per
+likelihood modality and a product prior, the observation update
+factorizes for the supplied prior. Prediction from a previous joint
+belief can still couple successor factors through shared uncertain
+parents, even if their transitions are conditionally independent given
+those parents. Carrying only the predicted marginals discards that
+dependence. Agreement with a joint enumeration from the supplied product
+prior measures the current update under that prior <span
+class="citation" data-cites="wainwright2008variational">(<a href="index.html#ref-wainwright2008variational" role="doc-biblioref">Wainwright
+and Jordan 2008</a>)</span>.</p>
+<h2 data-number="8.2"
+id="base-priors-conditioned-initialization-and-exact-marginal-checks"><span
+class="header-section-number">8.2</span> Base priors, conditioned
+initialization, and exact marginal checks</h2>
+<p>The static <span class="math inline">\(D\)</span> arrays hold base
+factor marginals. At a first decision the renderer uses an explicit
+prior if one is supplied. Otherwise it uses the model’s
+observation-conditioned initializer where available and <span
+class="math inline">\(D\)</span> elsewhere. At a later decision the
+agent supplies an empirical prior propagated from the previous belief
+and executed control. For factor <span class="math inline">\(f\)</span>,
+the contraction generalizes eq. <a href="#eq:aif-prediction">11</a> by
+taking the expectation of <span class="math inline">\(B_f(s&#39;_f\mid
+s^{\mathcal B_f},u_f)\)</span> under the product of the previous parent
+marginals. The same likelihood update then applies to the new
+observation.</p>
+<p>Kuhn provides a concrete distinction. Each base card marginal is
+uniform over jack, queen, and king. When the focal player sees a queen,
+the initializer puts all focal-rank mass on the queen and assigns equal
+opponent-rank mass to jack and king. It also initializes the betting
+node. The opponent exclusion comes from the initializer’s dealing rule,
+because the model’s focal-rank readout by itself does not condition the
+opponent card. In the blackjack abstraction, the initializer likewise
+sets the observed hand and dealer upcard, together with the modeled
+initial phase and unresolved dealer state. This is information the seat
+can use before the first transition, even though the base priors
+describe the model before a specific hand is observed.</p>
+<div id="def:aif-exact-marginal" class="definition"
+title="Enumerated inference target">
+<p><strong>Definition 5 (Enumerated inference target).</strong> For a
+fixed observation encoding and selected prior, define the joint
+reference <span class="math inline">\(P_\epsilon\)</span> over
+assignments of all modeled factors by normalizing the following weight
+over the finite state space.</p>
+<p><span id="eq:aif-enumerated-target"><span class="math display">\[
+P_\epsilon(s\mid w)\propto
+\exp\!\left(\sum_f\log p_f^\epsilon(s_f)
+     +\sum_m\ell_m(s^{\mathcal A_m})\right).
+\qquad{(16)}\]</span></span></p>
+<p>Its exact marginal for factor <span class="math inline">\(f\)</span>
+sums the normalized weights in eq. <a
+href="#eq:aif-enumerated-target">16</a> over assignments with the given
+value of <span class="math inline">\(s_f\)</span>.</p>
+</div>
+<p>The inference audit runs the same GNN strategy used for interactive
+play. It opens every declared decision game at each supported seat count
+and rotates the focal seat across fixed deal keys. The focal agent plays
+its selected actions. Peers use the first-legal baseline except in Kuhn,
+where a last-legal peer can bet after a pass to expose a return
+decision. Each trajectory ends at settlement or the audited decision
+limit. The receipt records cases that settle before the focal seat can
+act. Consecutive focal decisions can have intervening draws or peer
+moves. A modeled transition summarizes that interval.</p>
+<p>The reference uses categorical evidence for the context cue and the
+recorded weights for the unobserved consequence modality. The first
+decision starts from the model’s initializer. At later decisions, an
+independent contraction of the previous runtime marginals through <span
+class="math inline">\(B\)</span>, using the control actually executed,
+supplies the predicted prior. This reference compares against the prior
+that the production agent passed to its filter. Both paths then use the
+same float floor and seat-projected evidence. The exact reference
+enumerates the full joint space of the declared factors in <a
+href="#def:aif-exact-marginal">Definition 5</a>.</p>
+<p>For factor <span class="math inline">\(f\)</span> of decision <span
+class="math inline">\(d\)</span>, let <span
+class="math inline">\(p_{df}^*\)</span> denote the reference marginal
+and <span class="math inline">\(q_{df}\)</span> the renderer marginal.
+The audit uses the largest factor-level total variation distance at that
+decision.</p>
+<p><span id="eq:aif-audit-tv"><span class="math display">\[
+\Delta_d=\max_f\frac12\sum_v\bigl|q_{df}(v)-p_{df}^*(v)\bigr|.
+\qquad{(17)}\]</span></span></p>
+<p>The record covers 423 decisions across 10 decision games and 15 seat
+configurations. Of these, 305 use a propagated prior. The largest value
+of eq. <a href="#eq:aif-audit-tv">17</a> is 0.000000 and the largest
+discrepancy in an input prior is 0.000000 at the recorded precision. The
+finite reference shares the declared categories and conditioning inputs.
+These comparisons establish arithmetic agreement for the fixed
+trajectories. Calibration against physical hidden state or performance
+against other policies requires a separate experiment.</p>
+<figure id="fig:model-inference-audit">
+<a class="figure-full-size-link" href="../figures/model_inference_audit.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Arithmetic checks on fixed focal decisions."><img src="../figures/model_inference_audit.png"
+alt="Stacked bars count initial and later focal decisions by game. A table compares runtime and reference arithmetic through the maximum prior, posterior, score, and policy-probability discrepancies at the recorded precision. The reference uses previous runtime beliefs for propagation and current ones for rescoring." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 7: Arithmetic checks on fixed
+focal decisions. The bars count initial and later decisions in each
+game. The reference computes the propagated prior from the previous
+runtime belief and its executed control, then enumerates the declared
+joint posterior. Independent calculations of the policy scores and
+probabilities both use the current runtime posterior. The table reports
+the largest posterior total variation across factors and largest
+absolute differences in the filter prior, policy score, and policy
+probability at the receipt’s recorded precision. These are fixed-case
+discrepancies.</figcaption>
+</figure>
+<figure id="fig:model-belief-trajectories">
+<a class="figure-full-size-link" href="../figures/model_belief_trajectories.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Forecast updates on the first fixed trajectory with a later focal decision in each named game."><img src="../figures/model_belief_trajectories.png"
+alt="Runtime posterior lines and hollow joint-reference markers show forecast probabilities for Hanabi, Hearts, Klondike, and UNO. Ticks identify the model initializer or the preceding move class and cue used to propagate the prior." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 8: Forecast updates on the first
+fixed trajectory with a later focal decision in each named game. Lines
+give runtime posterior percentages by declared forecast category. Hollow
+markers give the independently enumerated marginals at the same
+decisions. Tick labels identify the initializer or show the preceding
+move class and cue used to propagate the previous runtime belief through
+the transition tensor. These are conditional paths on the recorded
+deals.</figcaption>
+</figure>
+<p>The coverage summary in fig. <a
+href="#fig:model-inference-audit">7</a> and the example paths in fig. <a
+href="#fig:model-belief-trajectories">8</a> come from
+<code>src/gnn_cards/validation/golden/model_inference_audit.json</code>.
+The receipt records the model and rule digests, game, seat count, phase,
+concrete move, and reference and runtime marginals for each case.</p>
+<h2 data-number="8.3"
+id="how-preferences-and-information-gain-contribute-to-policy-scores"><span
+class="header-section-number">8.3</span> How preferences and information
+gain contribute to policy scores</h2>
+<p>Under a given policy, let <span class="math inline">\(q(s)\)</span>
+be the predictive state distribution for a future step and let <span
+class="math inline">\(q_m(o)=\sum_s q(s)A_m(o\mid s^{\mathcal
+A_m})\)</span>. Preferences enter through <span
+class="math inline">\(C_m(o)\)</span>, a vector of log preference
+scores. Its normalized counterpart is <span
+class="math inline">\(P_{C_m}(o)\propto\exp C_m(o)\)</span>. For a
+single modality and predictive step, write <span
+class="math inline">\(H\)</span> for Shannon entropy and define <span
+class="math inline">\(I_q(S;O_m)\)</span> using the joint <span
+class="math inline">\(q(s)A_m(o\mid s^{\mathcal A_m})\)</span>.</p>
+<p><span id="eq:aif-efe"><span class="math display">\[
+G_m =
+D_{\mathrm{KL}}\!\left(q_m\,\middle\|\,P_{C_m}\right)
+   + \mathbb E_q[H(A_m(\,\cdot\mid S^{\mathcal A_m}))],
+\qquad{(18)}\]</span></span></p>
+<p><span id="eq:aif-negative-efe"><span class="math display">\[
+-G_m = \mathbb E_{q_m}[C_m(O_m)] + I_q(S;O_m)
+         - \log \sum_o \exp C_m(o).
+\qquad{(19)}\]</span></span></p>
+<p>Expanding the KL divergence gives <span
+class="math inline">\(-H(q_m)-\mathbb E_{q_m}[C_m]+\log\sum_o\exp
+C_m(o)\)</span>. Combining the two entropies yields the information term
+in eq. <a href="#eq:aif-negative-efe">19</a>. The renderer accumulates
+expected utility and state information gain over the modeled steps and
+modalities. Under the conditional independence of observations given the
+state in eq. <a href="#eq:aif-model">10</a>, the gap between summed
+marginal and joint information gain is <span
+class="math inline">\(\sum_m H(O_m)-H(O_{1:M})\)</span>. This follows by
+cancelling the conditional entropies in the two expressions. A
+predictive distribution with redundant cues can therefore give a larger
+sum than the joint information gain. The renderer omits the
+policy-independent normalization constant and exposes a score <span
+class="math inline">\(S(\pi)\)</span> with the sign of negative expected
+free energy. It increases with a better predicted outcome or a more
+informative observation.</p>
+<p><span id="eq:aif-policy-posterior"><span class="math display">\[
+Q(\pi) \propto E(\pi)\exp\{\gamma S(\pi)\},
+\qquad
+S(\pi)=\sum_{t,m}
+  \left(\mathbb E_{q_{tm}^\pi}[C_m(O_m)] + I_{q_t^\pi}(S;O_m)\right).
+\qquad{(20)}\]</span></span></p>
+<p>In code, the NumPy renderer’s <code>infer_states</code> implements
+the belief update in eq. <a href="#eq:aif-mean-field">14</a>. Its
+<code>step_terms</code> contracts the transitions and likelihoods and
+evaluates both terms in eq. <a href="#eq:aif-policy-posterior">20</a>.
+The agent ranks the controls associated with enabled engine moves and
+stores the selected control for the next belief update.</p>
+<p>The information term has the same expected entropy-reduction form as
+Bayesian measures of the information supplied by an experiment. Its
+target in the play profiles is the declared latent state under the
+action-conditioned forecast. Active inference models can also attach
+value to novelty, the expected reduction in uncertainty about model
+parameters. Here the adaptive profiles use the current categorical
+posterior means of the learned likelihoods and transitions in the same
+state-information score as the fixed profiles. An opponent-modeling
+study could define a forecast over card allocations or the parameters of
+an opponent’s strategy, with the information terms specified for those
+variables <span class="citation"
+data-cites="lindley1956information friston2015epistemic schwartenbeck2019exploration southey2005bayes">(<a href="index.html#ref-lindley1956information" role="doc-biblioref">Lindley
+1956</a>; <a href="index.html#ref-friston2015epistemic" role="doc-biblioref">Friston et al. 2015</a>; <a href="index.html#ref-schwartenbeck2019exploration" role="doc-biblioref">Schwartenbeck et al. 2019</a>; <a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al.
+2005</a>)</span>.</p>
+<p>The observation update minimizes variational free energy for the
+present evidence. The action score uses a separate predictive objective
+that explicitly values information about the represented hidden state.
+An exact reward-maximizing POMDP can also value an informative action
+through its effect on later decisions. In the one-step play profiles,
+the information term can affect the action even when there is no
+subsequent decision in the modeled horizon <span class="citation"
+data-cites="kaelbling1998planning millidge2021whence">(<a href="index.html#ref-kaelbling1998planning" role="doc-biblioref">Kaelbling et al.
+1998</a>; <a href="index.html#ref-millidge2021whence" role="doc-biblioref">Millidge et al. 2021</a>)</span>.</p>
+<p>The implemented softmax evaluates the log prior with a numerical
+floor. The policy portion of the audit starts from the renderer’s factor
+marginals, holds the policy table fixed, and independently contracts
+<span class="math inline">\(B\)</span> and <span
+class="math inline">\(A\)</span> through each control sequence. It
+computes conditional entropy and expected utility from the resulting
+distributions, then independently applies the softmax in eq. <a
+href="#eq:aif-policy-posterior">20</a>. The comparison uses an absolute
+tolerance of 1.0e-12 for signed policy scores, posterior probabilities,
+and normalization. This tests the policy calculation with the same
+starting belief. The audit also verifies the policy table order, checks
+that every enabled concrete move maps to a modeled control, and confirms
+the selected move has the highest posterior rank among its eligible
+candidates. Moves that share a semantic class and evidence category may
+receive the same score. Their ties follow the stable order of engine
+actions. The approximation from state inference is measured separately
+by eq. <a href="#eq:aif-audit-tv">17</a>.</p>
+<p>The precision <span class="math inline">\(\gamma\)</span> controls
+the influence of the entire score relative to the policy prior. The
+preference scale <span class="math inline">\(\beta\)</span> has a
+different role. When the outcome modality encodes a reward <span
+class="math inline">\(r(o)\)</span>, setting <span
+class="math inline">\(C(o)=\beta r(o)\)</span> rescales its utility
+while leaving the information term fixed.</p>
+<div id="prop:aif-preference-limit" class="proposition"
+title="Large preference scale">
+<p><strong>Proposition 3 (Large preference scale).</strong> For a fixed
+finite policy set, fixed horizon, and strictly positive fixed policy
+priors, assume the reward preference is the only term scaled by <span
+class="math inline">\(\beta\)</span>. If <span
+class="math inline">\(\gamma&gt;0\)</span>, the policy posterior in
+eq. <a href="#eq:aif-policy-posterior">20</a> concentrates on the
+maximizers of modeled expected cumulative reward as <span
+class="math inline">\(\beta\to+\infty\)</span>.</p>
+</div>
+<p><strong>Proof.</strong> Write <span
+class="math inline">\(S_\beta(\pi)=\beta \mu(\pi)+K(\pi)\)</span>, where
+<span class="math inline">\(\mu\)</span> is the modeled expected
+cumulative reward and <span class="math inline">\(K\)</span> contains
+all fixed terms. For a maximizer <span
+class="math inline">\(\pi^\star\)</span> and a policy with <span
+class="math inline">\(\mu(\pi)&lt;\mu(\pi^\star)\)</span>,</p>
+<p><span id="eq:aif-preference-limit"><span class="math display">\[
+\log\frac{Q_\beta(\pi)}{Q_\beta(\pi^\star)}
+= \log\frac{E(\pi)}{E(\pi^\star)}
+  +\gamma\bigl(K(\pi)-K(\pi^\star)\bigr)
+  -\gamma\beta\bigl(\mu(\pi^\star)-\mu(\pi)\bigr).
+\qquad{(21)}\]</span></span></p>
+<p>The log ratio in eq. <a href="#eq:aif-preference-limit">21</a> tends
+to minus infinity for each nonmaximizing policy. Their total mass tends
+to zero because the policy set is finite.</p>
+<p>The limit in <a href="#prop:aif-preference-limit">Proposition 3</a>
+concerns the reward, beliefs, opponent model, and horizon represented in
+the model. An approximate shoe, a restricted action set, or an
+insufficient horizon changes that maximization problem. At a finite
+preference scale, the information term can change a choice. A renderer
+ablation that disables information gain retains expected log preference
+as its objective. The separate single-factor
+<code>epistemic=False</code> ablation drops only conditional ambiguity
+from eq. <a href="#eq:aif-efe">18</a>, leaving the risk term and its
+predictive entropy. These variants implement distinct objectives and are
+identified separately in comparisons.</p>
+<h2 data-number="8.4"
+id="the-executable-kuhn-forecast-from-a-private-rank-to-a-legal-move"><span
+class="header-section-number">8.4</span> The executable Kuhn forecast
+from a private rank to a legal move</h2>
+<p>The graphical abstract fig. <a href="index.html#fig:inference-atlas">2</a>
+shows the route from observation to choice. The executable arrays are
+given in fig. <a href="index.html#fig:kuhn-model-reference">33</a>. At the first
+decision, the seat’s private rank supplies the observed context
+category. For a queen, the row <span
+class="math inline">\(A_0(\mathrm{Queen},:)\)</span> has its largest
+entry under the balanced outlook. The initial outlook prior <span
+class="math inline">\(D_0\)</span> is uniform, so Bayes’ rule gives the
+normalized queen row itself. The consequence modality supplies neutral
+evidence and the initial consequence prior <span
+class="math inline">\(D_1\)</span> puts its mass on small or no change.
+At that decision the game permits pass or bet. Both moves use their
+neutral cue for a queen. For a king, pass uses its neutral cue and bet
+uses its favorable cue.</p>
+<div id="ex:kuhn-opening-forecast" class="example"
+title="Audited queen and king openings">
+<p><strong>Example 3 (Audited queen and king openings).</strong> <span
+id="kuhn-worked-opening"></span>For rank <span
+class="math inline">\(r\)</span>, write <span
+class="math inline">\(q_0^r\)</span> for the opening posterior over
+adverse, balanced, and favorable outlooks. Normalizing the likelihood
+rows under the common uniform prior gives</p>
+<p><span id="eq:kuhn-opening-rank-posterior"><span
+class="math display">\[
+q_0^{Q}=\left(\tfrac18,\tfrac34,\tfrac18\right)^\top,
+\qquad q_0^{K}=\left(\tfrac18,\tfrac18,\tfrac34\right)^\top.
+\qquad{(22)}\]</span></span></p>
+<p>For a legal move with encoded control <span
+class="math inline">\(u\)</span>, the projected consequence
+probabilities are the matrix–vector product</p>
+<p><span id="eq:aif-kuhn-play-forecast"><span class="math display">\[
+\widehat q_1^{\,u,r}=B_1(:,:,u)\,q_0^r .
+\qquad{(23)}\]</span></span></p>
+<p>The identity likelihood <span class="math inline">\(A_1\)</span>
+reads out this forecast. The expected consequence preference is <span
+class="math inline">\(C_1^\top\widehat q_1^{\,u}\)</span> and the state
+information gain for this modality is the entropy of <span
+class="math inline">\(\widehat q_1^{\,u,r}\)</span> because its
+observation is deterministic given the forecast state. The outlook
+contribution is shared by the two moves and the policy priors are equal.
+Writing <span class="math inline">\(u_b(r)\)</span> and <span
+class="math inline">\(u_p(r)\)</span> for the bet and pass controls, the
+bet-minus-pass score is</p>
+<p><span id="eq:kuhn-opening-score-contrast"><span
+class="math display">\[
+\begin{aligned}
+\Delta S(r)={}&amp; C_1^\top \bigl(\widehat q_1^{\,u_b(r),r}
+                         -\widehat q_1^{\,u_p(r),r}\bigr)\\
+&amp;+ H\bigl(\widehat q_1^{\,u_b(r),r}\bigr)
+   -H\bigl(\widehat q_1^{\,u_p(r),r}\bigr).
+\end{aligned}
+\qquad{(24)}\]</span></span></p>
+<p>For the queen, bet predicts slightly greater consequence entropy.
+Pass has the larger expected log preference, and the combined score
+favors pass. For the king, the favorable-cue bet has a larger expected
+log preference than the neutral-cue pass and the combined score favors
+bet. Both choices agree with the recorded audit fig. <a href="index.html#fig:inference-atlas">2</a>.</p>
+</div>
+<p>The rows of <span class="math inline">\(B_1\)</span> here describe
+model categories for losing chips, small or no change, and gaining
+chips. They are predictive outputs of the declaration. Realized payoffs
+come from the betting sequence and the game’s settlement rule secs. <a href="index.html#sec:gnn-binding">9</a>, <a href="index.html#sec:classical-results">11</a>.</p>
+<h2 data-number="8.5"
+id="what-a-bet-reveals-under-an-explicit-opponent-model"><span
+class="header-section-number">8.5</span> How an opponent’s bet changes
+the reference belief</h2>
+<p>Suppose the focal player holds a queen. The remaining two ranks, jack
+and king, are initially equiprobable for the opponent because the deal
+is without replacement. After the focal player checks, let <span
+class="math inline">\(\rho_J\)</span> and <span
+class="math inline">\(\rho_K\)</span> be the opponent’s probabilities of
+betting with each rank. If the opponent bets and <span
+class="math inline">\(\rho_J+\rho_K&gt;0\)</span>, applying eq. <a
+href="#eq:aif-filter">12</a> to this action evidence yields</p>
+<p><span id="eq:aif-kuhn-posterior"><span class="math display">\[
+P(J\mid Q,\mathrm{bet})=\frac{\rho_J}{\rho_J+\rho_K},
+\qquad
+P(K\mid Q,\mathrm{bet})=\frac{\rho_K}{\rho_J+\rho_K}.
+\qquad{(25)}\]</span></span></p>
+<p>With a call paying <span class="math inline">\(+w\)</span> against a
+jack and <span class="math inline">\(-w\)</span> against a king for
+<span class="math inline">\(w&gt;0\)</span>, and a fold paying <span
+class="math inline">\(-f\)</span> for the lost ante, a risk-neutral
+decision compares <span class="math inline">\(w\{P(J\mid
+Q,\mathrm{bet})-P(K\mid Q,\mathrm{bet})\}\)</span> with <span
+class="math inline">\(-f\)</span>. A call has strictly higher expected
+reward when the jack posterior exceeds <span
+class="math inline">\((w-f)/(2w)\)</span>. In Kuhn’s standard payoffs,
+<span class="math inline">\(w\)</span> is twice the ante <span
+class="math inline">\(f\)</span>. Against the canonical second-seat
+equilibrium strategy, the opponent bets after a check with <span
+class="math inline">\(\rho_J=1/3\)</span> and <span
+class="math inline">\(\rho_K=1\)</span>. The jack posterior is then
+<span class="math inline">\(1/4\)</span>, exactly the threshold at which
+the queen is indifferent between calling and folding. The inference
+depends on the opponent’s strategy as well as the card-removal
+constraint. For a different opponent, the same public action can imply a
+different decision <span class="citation"
+data-cites="kuhn1950poker southey2005bayes">(<a href="index.html#ref-kuhn1950poker" role="doc-biblioref">Kuhn 1950</a>; <a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al.
+2005</a>)</span>.</p>
+<p>The packaged analytical probe implements the initial exclusion of the
+observed rank. Its public-node transition uses card-marginal opponent
+probabilities and its betting nodes restrict the focal actions. The
+card-sensitive update in eq. <a href="#eq:aif-kuhn-posterior">25</a> is
+a reference calculation for a richer state model with a rank-specific
+action likelihood. The <a href="#kuhn-worked-opening">executable
+opening</a> uses the ordinal outlook distribution and the legal-move
+forecast. The analytical threshold applies to a subsequent decision
+facing a bet, with an opponent strategy and payoff rule stated
+explicitly.</p>
+<h2 data-number="8.6"
+id="where-legal-masks-planning-horizons-and-parameter-learning-enter"><span
+class="header-section-number">8.6</span> Where legal masks, planning
+horizons, and parameter learning enter</h2>
+<p>The GNN agent ranks fixed-horizon policies and chooses the first
+whose initial control decodes to an enabled game action. The chosen
+control and policy index are recorded together so that the next belief
+uses the same transition as the move returned to the engine. Its batched
+interface processes decisions sequentially through the same belief,
+respecting the row masks. The single-factor agent instead scores only
+the enabled action indices. It minimizes the cost in deterministic mode
+or samples proportionally to <span
+class="math inline">\(\exp(-\gamma\,\mathrm{cost})\)</span> when
+configured for stochastic choice with positive finite precision. Prior
+weights are constant across the enabled actions. Its vectorized,
+one-step interface starts independent rows from <span
+class="math inline">\(D\)</span> and is available for fixed action axes
+without learning.</p>
+<p>Above a one-step horizon, the single-factor planner can minimize the
+sum of successive costs along an open-loop sequence, propagating the
+predicted belief between steps. The observation-branching variant takes
+its next decision inside the expectation over observations, following
+the sophisticated-inference construction of <span class="citation"
+data-cites="friston2021sophisticated">Friston et al. (<a href="index.html#ref-friston2021sophisticated" role="doc-biblioref">2021</a>)</span>. If <span
+class="math inline">\(\Phi(q,u,o)\)</span> denotes the Bayes update
+after predicting with <span class="math inline">\(u\)</span>, and <span
+class="math inline">\(\mathcal L_t\)</span> is the enabled action set at
+the real decision, the implemented recursion has the form</p>
+<p><span id="eq:aif-recursion"><span class="math display">\[
+V_h(q)=\min_{u\in\mathcal L_t}
+\left\{g(q,u)+\sum_o q_u(o)V_{h-1}\bigl(\Phi(q,u,o)\bigr)\right\},
+\qquad V_0=0.
+\qquad{(26)}\]</span></span></p>
+<p>In eq. <a href="#eq:aif-recursion">26</a>, <span
+class="math inline">\(g\)</span> is the single-step cost of the chosen
+ablation. The recursion reuses the real decision’s action subset at
+hypothetical nodes. It does not call the game engine to recompute future
+legal actions or simulate an opponent outside the transition model.
+Search is exhaustive up to a declared node cap and refuses an
+over-budget tree.</p>
+<p>Optional online learning initializes Dirichlet concentration arrays
+from the supplied likelihood and transition columns scaled by a prior
+strength. The likelihood update adds <span
+class="math inline">\(q_t(s)\)</span> to the row for the observed
+category. The transition update uses a filtered two-state posterior,</p>
+<p><span id="eq:aif-dirichlet"><span class="math display">\[
+\xi_{t-1,t}(s,s&#39;)\propto
+q_{t-1}(s)B(s&#39;\mid s,u_{t-1})A(o_t\mid s&#39;),
+\qquad
+\Delta b_{s&#39;,s,u_{t-1}}=\xi_{t-1,t}(s,s&#39;).
+\qquad{(27)}\]</span></span></p>
+<p>The transition update in eq. <a href="#eq:aif-dirichlet">27</a> uses
+the likelihood before the current observation changes the counts.
+Columns are normalized to their posterior means before scoring the next
+action. These are belief-weighted counts from observations and executed
+actions, with no backward smoothing over later observations or hidden
+card labels from the engine. Episode reset restores the belief prior and
+retains learned counts. Learning comparisons therefore depend on
+exposure order and episode boundaries as well as the model.</p>
+<h2 data-number="8.7"
+id="learning-likelihoods-and-transitions-in-the-factorized-gnn-play-models"><span
+class="header-section-number">8.7</span> Learning likelihoods and
+transitions in the factorized GNN play models</h2>
+<p>The fixed and learning agents use the same GNN declaration,
+observation encoder, control map, and NumPy inference. The learning
+modes enable updates to likelihood A, transition B, or both. Each uses
+Dirichlet concentrations initialized from the declared categorical
+columns scaled by the default prior mass per column. The support stays
+fixed. Preferences, base priors, and the policy prior stay at their
+declared values <span class="citation"
+data-cites="dacosta2020discrete smith2022tutorial">(<a href="index.html#ref-dacosta2020discrete" role="doc-biblioref">Da Costa et al.
+2020</a>; <a href="index.html#ref-smith2022tutorial" role="doc-biblioref">Smith et
+al. 2022</a>)</span>.</p>
+<div id="def:gnn-factor-learning" class="definition"
+title="Expected categorical counts on the declared support">
+<p><strong>Definition 6 (Expected categorical counts on the declared
+support).</strong> For a likelihood column with conditioning assignment
+<span class="math inline">\(\mathbf s_{\mathcal P_m}\)</span>, an
+observed category <span class="math inline">\(o_{t,m}\)</span>
+contributes</p>
+<p><span id="eq:gnn-a-count"><span class="math display">\[
+\Delta a_m(o,\mathbf s_{\mathcal P_m})=
+\mathbf 1[o=o_{t,m}]\prod_{j\in\mathcal P_m}q_{t,j}(s_j).
+\qquad{(28)}\]</span></span></p>
+<p>For transition factor <span class="math inline">\(f\)</span>, let
+<span class="math inline">\(\widehat q_{t,f}\)</span> be its predicted
+marginal under the committed control <span
+class="math inline">\(u_{t-1,f}\)</span>. The local filtered pair weight
+is</p>
+<p><span id="eq:gnn-b-count"><span class="math display">\[
+\widehat\xi_f(s&#39;_f,\mathbf s_{\mathcal P_f})\propto
+B_f(s&#39;_f,\mathbf s_{\mathcal P_f},u_{t-1,f})
+\prod_{j\in\mathcal P_f}q_{t-1,j}(s_j)
+\frac{q_{t,f}(s&#39;_f)}{\widehat q_{t,f}(s&#39;_f)}.
+\qquad{(29)}\]</span></span></p>
+<p>Terms with zero predicted successor probability contribute zero. The
+agent restricts updates to the declared support and uses the normalized
+posterior mean of the concentration column as the learned model
+array.</p>
+</div>
+<p>The pair construction uses filtered factor marginals as a local
+approximation to the joint trajectory posterior. It rescales the
+one-step prediction to match the next filtered belief on supported
+successor states, then normalizes the pair table. The update shares the
+use of expected counts with online expectation maximization for hidden
+Markov models. Cappé’s method uses a recursive smoothing calculation for
+complete-data sufficient statistics. The GNN learner uses adjacent
+filtered beliefs and Dirichlet concentrations for its declared
+factorization <span class="citation" data-cites="cappe2011onlineem">(<a href="index.html#ref-cappe2011onlineem" role="doc-biblioref">Cappé
+2011</a>)</span>.</p>
+<p>Between consecutive focal decisions, the pair weight in eq. <a
+href="#eq:gnn-b-count">29</a> is applied to the latent-outlook factor.
+The predicted-consequence factor is counted only at settlement. At a
+decision, the context encoder supplies the observed likelihood category.
+The forecast modality remains unobserved at that point. At settlement
+the agent bins its own payoff as an ordinal consequence and uses it to
+update the transition of the last committed action. This supplies
+transition evidence even when the episode ends after one decision. It is
+a proxy for the last forecast, since earlier moves and peers contribute
+to the settlement. Hidden card labels never enter the update. The
+deterministic consequence likelihood stays fixed. The learner
+accumulates counts from committed decisions and applies them at
+settlement, so the parameter arrays stay constant within each deal.
+Concentrations carry forward across completed training deals. Frozen
+evaluation imports the learned means and updates beliefs while holding
+those means fixed.</p>
+<p>For an enabled column with <span class="math inline">\(k\)</span>
+supported categories, <span class="math inline">\(k\)</span> stored
+probability cells represent <span class="math inline">\(k-1\)</span>
+independent normalized degrees of freedom. Singleton columns and
+structural zeros are fixed. The inventory separates stored fixed cells,
+learnable support cells, and independent degrees of freedom. These
+counts describe fit capacity even when a training run does not visit
+every control and conditioning assignment. The inventory counts the
+deployed model arrays. Training concentrations, posterior beliefs, and
+runtime caches are recorded separately where they are needed to
+reproduce inference or resume training.</p>
+<p>The fitted state serializes to a versioned checkpoint bound to the
+game, the digest of the source GNN document, and the fitted families.
+Loading a checkpoint verifies the declared support, concentrations no
+smaller than the prior, and agreement between each stored estimate and
+its concentration mean. An imported checkpoint is frozen unless
+adaptation is requested explicitly, and an abandoned episode contributes
+no counts.</p>
+<hr />
+</main>
+</body>
+</html>

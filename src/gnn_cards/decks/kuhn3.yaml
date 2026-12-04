@@ -1,0 +1,5 @@
+deck: kuhn3
+attributes:
+  rank: {domain: [J, Q, K]}
+composition: explicit(J, Q, K)
+multiplicity: 1

@@ -1,0 +1,3102 @@
+{
+  "schema_version": "cardference-strategy-tournament-smoke-v1",
+  "generated_by": "uv run python scripts/manuscript/build_tournament_validation.py --in /tmp/cardference_tournament.json --out src/gnn_cards/validation/golden/strategy_tournament_smoke.json",
+  "tournament_command": [
+    "python",
+    "-m",
+    "gnn_cards.bench.tournament",
+    "--games",
+    "all",
+    "--all-seat-counts",
+    "--policies",
+    "gnn,rule-informed,rule-stochastic,random,neural-rl",
+    "--reference",
+    "rule-informed",
+    "--deals",
+    "8",
+    "--root-seed",
+    "202611082015",
+    "--resamples",
+    "1000",
+    "--workers",
+    "4",
+    "--out",
+    "/tmp/cardference_tournament.json"
+  ],
+  "root_seed": 202611082015,
+  "bit_generator": "PCG64DXSM",
+  "rng": {
+    "root_seed": 202611082015,
+    "root_seed_bits": 38,
+    "bit_generator": "PCG64DXSM",
+    "numpy": "2.5.4",
+    "domain": "focal-substitution-evaluation-v1"
+  },
+  "scope": "Fixed integration check of policy construction, legal play and reporting.",
+  "policies": [
+    "gnn",
+    "rule-informed",
+    "rule-stochastic",
+    "random",
+    "neural-rl"
+  ],
+  "games": [
+    {
+      "game": "baccarat",
+      "players": 2,
+      "deck": "repeat(french52,8)",
+      "rules_sha256": "23daacb0b32eddfca8cc280f18817620902d9068db02dff3843dbfb88a2587de",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "wager units",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.09999999999999998,
+            "low": -0.5125,
+            "high": 0.7062499999999999,
+            "se": 0.32119473327201625,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.09999999999999998,
+            0.09999999999999998
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "se": 0.0,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": null,
+            "pvalue": 1.0,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.09999999999999998,
+            "low": -0.5125,
+            "high": 0.7062499999999999,
+            "se": 0.30879853384246053,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.09999999999999998,
+            0.09999999999999998
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.22812499999999997,
+            "low": -0.26249999999999996,
+            "high": 0.59375,
+            "se": 0.2330298590736977,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.09999999999999998,
+            0.35624999999999996
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.128125,
+              "low": -0.24375,
+              "high": 0.503125,
+              "se": 0.21044732433201904,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.2018889240141549,
+            "pvalue": 0.4035964035964036,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.4875,
+            "low": -0.26249999999999996,
+            "high": 1.6125,
+            "se": 0.5118329617221958,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.60625,
+            0.36875
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.3875,
+              "low": -0.725,
+              "high": 1.63125,
+              "se": 0.59603163801782,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.21147727038572955,
+            "pvalue": 0.4925074925074925,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -0.38437499999999997,
+            "low": -0.875,
+            "high": 0.10312499999999998,
+            "se": 0.23456769637338448,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.38749999999999996,
+            -0.38125
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.484375,
+              "low": -1.21875,
+              "high": 0.13125,
+              "se": 0.352474954881092,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.46247438655816264,
+            "pvalue": 0.2517482517482518,
+            "holm_pvalue": 1.0
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "97d97392c754a6ee8190af5f1186efa02d2ea4c7d4ae937ce2a4df280941fcc7",
+          "profile": {
+            "model_id": "baccarat-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "Baccarat seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 9,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "891130b3286e9e72cd3944b5b3b1280aa108a6a6ffdca6a1201f15ea759c05e1"
+    },
+    {
+      "game": "blackjack",
+      "players": 2,
+      "deck": "repeat(french52,6)",
+      "rules_sha256": "29fa6871b71e14c18c602a945144b132697702e4f2fe880f910b30e81df48313",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "stake units",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -0.09375,
+            "low": -0.75,
+            "high": 0.6570312499999993,
+            "se": 0.3486326146151718,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            -0.1875
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.28125,
+              "low": -0.78125,
+              "high": 0.0,
+              "se": 0.22889732798833126,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.4018040184571224,
+            "pvalue": 0.2137862137862138,
+            "holm_pvalue": 0.6413586413586414
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.1875,
+            "low": -0.6875,
+            "high": 1.0320312499999993,
+            "se": 0.4239804794409136,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.5,
+            -0.125
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.1875,
+            "low": -0.6875,
+            "high": 1.0625,
+            "se": 0.4413781963046097,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.5,
+            -0.125
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "se": 0.0,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": null,
+            "pvalue": 1.0,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -0.4375,
+            "low": -1.0,
+            "high": 0.15625,
+            "se": 0.29788496643278956,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.625,
+            -0.25
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.625,
+              "low": -1.34375,
+              "high": -0.0625,
+              "se": 0.32623527079831566,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.6306562238868912,
+            "pvalue": 0.055944055944055944,
+            "holm_pvalue": 0.22377622377622378
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -0.28125,
+            "low": -0.96875,
+            "high": 0.5625,
+            "se": 0.38142500168041804,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.625,
+            0.0625
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.46875,
+              "low": -1.65625,
+              "high": 0.625,
+              "se": 0.5623297614915083,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.2719003097559147,
+            "pvalue": 0.45754245754245754,
+            "holm_pvalue": 0.9150849150849151
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "8f039b53b7dc2facae81a711b8a8b3b17486e6a80cf9d926cbc3535d91f8c1e6",
+          "profile": {
+            "model_id": "blackjack-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "Blackjack seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 15,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "646c9923814af4c1f2794498fad0937bacf50db210e4f4bdc8a0e0c8ad0c7510"
+    },
+    {
+      "game": "draw5",
+      "players": 2,
+      "deck": "french52",
+      "rules_sha256": "054f62e3b9b8b25f5dc6e19675bbc1c7d7b801832ab7e071c75324cb3f31e9ec",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "net chips",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": -0.5,
+            "high": 0.625,
+            "se": 0.3012677324600523,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.5,
+            -0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.125,
+              "low": -0.375,
+              "high": 0.75,
+              "se": 0.2754341542880046,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.14978617237881953,
+            "pvalue": 0.8341658341658341,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -0.125,
+            "low": -0.375,
+            "high": 0.0,
+            "se": 0.11277500865696079,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            -0.25
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.125,
+              "low": 0.0,
+              "high": 0.375,
+              "se": 0.1145231550956096,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.35355339059327373,
+            "pvalue": 0.5964035964035964,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.25,
+            "low": -0.625,
+            "high": 1.0,
+            "se": 0.42755415160252225,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.5,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.375,
+              "low": -0.5,
+              "high": 1.125,
+              "se": 0.4154615455078795,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.2879144609812179,
+            "pvalue": 0.48951048951048953,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.75,
+            "low": -0.5,
+            "high": 1.8781249999999972,
+            "se": 0.6513702999390153,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            1.75,
+            -0.25
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.875,
+              "low": -0.625,
+              "high": 2.125,
+              "se": 0.6886838701269058,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.41663292710900446,
+            "pvalue": 0.23076923076923078,
+            "holm_pvalue": 0.9230769230769231
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "79dab9a4cc2f74634a4cce55c52f28fb47be2fea10c6f37cd5cea66032f5992f",
+          "profile": {
+            "model_id": "draw5-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "Five-card Draw seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 18,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "d58ba9754c1f3208692118196a692529e5f942eb219ab0096d206586478825cd"
+    },
+    {
+      "game": "hanabi",
+      "players": 2,
+      "deck": "hanabi50",
+      "rules_sha256": "f583bc6df52be122ab5d423442e172ed180bb779e164dccff73b4c9f3507f1b4",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "shared firework points",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 4.0,
+            "low": 2.875,
+            "high": 5.25,
+            "se": 0.6163729891514599,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            3.125,
+            4.875
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -3.3125,
+              "low": -4.75,
+              "high": -2.0,
+              "se": 0.7219912283634988,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.4613095896380166,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 7.3125,
+            "low": 5.75,
+            "high": 9.0625,
+            "se": 0.8561359755625285,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            7.375,
+            7.25
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 7.75,
+            "low": 2.75,
+            "high": 12.0,
+            "se": 2.3735592542705843,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            7.75,
+            7.75
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.4375,
+              "low": -3.5015624999999986,
+              "high": 4.125,
+              "se": 1.9969773821349375,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.0746833217190737,
+            "pvalue": 0.8141858141858141,
+            "holm_pvalue": 0.8141858141858141
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -7.3125,
+              "low": -9.189062499999999,
+              "high": -5.625,
+              "se": 0.9146741051119313,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -2.736942392257569,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -7.3125,
+              "low": -9.125,
+              "high": -5.685937500000001,
+              "se": 0.900782135330364,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -2.736942392257569,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "a38057d04085fa608a35b0cd2013dd235ce963ad98668a183a1ced9f95ce9694",
+          "profile": {
+            "model_id": "hanabi-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "Hanabi seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 9,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "9c9f956145392ab17d88e4d8ebd0e26f9b4cb88a65c6c3ce031b1f064b7de9ed"
+    },
+    {
+      "game": "hanabi",
+      "players": 3,
+      "deck": "hanabi50",
+      "rules_sha256": "f583bc6df52be122ab5d423442e172ed180bb779e164dccff73b4c9f3507f1b4",
+      "blocks": 8,
+      "episodes": 120,
+      "outcome_units": "shared firework points",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic",
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": 6.208333333333334,
+            "low": 4.75,
+            "high": 7.5,
+            "se": 0.7368565254758613,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            6.875,
+            3.5,
+            8.25
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -4.125,
+              "low": -6.542708333333333,
+              "high": -1.8333333333333335,
+              "se": 1.1818451995858499,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.1679318202525308,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": 10.333333333333332,
+            "low": 9.125,
+            "high": 11.333333333333332,
+            "se": 0.5941992363295974,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            10.75,
+            9.625,
+            10.625
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": 10.125,
+            "low": 6.875,
+            "high": 12.5,
+            "se": 1.4718521618308973,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            10.125,
+            10.125,
+            10.125
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.20833333333333326,
+              "low": -3.7499999999999996,
+              "high": 2.7916666666666665,
+              "se": 1.680160506165782,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.03973477569907306,
+            "pvalue": 0.9180819180819181,
+            "holm_pvalue": 0.9180819180819181
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -10.333333333333332,
+              "low": -11.292708333333334,
+              "high": -9.0,
+              "se": 0.6001100985604917,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -5.714485086674498,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -10.333333333333332,
+              "low": -11.33645833333333,
+              "high": -9.207291666666666,
+              "se": 0.5979768610291925,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -5.714485086674498,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "a38057d04085fa608a35b0cd2013dd235ce963ad98668a183a1ced9f95ce9694",
+          "profile": {
+            "model_id": "hanabi-play",
+            "seat": 0,
+            "players": 3
+          },
+          "seat_profiles": [
+            0,
+            1,
+            2
+          ],
+          "renderer": {
+            "model": "Hanabi seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 9,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "75da4fead0d6c499fd8a6b3542267537d14d5e361e487de694217730c0e63944"
+    },
+    {
+      "game": "hanabi",
+      "players": 4,
+      "deck": "hanabi50",
+      "rules_sha256": "f583bc6df52be122ab5d423442e172ed180bb779e164dccff73b4c9f3507f1b4",
+      "blocks": 8,
+      "episodes": 160,
+      "outcome_units": "shared firework points",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic",
+        "rule-stochastic",
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": 6.78125,
+            "low": 5.280468750000001,
+            "high": 8.0625,
+            "se": 0.7225465675596918,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            7.625,
+            6.625,
+            7.125,
+            5.75
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -2.28125,
+              "low": -3.90625,
+              "high": -0.5625,
+              "se": 0.8380617069005184,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.8706708872212611,
+            "pvalue": 0.005994005994005994,
+            "holm_pvalue": 0.011988011988011988
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": 9.0625,
+            "low": 7.34375,
+            "high": 10.53203125,
+            "se": 0.832753061390353,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            10.875,
+            7.75,
+            8.125,
+            9.5
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": 8.5,
+            "low": 5.375,
+            "high": 11.5,
+            "se": 1.677822349904136,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            8.5,
+            8.5,
+            8.5,
+            8.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.5625,
+              "low": -3.71875,
+              "high": 2.3125,
+              "se": 1.56622189072044,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.11998628806485839,
+            "pvalue": 0.7432567432567433,
+            "holm_pvalue": 0.7432567432567433
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": 1.15625,
+            "low": 0.0,
+            "high": 2.84375,
+            "se": 0.7076920613088556,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            2.75,
+            1.125,
+            0.0,
+            0.75
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -7.90625,
+              "low": -9.43828125,
+              "high": -6.530468750000001,
+              "se": 0.7684843881161254,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -3.2923448401038296,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": 0.53125,
+            "low": 0.0,
+            "high": 1.21875,
+            "se": 0.33777678232542213,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            0.75,
+            1.375,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -8.53125,
+              "low": -10.03125,
+              "high": -6.96875,
+              "se": 0.785523496385889,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -3.5832537754965332,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "a38057d04085fa608a35b0cd2013dd235ce963ad98668a183a1ced9f95ce9694",
+          "profile": {
+            "model_id": "hanabi-play",
+            "seat": 0,
+            "players": 4
+          },
+          "seat_profiles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "renderer": {
+            "model": "Hanabi seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 9,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "144c81f0c14091ed316dde737d0d4d351c2bee5c5faea33332af2dc43dad8410"
+    },
+    {
+      "game": "hanabi",
+      "players": 5,
+      "deck": "hanabi50",
+      "rules_sha256": "f583bc6df52be122ab5d423442e172ed180bb779e164dccff73b4c9f3507f1b4",
+      "blocks": 8,
+      "episodes": 200,
+      "outcome_units": "shared firework points",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic",
+        "rule-stochastic",
+        "rule-stochastic",
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 40,
+            "estimate": 8.375,
+            "low": 7.525,
+            "high": 9.225624999999999,
+            "se": 0.4356475511107445,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            8.0,
+            8.25,
+            9.125,
+            7.375,
+            9.125
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -1.9,
+              "low": -2.975,
+              "high": -0.775,
+              "se": 0.5561242429066985,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.1354671788676738,
+            "pvalue": 0.001998001998001998,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 40,
+            "estimate": 10.275,
+            "low": 9.424375,
+            "high": 11.075,
+            "se": 0.42726185494693153,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            9.25,
+            10.25,
+            10.0,
+            10.5,
+            11.375
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 40,
+            "estimate": 9.625,
+            "low": 8.375,
+            "high": 10.878124999999997,
+            "se": 0.6374882970132305,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            9.625,
+            9.625,
+            9.625,
+            9.625,
+            9.625
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.65,
+              "low": -1.9,
+              "high": 0.42500000000000004,
+              "se": 0.5999104850643053,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.3628753775416593,
+            "pvalue": 0.2867132867132867,
+            "holm_pvalue": 0.2867132867132867
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 40,
+            "estimate": 1.65,
+            "low": 0.7250000000000001,
+            "high": 2.650625,
+            "se": 0.5004754489983001,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            2.0,
+            2.25,
+            4.0,
+            0.0,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -8.625,
+              "low": -10.251249999999999,
+              "high": -7.024375000000001,
+              "se": 0.8669389385205415,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -3.389901909393959,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 40,
+            "estimate": 2.7249999999999996,
+            "low": 2.05,
+            "high": 3.475624999999999,
+            "se": 0.3617445002463181,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.875,
+            4.375,
+            5.625,
+            1.875,
+            0.875
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -7.55,
+              "low": -8.626249999999999,
+              "high": -6.624375000000001,
+              "se": 0.5233358671109833,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -4.853323816325848,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "a38057d04085fa608a35b0cd2013dd235ce963ad98668a183a1ced9f95ce9694",
+          "profile": {
+            "model_id": "hanabi-play",
+            "seat": 0,
+            "players": 5
+          },
+          "seat_profiles": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "renderer": {
+            "model": "Hanabi seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 9,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "794ff84f15f7e3970b531b94da12634b6d492519438bdae043aebf0631519882"
+    },
+    {
+      "game": "hearts",
+      "players": 4,
+      "deck": "french52",
+      "rules_sha256": "8143e720d44223260cd1c32c0cd1c43ced61df5ef702c8a98e959fbec9a371aa",
+      "blocks": 8,
+      "episodes": 160,
+      "outcome_units": "negative penalty points",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic",
+        "rule-stochastic",
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -7.53125,
+            "low": -8.84375,
+            "high": -6.249218750000001,
+            "se": 0.6659995716611914,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -12.875,
+            -6.75,
+            -2.0,
+            -8.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -2.71875,
+              "low": -4.375,
+              "high": -0.9679687500000007,
+              "se": 0.873457876523246,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.0444632475771705,
+            "pvalue": 0.001998001998001998,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -4.8125,
+            "low": -7.125,
+            "high": -2.75,
+            "se": 1.1350035856284284,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -7.0,
+            -2.5,
+            -4.25,
+            -5.5
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -6.5,
+            "low": -6.5,
+            "high": -6.5,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -10.625,
+            -5.875,
+            -3.125,
+            -6.375
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -1.6875,
+              "low": -3.6875,
+              "high": 0.59375,
+              "se": 1.0905177891186928,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.5008349301036764,
+            "pvalue": 0.1108891108891109,
+            "holm_pvalue": 0.1108891108891109
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -10.59375,
+            "low": -13.59375,
+            "high": -7.499218750000001,
+            "se": 1.5737188204653412,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -13.375,
+            -9.5,
+            -8.375,
+            -11.125
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -5.78125,
+              "low": -8.40625,
+              "high": -3.2179687500000007,
+              "se": 1.3622575739728093,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.4167913541292751,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -10.8125,
+            "low": -14.12578125,
+            "high": -7.21875,
+            "se": 1.7929432421826517,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -15.375,
+            -13.25,
+            -7.125,
+            -7.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -6.0,
+              "low": -9.09453125,
+              "high": -2.6242187500000007,
+              "se": 1.6539079719102567,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.1936226297838675,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            4
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "81e0c84d928f51c13bef47e03ad98a17a6ae8a4e5bd347cc9014bf06237f32a3",
+          "profile": {
+            "model_id": "hearts-play",
+            "seat": 0,
+            "players": 4
+          },
+          "seat_profiles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "renderer": {
+            "model": "Hearts seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 12,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "9b5444cc44d5a45259b1ca7ea23cdc4f84f55c970ffdac742874f417387bfa83"
+    },
+    {
+      "game": "holdem",
+      "players": 2,
+      "deck": "french52",
+      "rules_sha256": "397c7b7aef2d6a9766893a0a09203c4775a71b139058854b9f7361ce04ee731c",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "net chips",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.8125,
+            "low": 0.0,
+            "high": 1.625,
+            "se": 0.418025070783504,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            1.125,
+            0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.75,
+              "low": -0.6265624999999986,
+              "high": 2.3125,
+              "se": 0.7517244418744886,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.33541019662496846,
+            "pvalue": 0.3436563436563437,
+            "holm_pvalue": 0.6873126873126874
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0625,
+            "low": -0.625,
+            "high": 0.75,
+            "se": 0.3636442969093214,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.375,
+            0.5
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.5,
+            -0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.0625,
+              "low": -0.6875,
+              "high": 0.625,
+              "se": 0.3584397320911028,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.05600179208602059,
+            "pvalue": 0.9010989010989011,
+            "holm_pvalue": 0.9010989010989011
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.625,
+            "low": -0.1875,
+            "high": 1.5625,
+            "se": 0.4430962639685567,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.75,
+            0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.5625,
+              "low": -0.25,
+              "high": 1.5,
+              "se": 0.4389453771688317,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.43474130238568315,
+            "pvalue": 0.22877122877122877,
+            "holm_pvalue": 0.6863136863136863
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 1.1875,
+            "low": 0.0625,
+            "high": 2.4390624999999986,
+            "se": 0.6120115746802036,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            3.375,
+            -1.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 1.125,
+              "low": -0.125,
+              "high": 2.4375,
+              "se": 0.6444233009177786,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.5908789478687515,
+            "pvalue": 0.08891108891108891,
+            "holm_pvalue": 0.35564435564435565
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "00150e549fb6e683c734966d09aedc080e54a74894ce740b627a155b8a9a9e0e",
+          "profile": {
+            "model_id": "holdem-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "Texas Hold'em seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 15,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "bd6ac191220fd5f8fdd41e3057efa19ff964f6a566208e985eb2246ca8d5499b"
+    },
+    {
+      "game": "klondike",
+      "players": 1,
+      "deck": "french52",
+      "rules_sha256": "b9823fbf8b8376abc59b7ac0907a6aa268071363f67be5017c512c47b2edc209",
+      "blocks": 8,
+      "episodes": 40,
+      "outcome_units": "completion indicator",
+      "reference": "rule-informed",
+      "opponents": [],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 8,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.125,
+              "low": -0.375,
+              "high": 0.0,
+              "se": 0.11329803979249077,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.35355339059327373,
+            "pvalue": 0.6083916083916084,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 8,
+            "estimate": 0.125,
+            "low": 0.0,
+            "high": 0.375,
+            "se": 0.11854972970620141,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.125
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 8,
+            "estimate": 0.5,
+            "low": 0.125,
+            "high": 0.875,
+            "se": 0.1790027359552906,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.375,
+              "low": 0.125,
+              "high": 0.75,
+              "se": 0.16921401650981335,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.724568837309472,
+            "pvalue": 0.05194805194805195,
+            "holm_pvalue": 0.2077922077922078
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 8,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.125,
+              "low": -0.375,
+              "high": 0.0,
+              "se": 0.11761033783884207,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.35355339059327373,
+            "pvalue": 0.5894105894105894,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 8,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.125,
+              "low": -0.375,
+              "high": 0.0,
+              "se": 0.11994300239623745,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.35355339059327373,
+            "pvalue": 0.5824175824175825,
+            "holm_pvalue": 1.0
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            1
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "3fc43bbc3dcb0c587af9f9e95a1bfd8c01d63bff96dde5b832dc2f6a3e89b13e",
+          "profile": {
+            "model_id": "klondike-play",
+            "seat": 0,
+            "players": 1
+          },
+          "seat_profiles": [
+            0
+          ],
+          "renderer": {
+            "model": "Klondike seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 15,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "83b57252c39e8283858713958f59613c12db3c1c4c1adcc2ed3c6bdc7f6ea3a1"
+    },
+    {
+      "game": "kuhn",
+      "players": 2,
+      "deck": "kuhn3",
+      "rules_sha256": "a8cb708813c7414f5409ccfe66473f1b8776a9b4b915f118aedcad708b6829c2",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "net chips",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -0.0625,
+            "low": -0.1875,
+            "high": 0.0,
+            "se": 0.05812082564902295,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.25,
+            -0.375
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.0625,
+              "low": -0.1875,
+              "high": 0.0,
+              "se": 0.057611769552679,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.35355339059327373,
+            "pvalue": 0.6163836163836164,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.25,
+            -0.25
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.25,
+            -0.25
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.0,
+              "low": 0.0,
+              "high": 0.0,
+              "se": 0.0,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": null,
+            "pvalue": 1.0,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -0.1875,
+            "low": -0.375,
+            "high": -0.0625,
+            "se": 0.08482244508938032,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.125,
+            -0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.1875,
+              "low": -0.375,
+              "high": -0.06093750000000142,
+              "se": 0.08835294983045978,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.724568837309472,
+            "pvalue": 0.06293706293706294,
+            "holm_pvalue": 0.2517482517482518
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0625,
+            "low": -0.3125,
+            "high": 0.4375,
+            "se": 0.19915141547648182,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.375,
+            -0.25
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.0625,
+              "low": -0.3125,
+              "high": 0.5,
+              "se": 0.2090318245595122,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.10028694463571923,
+            "pvalue": 0.8921078921078921,
+            "holm_pvalue": 1.0
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "2625530d65b7a3d232f3b5d173b59dc685fc5aa16dc41125c3e918d176f7a0fe",
+          "profile": {
+            "model_id": "kuhn-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "Kuhn Poker seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 12,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "7e8d8434d95d7bd044567add2720f303ba94cb386e7075dfdafd4cd929cddc74"
+    },
+    {
+      "game": "leduc",
+      "players": 2,
+      "deck": "leduc6",
+      "rules_sha256": "6efecd65abb7dcf001d4117618b4a5096170926b657e2a29239033cf13e204f0",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "net chips",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.75,
+            "low": -0.125,
+            "high": 1.875,
+            "se": 0.5205489614063419,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.75,
+            0.75
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.75,
+              "low": 0.0,
+              "high": 1.5,
+              "se": 0.34597789047958066,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.724568837309472,
+            "pvalue": 0.06593406593406594,
+            "holm_pvalue": 0.19780219780219782
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": -1.0,
+            "high": 0.7531249999999972,
+            "se": 0.4627641414918086,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.75,
+            0.75
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.25,
+            -0.25
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.0,
+              "low": -0.75,
+              "high": 1.125,
+              "se": 0.4818048051288459,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.0,
+            "pvalue": 1.0,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -2.0,
+            "low": -3.875,
+            "high": -0.125,
+            "se": 0.9327150243733033,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -1.75,
+            -2.25
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -2.0,
+              "low": -3.5,
+              "high": -0.5,
+              "se": 0.7907442468737689,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.8164965809277261,
+            "pvalue": 0.01098901098901099,
+            "holm_pvalue": 0.04395604395604396
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -1.75,
+            "low": -2.75,
+            "high": -0.625,
+            "se": 0.5511011221380535,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -1.75,
+            -1.75
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -1.75,
+              "low": -3.378124999999997,
+              "high": 0.125,
+              "se": 0.9074025453895197,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.6330094269277822,
+            "pvalue": 0.06993006993006994,
+            "holm_pvalue": 0.19780219780219782
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "bd1d7ae626af0e82b23635693bb44234243149942e6e0f29bcf31023d5df8a9a",
+          "profile": {
+            "model_id": "leduc-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "Leduc Poker seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 15,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "897d2a1f1f3e4112d000438579cce6cfb3ac24ca552a8aea00fa56589afe7043"
+    },
+    {
+      "game": "uno",
+      "players": 2,
+      "deck": "uno108",
+      "rules_sha256": "344ec8e08cd31f0093f4bfb60616ad18ae544b18c7e3beb0668b4c298a4e39b1",
+      "blocks": 8,
+      "episodes": 80,
+      "outcome_units": "round payoff",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.375,
+            "low": 0.125,
+            "high": 0.75,
+            "se": 0.16876267423578953,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.25,
+            0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.125,
+              "low": 0.0,
+              "high": 0.375,
+              "se": 0.11800173212196415,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.35355339059327373,
+            "pvalue": 0.5974025974025974,
+            "holm_pvalue": 0.8551448551448552
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.25,
+            "low": -0.125,
+            "high": 0.625,
+            "se": 0.22445124802000485,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.25,
+            0.75
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0,
+            0.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.25,
+              "low": -0.75,
+              "high": 0.25,
+              "se": 0.23678667044895563,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.35355339059327373,
+            "pvalue": 0.4275724275724276,
+            "holm_pvalue": 0.8551448551448552
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -1.0,
+            "low": -1.0,
+            "high": -1.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -1.0,
+            -1.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -1.25,
+              "low": -1.75,
+              "high": -0.75,
+              "se": 0.23628694212549925,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.7677669529663687,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 16,
+            "estimate": -1.0,
+            "low": -1.0,
+            "high": -1.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -1.0,
+            -1.0
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -1.25,
+              "low": -1.75,
+              "high": -0.75,
+              "se": 0.24022998318240754,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.7677669529663687,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2,
+            3,
+            4
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "a4c02b00d81962c16bc1a02851a62c6cd9cd26819df79f1e95f988b9519cd8c3",
+          "profile": {
+            "model_id": "uno-play",
+            "seat": 0,
+            "players": 2
+          },
+          "seat_profiles": [
+            0,
+            1
+          ],
+          "renderer": {
+            "model": "UNO seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 24,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "f658b0af410f2765668a1925d9360a8e448274f11de8c6cb79c37e373f78405e"
+    },
+    {
+      "game": "uno",
+      "players": 3,
+      "deck": "uno108",
+      "rules_sha256": "344ec8e08cd31f0093f4bfb60616ad18ae544b18c7e3beb0668b4c298a4e39b1",
+      "blocks": 8,
+      "episodes": 120,
+      "outcome_units": "round payoff",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic",
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": -0.25,
+            "low": -0.5,
+            "high": 0.0,
+            "se": 0.12699478158392788,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0625,
+            -0.5,
+            -0.3125
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.3125,
+              "low": -0.625,
+              "high": 0.0625,
+              "se": 0.1753356836955244,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.5892556509887896,
+            "pvalue": 0.0999000999000999,
+            "holm_pvalue": 0.1998001998001998
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": 0.0625,
+            "low": -0.1875,
+            "high": 0.3125,
+            "se": 0.14056327891426385,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            0.0625,
+            0.0625,
+            0.0625
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": 0.0,
+            "low": 0.0,
+            "high": 0.0,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.125,
+            0.0625,
+            0.0625
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.0625,
+              "low": -0.3125,
+              "high": 0.25,
+              "se": 0.14070531434699077,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -0.14978617237881953,
+            "pvalue": 0.8231768231768232,
+            "holm_pvalue": 0.8231768231768232
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": -0.5,
+            "low": -0.5,
+            "high": -0.5,
+            "se": 0.0,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.5625,
+              "low": -0.8125,
+              "high": -0.3125,
+              "se": 0.13552995376804483,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.3480755514093756,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 24,
+            "estimate": -0.4375,
+            "low": -0.5,
+            "high": -0.3125,
+            "se": 0.057918273467027666,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.3125,
+            -0.5,
+            -0.5
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.5,
+              "low": -0.8125,
+              "high": -0.25,
+              "se": 0.15057130733839563,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.0801234497346435,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2,
+            3,
+            4
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "a4c02b00d81962c16bc1a02851a62c6cd9cd26819df79f1e95f988b9519cd8c3",
+          "profile": {
+            "model_id": "uno-play",
+            "seat": 0,
+            "players": 3
+          },
+          "seat_profiles": [
+            0,
+            1,
+            2
+          ],
+          "renderer": {
+            "model": "UNO seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 24,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "f67373f6d156c31ceb752900dd126200a7bcc5c5df878087a936c7810031a53b"
+    },
+    {
+      "game": "uno",
+      "players": 4,
+      "deck": "uno108",
+      "rules_sha256": "344ec8e08cd31f0093f4bfb60616ad18ae544b18c7e3beb0668b4c298a4e39b1",
+      "blocks": 8,
+      "episodes": 160,
+      "outcome_units": "round payoff",
+      "reference": "rule-informed",
+      "opponents": [
+        "rule-stochastic",
+        "rule-stochastic",
+        "rule-stochastic"
+      ],
+      "confidence": 0.95,
+      "resamples": 1000,
+      "summaries": [
+        {
+          "policy": "gnn",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -0.04166666666666665,
+            "low": -0.16666666666666666,
+            "high": 0.08333333333333336,
+            "se": 0.06918098171067445,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.16666666666666663,
+            0.1666666666666667,
+            2.7755575615628914e-17,
+            -0.16666666666666663
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.0,
+              "low": -0.125,
+              "high": 0.125,
+              "se": 0.0596238015061047,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.0,
+            "pvalue": 1.0,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "rule-informed",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -0.041666666666666644,
+            "low": -0.12499999999999999,
+            "high": 2.0816681711721685e-17,
+            "se": 0.03961408680122915,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            2.7755575615628914e-17,
+            -0.3333333333333333,
+            0.33333333333333337,
+            -0.16666666666666663
+          ]
+        },
+        {
+          "policy": "rule-stochastic",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": 1.3877787807814457e-17,
+            "low": 6.938893903907228e-18,
+            "high": 2.0816681711721685e-17,
+            "se": 3.566190325182871e-18,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.16666666666666663,
+            -0.16666666666666663,
+            0.33333333333333337,
+            2.7755575615628914e-17
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": 0.041666666666666664,
+              "low": 0.0,
+              "high": 0.125,
+              "se": 0.04064701659083374,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": 0.3535533905932738,
+            "pvalue": 0.6193806193806194,
+            "holm_pvalue": 1.0
+          }
+        },
+        {
+          "policy": "random",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -0.29166666666666663,
+            "low": -0.3333333333333333,
+            "high": -0.20833333333333331,
+            "se": 0.03898527220208797,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.3333333333333333,
+            -0.16666666666666663,
+            -0.3333333333333333,
+            -0.3333333333333333
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.25,
+              "low": -0.3333333333333333,
+              "high": -0.16562500000000094,
+              "se": 0.051209104389477185,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -1.620185174601965,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        },
+        {
+          "policy": "neural-rl",
+          "raw_payoff": {
+            "n": 32,
+            "estimate": -0.3333333333333333,
+            "low": -0.3333333333333333,
+            "high": -0.3333333333333333,
+            "se": 5.55389276409176e-17,
+            "confidence": 0.95,
+            "resamples": 1000,
+            "blocks": 8
+          },
+          "seat_means": [
+            -0.3333333333333333,
+            -0.3333333333333333,
+            -0.3333333333333333,
+            -0.3333333333333333
+          ],
+          "contrast": {
+            "candidate_minus_reference": {
+              "n": 8,
+              "estimate": -0.29166666666666663,
+              "low": -0.3333333333333333,
+              "high": -0.20833333333333331,
+              "se": 0.03891069029967696,
+              "confidence": 0.95,
+              "resamples": 1000,
+              "blocks": 8
+            },
+            "cohen_dz": -2.4748737341529163,
+            "pvalue": 0.000999000999000999,
+            "holm_pvalue": 0.003996003996003996
+          }
+        }
+      ],
+      "policy_provenance": {
+        "neural-rl": {
+          "sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+          "feature_version": 1,
+          "training_seed": 202611080910,
+          "episodes": 48,
+          "seat_counts": [
+            2,
+            3,
+            4
+          ],
+          "opponents": "rule-stochastic with temperature 0.22"
+        },
+        "gnn": {
+          "document_sha256": "a4c02b00d81962c16bc1a02851a62c6cd9cd26819df79f1e95f988b9519cd8c3",
+          "profile": {
+            "model_id": "uno-play",
+            "seat": 0,
+            "players": 4
+          },
+          "seat_profiles": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "renderer": {
+            "model": "UNO seat-relative play forecast",
+            "gamma": 1.0,
+            "policy_len": 1,
+            "n_policies": 24,
+            "use_utility": true,
+            "use_states_info_gain": true,
+            "num_iter": 16
+          }
+        }
+      },
+      "paired_payoffs_sha256": "fd54f4a2c006980d9b5a1691d789d3e2a6840503605ff464f66144f65a85cab4"
+    }
+  ],
+  "automatic": {
+    "game": "war",
+    "game_declaration_sha256": "52c6d60a4d39f3f5961bd94d08c719dd732bac901018692ce926ac8708712b1d",
+    "episodes": 8,
+    "protocol": "automatic rules kernel, engine cap, cycle detection disabled",
+    "outcomes_sha256": "1b9402098d451389aaf43d9058622f1805c5414b5c94c13cb7d30600b97c2e09"
+  },
+  "summary": {
+    "decision_games": 10,
+    "configurations": 15,
+    "policy_families": 5,
+    "episodes": 1600,
+    "automatic_episodes": 8
+  },
+  "checks": {
+    "acceptance": [
+      {
+        "rule": "Registered games and automatic baseline represented",
+        "passed": true
+      },
+      {
+        "rule": "Engine episode counts and payoff block digests match",
+        "passed": true
+      },
+      {
+        "rule": "All seat-rotated payoff rows are finite",
+        "passed": true
+      }
+    ]
+  }
+}

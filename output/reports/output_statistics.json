@@ -1,0 +1,322 @@
+{
+  "directories": {
+    "pdf": {
+      "exists": true,
+      "file_count": 1,
+      "size_mb": "7.99",
+      "total_size_bytes": 8376306,
+      "largest_files": [
+        {
+          "name": "active_cardference_combined.pdf",
+          "size_mb": "7.99",
+          "size_bytes": 8376306,
+          "path": "pdf/active_cardference_combined.pdf"
+        }
+      ],
+      "extensions": {
+        ".pdf": 1
+      }
+    },
+    "web": {
+      "exists": true,
+      "file_count": 273,
+      "size_mb": "23.90",
+      "total_size_bytes": 25065486,
+      "largest_files": [
+        {
+          "name": "source-web-fonts.js",
+          "size_mb": "1.88",
+          "size_bytes": 1975092,
+          "path": "web/assets/source-web-fonts.js"
+        },
+        {
+          "name": "tex-mml-svg.js",
+          "size_mb": "1.73",
+          "size_bytes": 1814834,
+          "path": "web/assets/mathjax-4.0.0/mathjax/tex-mml-svg.js"
+        },
+        {
+          "name": "tex-svg.js",
+          "size_mb": "1.73",
+          "size_bytes": 1814721,
+          "path": "web/assets/mathjax-4.0.0/mathjax/tex-svg.js"
+        }
+      ],
+      "extensions": {
+        ".md": 3,
+        ".json": 20,
+        "no_extension": 1,
+        ".js": 119,
+        ".mjs": 4,
+        ".cjs": 1,
+        ".mts": 1,
+        ".woff2": 105,
+        ".png": 1,
+        ".ico": 1,
+        ".html": 17
+      }
+    },
+    "slides": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
+    },
+    "docx": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
+    },
+    "epub": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
+    },
+    "figures": {
+      "exists": true,
+      "file_count": 37,
+      "size_mb": "8.37",
+      "total_size_bytes": 8781648,
+      "largest_files": [
+        {
+          "name": "study_compute_cost.png",
+          "size_mb": "0.51",
+          "size_bytes": 530764,
+          "path": "figures/study_compute_cost.png"
+        },
+        {
+          "name": "kuhn_model_reference.png",
+          "size_mb": "0.50",
+          "size_bytes": 529301,
+          "path": "figures/kuhn_model_reference.png"
+        },
+        {
+          "name": "play_transition_atlas.png",
+          "size_mb": "0.38",
+          "size_bytes": 402100,
+          "path": "figures/play_transition_atlas.png"
+        }
+      ],
+      "extensions": {
+        ".png": 34,
+        ".json": 3
+      }
+    },
+    "data": {
+      "exists": true,
+      "file_count": 1,
+      "size_mb": "0.00",
+      "total_size_bytes": 5183,
+      "largest_files": [
+        {
+          "name": "manuscript_variables.json",
+          "size_mb": "0.00",
+          "size_bytes": 5183,
+          "path": "data/manuscript_variables.json"
+        }
+      ],
+      "extensions": {
+        ".json": 1
+      }
+    },
+    "reports": {
+      "exists": true,
+      "file_count": 4,
+      "size_mb": "0.08",
+      "total_size_bytes": 81578,
+      "largest_files": [
+        {
+          "name": "hydration_receipt.json",
+          "size_mb": "0.06",
+          "size_bytes": 67647,
+          "path": "reports/hydration_receipt.json"
+        },
+        {
+          "name": "archived_learning_diagnostics.json",
+          "size_mb": "0.01",
+          "size_bytes": 8324,
+          "path": "reports/archived_learning_diagnostics.json"
+        },
+        {
+          "name": "manuscript_composition.json",
+          "size_mb": "0.00",
+          "size_bytes": 3720,
+          "path": "reports/manuscript_composition.json"
+        }
+      ],
+      "extensions": {
+        ".json": 4
+      }
+    },
+    "simulations": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
+    },
+    "llm": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
+    },
+    "logs": {
+      "exists": false,
+      "file_count": 0,
+      "size_mb": "0.00",
+      "total_size_bytes": 0
+    },
+    "benchmarks": {
+      "exists": true,
+      "file_count": 5,
+      "size_mb": "7.40",
+      "total_size_bytes": 7763207,
+      "largest_files": [
+        {
+          "name": "learning-study-cee4b482.tar.gz",
+          "size_mb": "3.72",
+          "size_bytes": 3900304,
+          "path": "benchmarks/learning-study-cee4b482/learning-study-cee4b482.tar.gz"
+        },
+        {
+          "name": "gnn_learning_study.json",
+          "size_mb": "1.84",
+          "size_bytes": 1929707,
+          "path": "benchmarks/learning-study-cee4b482/gnn_learning_study.json"
+        },
+        {
+          "name": "gnn_learning_study.json",
+          "size_mb": "1.84",
+          "size_bytes": 1928777,
+          "path": "benchmarks/learning-study-original/gnn_learning_study.json"
+        }
+      ],
+      "extensions": {
+        ".md": 1,
+        ".json": 3,
+        ".gz": 1
+      }
+    },
+    "root": {
+      "exists": true,
+      "file_count": 1,
+      "size_mb": "7.99",
+      "total_size_bytes": 8376306,
+      "largest_files": [
+        {
+          "name": "active_cardference_combined.pdf",
+          "size_mb": "7.99",
+          "size_bytes": 8376306,
+          "path": "active_cardference_combined.pdf"
+        }
+      ],
+      "extensions": {
+        ".pdf": 1
+      }
+    }
+  },
+  "total_files": 322,
+  "total_size_mb": 55.74199104309082,
+  "largest_files": [
+    {
+      "name": "active_cardference_combined.pdf",
+      "size_mb": "7.99",
+      "size_bytes": 8376306,
+      "category": "root",
+      "path": "active_cardference_combined.pdf"
+    },
+    {
+      "name": "active_cardference_combined.pdf",
+      "size_mb": "7.99",
+      "size_bytes": 8376306,
+      "category": "pdf",
+      "path": "pdf/active_cardference_combined.pdf"
+    },
+    {
+      "name": "learning-study-cee4b482.tar.gz",
+      "size_mb": "3.72",
+      "size_bytes": 3900304,
+      "category": "benchmarks",
+      "path": "benchmarks/learning-study-cee4b482/learning-study-cee4b482.tar.gz"
+    },
+    {
+      "name": "source-web-fonts.js",
+      "size_mb": "1.88",
+      "size_bytes": 1975092,
+      "category": "web",
+      "path": "web/assets/source-web-fonts.js"
+    },
+    {
+      "name": "gnn_learning_study.json",
+      "size_mb": "1.84",
+      "size_bytes": 1929707,
+      "category": "benchmarks",
+      "path": "benchmarks/learning-study-cee4b482/gnn_learning_study.json"
+    },
+    {
+      "name": "gnn_learning_study.json",
+      "size_mb": "1.84",
+      "size_bytes": 1928777,
+      "category": "benchmarks",
+      "path": "benchmarks/learning-study-original/gnn_learning_study.json"
+    },
+    {
+      "name": "tex-mml-svg.js",
+      "size_mb": "1.73",
+      "size_bytes": 1814834,
+      "category": "web",
+      "path": "web/assets/mathjax-4.0.0/mathjax/tex-mml-svg.js"
+    },
+    {
+      "name": "tex-svg.js",
+      "size_mb": "1.73",
+      "size_bytes": 1814721,
+      "category": "web",
+      "path": "web/assets/mathjax-4.0.0/mathjax/tex-svg.js"
+    },
+    {
+      "name": "mml-svg.js",
+      "size_mb": "1.59",
+      "size_bytes": 1667422,
+      "category": "web",
+      "path": "web/assets/mathjax-4.0.0/mathjax/mml-svg.js"
+    },
+    {
+      "name": "tex-mml-chtml.js",
+      "size_mb": "0.92",
+      "size_bytes": 961702,
+      "category": "web",
+      "path": "web/assets/mathjax-4.0.0/mathjax/tex-mml-chtml.js"
+    }
+  ],
+  "missing_expected_files": [],
+  "sizes_by_category": {
+    "pdf": 7.98826789855957,
+    "web": 23.90431022644043,
+    "figures": 8.374832153320312,
+    "data": 0.004942893981933594,
+    "reports": 0.07779884338378906,
+    "benchmarks": 7.403571128845215,
+    "root": 7.98826789855957
+  },
+  "inventory_mode": "stable-local-output-v1",
+  "inventory_scope": "stage5-delivery-mirror",
+  "inventory_root": "output/working/active_cardference",
+  "file_counts_by_type": {
+    ".pdf": 2,
+    ".md": 4,
+    ".json": 31,
+    "no_extension": 1,
+    ".js": 119,
+    ".mjs": 4,
+    ".cjs": 1,
+    ".mts": 1,
+    ".woff2": 105,
+    ".png": 35,
+    ".ico": 1,
+    ".html": 17,
+    ".gz": 1
+  }
+}

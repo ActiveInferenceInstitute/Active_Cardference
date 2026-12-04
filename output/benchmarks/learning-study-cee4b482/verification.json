@@ -1,0 +1,71 @@
+{
+  "source_commit": "cee4b482025d59cb822d1c43edfb663799c1c5d2",
+  "numpy": "2.5.4",
+  "historical_receipt_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+  "historical_receipt_sha256": "35090687edab23f9489a7b25a18d32228206d72b4b65f719a878a0f8caaf0910",
+  "historical_receipt_unchanged": true,
+  "new_receipt_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+  "historical_ordered_blocks_sha256": "ed8c9f9dda8801148cd03adda8ebcedd39cf1de1514b4d262bbe2c64b59afaaf",
+  "new_ordered_blocks_sha256": "f4da2cf226a98907ac16fdd57afc51e2e0ebc3b8d64c5037fc95e220cd697e24",
+  "all_blocks_file_sha256": "ff1ef49cfaace883689aca3048a67050d5ecf638d2625779cc9c8e289a765ad1",
+  "merged_and_builder_raw_files_match": true,
+  "verified_shard_count": 15,
+  "shared_decoder_sha256": "e199f16ddae23eb87de47640b05e249ad7022cc5974f4500427e2358c484adfc",
+  "decoder_bound_in_game_count": 10,
+  "source_paths_changed_since_historical_receipt": {
+    "baccarat": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "blackjack": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "draw5": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "hanabi": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "hearts": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "holdem": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "klondike": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "kuhn": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "leduc": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ],
+    "uno": [
+      "bench/learning_study.py",
+      "games/decode.py"
+    ]
+  },
+  "historical_receipt_matching_fields": {
+    "config": true,
+    "summary": true,
+    "curves": false,
+    "models": true,
+    "checks": true
+  },
+  "configurations_with_historical_payoff_estimate_or_interval_differences": [],
+  "training_episodes": 11520,
+  "heldout_episodes": 50816,
+  "heldout_logical_episodes": 62720,
+  "heldout_blocks": 480,
+  "merge_acceptance_checks_passed": 7,
+  "builder_acceptance_checks_passed": 9
+}

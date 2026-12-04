@@ -1,0 +1,7 @@
+# Kuhn poker: three cards, one each, one ante, one bet; the equilibrium game.
+# Rules live in hooks.py and rules.py; the declared phases must match the module.
+game: kuhn
+deck: kuhn3
+players: 2
+hooks: hooks.py
+phases: deal, play, settle

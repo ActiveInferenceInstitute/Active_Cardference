@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>01_introduction.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="4" id="introduction"><span
+class="header-section-number">4</span> Why card play tests inference
+from private observations</h1>
+<h2 data-number="4.1" id="one-bet-two-views-of-the-table"><span
+class="header-section-number">4.1</span> One opening bet and two
+seat-specific views</h2>
+<p>In the audited king case in fig. <a href="index.html#fig:inference-atlas">2</a>, the opening player holds a king and
+can pass or bet. The king wins at showdown. The player still has to
+choose before seeing how the opponent will respond. Here the shipped
+active inference agent bets. The graphical abstract traces both audited
+openings from rank evidence to a legal move. The tensor reference
+fig. <a href="index.html#fig:kuhn-model-reference">33</a> gives the arrays needed
+to reconstruct the choice, from the rank likelihood to the forecasts for
+pass and bet. The engine illustration picks up after an opening bet and
+shows the two players’ different views of the table. The responding
+player sees their own rank and the bet, with fold and call as the
+available moves. The complete engine state includes both ranks and the
+undealt card. Replay reconstructs it from the recorded snapshot and
+event log fig. <a href="index.html#fig:engine-atlas">1</a>.</p>
+<p>That separation is the starting point for Cardference. The engine
+uses the hidden cards to determine the winner at showdown. A player can
+only forecast outcomes from their observations and the assumptions of
+their model. Von Neumann and Morgenstern used simplified poker to
+analyze bluffing, and Kuhn’s extensive-form treatment formalized which
+histories a player can distinguish at a decision. A bet is public in
+both Kuhn and Leduc, but its evidential weight depends on a model of the
+bettor. Bayes’ Bluff makes that dependence explicit by learning an
+opponent strategy from both showdowns and folded hands, integrating over
+private cards when they remain hidden <span class="citation"
+data-cites="vonneumann1944theory kuhn1950poker kuhn1953extensive southey2005bayes">(<a href="index.html#ref-vonneumann1944theory" role="doc-biblioref">Neumann and
+Morgenstern 1944</a>; <a href="index.html#ref-kuhn1950poker" role="doc-biblioref">Kuhn 1950</a>, <a href="index.html#ref-kuhn1953extensive" role="doc-biblioref">1953</a>; <a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al. 2005</a>)</span>.</p>
+<p>The same distinction helps explain why different card games test
+different aspects of a decision model. A public board card in Leduc
+changes the distribution of unseen cards through sampling without
+replacement. The draw count in Five-card Draw is also public, but it
+reflects the opponent’s choice of replacements. A Hanabi clue can be
+chosen to help a partner identify a card in their own hand. In
+Blackjack, the subsequent dealer decisions follow a specified rule.
+These settings range from chance and fixed responses to competition and
+communication. They share a need to specify which observations the rules
+disclose and which regularities the model assumes <span class="citation"
+data-cites="southey2005bayes bard2020hanabi foerster2019bad baldwin1956optimum">(<a href="index.html#ref-southey2005bayes" role="doc-biblioref">Southey et al.
+2005</a>; <a href="index.html#ref-bard2020hanabi" role="doc-biblioref">Bard et al.
+2020</a>; <a href="index.html#ref-foerster2019bad" role="doc-biblioref">Foerster
+et al. 2019</a>; <a href="index.html#ref-baldwin1956optimum" role="doc-biblioref">Baldwin et al. 1956</a>)</span>.</p>
+<p>An action can thus do several jobs in the same game. It changes the
+state, it can change what the acting seat will observe, and it can
+become evidence for someone else. A card game makes these effects
+inspectable. The rules specify who can see a rank and when a bet becomes
+public. The model specifies what that rank or bet implies. The
+evaluation supplies a third design choice: what happens when a
+particular agent, with that model, plays a particular roster on a
+recorded set of deals.</p>
+<h2 data-number="4.2" id="from-a-private-rank-to-a-legal-move"><span
+class="header-section-number">4.2</span> How a private rank and public
+history shape a legal move</h2>
+<p>A partially observable Markov decision process organizes one seat’s
+decision around a belief over hidden states. Given peer policies and a
+state sufficient to represent their relevant history, that process can
+describe a focal seat in a larger strategic game. Other formulations
+represent the agents themselves inside the state. Interactive POMDPs,
+for example, allow beliefs over others’ models and potentially their
+beliefs. Cardference’s shipped Kuhn play model takes a compact approach.
+Its state consists of a latent outlook and a predicted consequence. The
+analytical Kuhn probe exposes a different choice of representation by
+modeling the focal rank, opponent rank, and a coarse betting node under
+a specified opponent policy <span class="citation"
+data-cites="kaelbling1998planning hansen2004dynamic gmytrasiewicz2005interactive">(<a href="index.html#ref-kaelbling1998planning" role="doc-biblioref">Kaelbling et al.
+1998</a>; <a href="index.html#ref-hansen2004dynamic" role="doc-biblioref">Hansen
+et al. 2004</a>; <a href="index.html#ref-gmytrasiewicz2005interactive" role="doc-biblioref">Gmytrasiewicz and Doshi 2005</a>)</span>. The
+modeling assumptions for both are given in sec. <a href="index.html#sec:gnn-binding">9</a>.</p>
+<p>Analytical studies can make the dependence of behavior on model
+design explicit. Demekas, Heins, and Klein study pairs of active
+inference agents that track joint choices in the Iterated Prisoner’s
+Dilemma. Their model connects changes in play to the assumed rewards and
+learning rates <span class="citation" data-cites="demekas2023ipd">(<a href="index.html#ref-demekas2023ipd" role="doc-biblioref">Demekas et al.
+2023</a>)</span>. Cardference asks a complementary question in games
+that also admit private chance outcomes, asymmetric observations, and
+rule-dependent legal actions. Which parts of a decision can be
+reconstructed when the game, interface, and belief architecture are all
+specified? The answer must identify the target of inference. A forecast
+of the ordinal consequences of betting and a posterior over the
+opponent’s hidden rank are different objects, even when both inform a
+decision at the same table.</p>
+<p>The play agent loads the likelihoods, transitions, preferences, and
+priors from its Generalized Notation Notation (GNN) declaration. The
+application parses the shipped files with the pinned upstream GNN
+package. Cardference binds the parsed structure and parameters to the
+game and runs the resulting model with its NumPy backend. The
+conformance workflow compares this binding with the local reader used in
+the archived studies <span class="citation"
+data-cites="smekal2023gnn friedman2026gnn">(<a href="index.html#ref-smekal2023gnn" role="doc-biblioref">Smékal and Friedman 2023</a>; <a href="index.html#ref-friedman2026gnn" role="doc-biblioref">Friedman
+2026</a>)</span>. The binding and conformance paths are described in
+sec. <a href="index.html#sec:gnn-binding">9</a>.</p>
+<p>At a decision, the runtime encodes the acting seat’s view and maps
+each legal move to a modeled control. It updates the belief from the
+encoded observation and propagates it to the next decision using the
+control actually executed. The renderer projects the current belief
+through each candidate control and uses expected log preference,
+predicted state information gain, and the policy prior to rank those
+candidates <span class="citation"
+data-cites="dacosta2020discrete smith2022tutorial">(<a href="index.html#ref-dacosta2020discrete" role="doc-biblioref">Da Costa et al.
+2020</a>; <a href="index.html#ref-smith2022tutorial" role="doc-biblioref">Smith et
+al. 2022</a>)</span>. In the king example, the pass and bet forecasts
+can be reconstructed from the corresponding transition slices in fig. <a href="index.html#fig:kuhn-model-reference">33</a>. The calculation and a worked
+queen decision are given in sec. <a href="index.html#sec:active-inference">8</a>.</p>
+<p>Expected information gain measures how much a predicted observation
+would resolve uncertainty about the states in the model. Classical
+information-value analysis asks how much an observation improves the
+expected payoff of a subsequent choice. Both depend on predictions about
+what the player can observe. The one-step Kuhn profile values
+information about its declared categories within the same calculation
+that values preferred consequences. Estimating how much a bet reveals
+about an opponent’s actual rank would require a model that represents
+that rank and its connection to the observed action <span
+class="citation"
+data-cites="lindley1956information howard1966information friston2015epistemic millidge2021whence">(<a href="index.html#ref-lindley1956information" role="doc-biblioref">Lindley
+1956</a>; <a href="index.html#ref-howard1966information" role="doc-biblioref">Howard 1966</a>; <a href="index.html#ref-friston2015epistemic" role="doc-biblioref">Friston et al.
+2015</a>; <a href="index.html#ref-millidge2021whence" role="doc-biblioref">Millidge et al. 2021</a>)</span>. The optional
+learning variants retain the play model’s states and objective and fit
+its observation likelihoods, transitions, or both from seat-visible play
+and settlement. Frozen evaluations hold the fitted parameters fixed
+while beliefs continue to update within each deal sec. <a href="index.html#sec:benchmark-methods">10</a>.</p>
+<h2 data-number="4.3"
+id="poker-solving-and-the-purpose-of-a-play-model"><span
+class="header-section-number">4.3</span> Poker solving and the purpose
+of a play model</h2>
+<p>Poker research offers several ways to make the concealed state
+computationally tractable. Sequence-form methods encode a strategy
+through its action sequences. Counterfactual regret minimization updates
+choices at information sets and supports equilibrium approximation
+through self-play in two-player zero-sum games with perfect recall. Its
+sampling variants estimate regret updates from sampled parts of the game
+tree. Game isomorphisms can yield smaller games from which equilibria of
+the original game can be recovered. Other abstractions trade fidelity
+for a smaller decision problem, and a finer abstraction can yield a more
+exploitable strategy when both policies are evaluated in the full game
+<span class="citation"
+data-cites="koller1996sequence zinkevich2007regret lanctot2009montecarlo gilpin2007lossless waugh2009abstraction">(<a href="index.html#ref-koller1996sequence" role="doc-biblioref">Koller et al.
+1996</a>; <a href="index.html#ref-zinkevich2007regret" role="doc-biblioref">Zinkevich et al. 2007</a>; <a href="index.html#ref-lanctot2009montecarlo" role="doc-biblioref">Lanctot et al.
+2009</a>; <a href="index.html#ref-gilpin2007lossless" role="doc-biblioref">Gilpin
+and Sandholm 2007</a>; <a href="index.html#ref-waugh2009abstraction" role="doc-biblioref">Waugh et al. 2009</a>)</span>.</p>
+<p>The aim of a representation also determines which comparison is
+useful. Heads-up limit Hold’em was essentially solved using regret
+minimization. In heads-up no-limit play, DeepStack combines lookahead
+with learned continuation values, and Libratus combines a blueprint
+strategy with nested subgame solving. ReBeL organizes search around
+beliefs derived from public observations and the players’ policies.
+Neural Fictitious Self-Play learns an approximate best response and an
+average strategy from self-play and tests equilibrium approximation in
+Leduc. These studies make explicit choices about what is represented,
+how far the agent plans, and what outcome counts as evidence of success
+<span class="citation"
+data-cites="bowling2015holdem moravcik2017deepstack brown2018libratus brown2020rebel heinrich2016nfsp">(<a href="index.html#ref-bowling2015holdem" role="doc-biblioref">Bowling et al.
+2015</a>; <a href="index.html#ref-moravcik2017deepstack" role="doc-biblioref">Moravčík et al. 2017</a>; <a href="index.html#ref-brown2018libratus" role="doc-biblioref">Brown and Sandholm
+2018</a>; <a href="index.html#ref-brown2020rebel" role="doc-biblioref">Brown et
+al. 2020</a>; <a href="index.html#ref-heinrich2016nfsp" role="doc-biblioref">Heinrich and Silver 2016</a>)</span>.</p>
+<p>Given a seat encoder and a declared forecast model, what decisions
+does active inference produce, and what outcomes follow when those
+decisions drive play? The Cardference engine applies the selected moves
+and settles each deal under the declared rules. A tabular oracle
+supplies policy-value and best-response checks in the small poker games.
+The matched experiments compare the implemented play profiles with
+deterministic rules, stochastic policies, and a neural policy trained
+through reinforcement learning. OpenSpiel, RLCard, and PettingZoo supply
+related environment and agent interfaces. Comparing implementations
+across these frameworks requires agreement on the game rules, seat
+visibility, action semantics, and payoff units <span class="citation"
+data-cites="lanctot2019openspiel zha2020rlcardijcai terry2021pettingzoo">(<a href="index.html#ref-lanctot2019openspiel" role="doc-biblioref"><span
+class="nocase">Lanctot et al.</span> 2019</a>; <a href="index.html#ref-zha2020rlcardijcai" role="doc-biblioref">Zha et al. 2020</a>;
+<a href="index.html#ref-terry2021pettingzoo" role="doc-biblioref">Terry et al.
+2021</a>)</span>. The oracle and benchmark results are reported in
+sec. <a href="index.html#sec:classical-results">11</a>.</p>
+<h2 data-number="4.4" id="what-the-evidence-supports"><span
+class="header-section-number">4.4</span> What replay, inference audits,
+and matched deals establish</h2>
+<p>Cardference separates the claims in tbl. <a
+href="#tbl:cardference-evidence-map">1</a> so that each can be checked
+with the appropriate evidence. The rule evidence uses exact enumeration,
+tabular policy values, and seeded simulation to check specific rule and
+payoff consequences. Replay checks verify that an event record
+reconstructs the state. The inference audit independently enumerates the
+joint states of the declared play model on recorded decisions and
+recomputes the prediction and policy arithmetic. That comparison tests
+numerical agreement for the encoded inputs. Testing forecasts against
+realized game outcomes, or testing what the information term contributes
+to play, requires separate comparisons figs. <a href="index.html#fig:validation-atlas">3</a>, <a href="index.html#fig:model-inference-audit">7</a>, sec. <a href="index.html#sec:limitations">12</a>.</p>
+<p>The policy comparisons ask what happens when an agent is substituted
+into a named table or plays directly against a named opponent. In the
+focal design, candidates face the same deal orders and rotate through
+the same seats against fixed peer policies. Deal blocks keep dependent
+outcomes together when estimating uncertainty. The direct-matchup design
+preserves opponent-specific scores that can be lost in a fitted rating.
+The focal and matchup figures summarize these different outcomes
+alongside their results figs. <a href="index.html#fig:strategy-focal-abstract">14</a>, <a href="index.html#fig:strategy-matchup-abstract">17</a>. Peer and checkpoint
+comparisons further define the conditions under which a result travels.
+A Hanabi partner can interpret identical moves under a different
+convention, and competitive opponents may favor different strategies in
+different pairings <span class="citation"
+data-cites="glasserman1992guidelines hu2020otherplay balduzzi2018evaluation">(<a href="index.html#ref-glasserman1992guidelines" role="doc-biblioref">Glasserman and
+Yao 1992</a>; <a href="index.html#ref-hu2020otherplay" role="doc-biblioref">Hu et
+al. 2020</a>; <a href="index.html#ref-balduzzi2018evaluation" role="doc-biblioref">Balduzzi et al. 2018</a>)</span>.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 1: Evidence map for the Cardference study. The same replayable seat interface connects the analysis, while each…"><table id="tbl:cardference-evidence-map" data-responsive-table="true">
+<caption>Table 1: Evidence map for the Cardference study. The same
+replayable seat interface connects the analysis, while each row
+addresses a different question.</caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Evidence</th>
+<th style="text-align: left;">Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">What can a seat observe, and can a hand be
+reconstructed?</td>
+<td style="text-align: left;">Paired seat projections and replay of
+complete event traces secs. <a href="index.html#sec:game-model">6</a>, <a href="index.html#sec:engine">7</a></td>
+<td style="text-align: left;">The observation and replay contracts for
+the specified rules</td>
+</tr>
+<tr>
+<td style="text-align: left;">Does the program calculate the declared
+beliefs and scores?</td>
+<td style="text-align: left;">Tensor inspection and independent
+arithmetic on recorded decisions secs. <a href="index.html#sec:active-inference">8</a>, <a href="index.html#sec:gnn-binding">9</a></td>
+<td style="text-align: left;">Agreement for the supplied model and
+inputs</td>
+</tr>
+<tr>
+<td style="text-align: left;">What changes when a policy plays these
+deals?</td>
+<td style="text-align: left;">Matched focal and head-to-head designs
+secs. <a href="index.html#sec:benchmark-methods">10</a>, <a href="index.html#sec:classical-results">11</a></td>
+<td style="text-align: left;">The outcome contrast under the tested
+rules, policies, and peers</td>
+</tr>
+<tr>
+<td style="text-align: left;">What can be checked again without
+generating new play?</td>
+<td style="text-align: left;">Retained receipts and ordered learning
+blocks in <a href="index.html#reproducibility-and-research-artifacts">Reproducing
+the results</a></td>
+<td style="text-align: left;">The reported summaries and variation
+within the retained evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>The manuscript proceeds from the game and seat interface to the
+executable model, then to benchmark design and results. Model Lab lets
+readers inspect the tensors or follow a decision at the table. The
+reproducibility materials connect those views and the figures to the
+declarations, commands, and receipts that support them.</p>
+<hr />
+</main>
+</body>
+</html>

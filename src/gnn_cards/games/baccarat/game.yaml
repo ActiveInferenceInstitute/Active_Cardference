@@ -1,0 +1,7 @@
+# Baccarat (Punto Banco): one coup per episode, the bet placed before the deal.
+# Rules live in rules.py and hooks.py; the declared phases must match the module.
+game: baccarat
+deck: repeat(french52,8)
+players: 2
+hooks: hooks.py
+phases: bet, deal, settle

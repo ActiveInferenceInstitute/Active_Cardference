@@ -1,0 +1,8 @@
+# War: perfect-information two-player battle; the engine's throughput benchmark.
+# Rules live in hooks.py; the declared phases must match the module's records.
+game: war
+deck: french52
+players: 2
+hooks: hooks.py
+phases: deal, battle, settle
+max_battles: 20000

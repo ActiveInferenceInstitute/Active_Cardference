@@ -1,0 +1,409 @@
+{
+  "checks": {
+    "Artifact manifest": true,
+    "Enabled render outputs": true,
+    "Evidence registry": true,
+    "Figure registry": true,
+    "Markdown validation": true,
+    "Output structure": true,
+    "PDF validation": true,
+    "Project design overlays": true,
+    "Transmission bookends": true
+  },
+  "figure_issues": [],
+  "output_statistics": {
+    "data": {
+      "files": 1,
+      "size_mb": 0.004942893981933594
+    },
+    "detailed_validation": {
+      "directories": {
+        "benchmarks": {
+          "exists": true,
+          "file_count": 5,
+          "largest_file": "learning-study-cee4b482.tar.gz",
+          "largest_file_path": "benchmarks/learning-study-cee4b482/learning-study-cee4b482.tar.gz",
+          "size_mb": "7.40"
+        },
+        "data": {
+          "exists": true,
+          "file_count": 1,
+          "largest_file": "manuscript_variables.json",
+          "largest_file_path": "data/manuscript_variables.json",
+          "size_mb": "0.00"
+        },
+        "docx": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "epub": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "figures": {
+          "exists": true,
+          "file_count": 37,
+          "largest_file": "study_compute_cost.png",
+          "largest_file_path": "figures/study_compute_cost.png",
+          "size_mb": "8.37"
+        },
+        "llm": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "logs": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "pdf": {
+          "exists": true,
+          "file_count": 1,
+          "largest_file": "active_cardference_combined.pdf",
+          "largest_file_path": "pdf/active_cardference_combined.pdf",
+          "size_mb": "7.99"
+        },
+        "reports": {
+          "exists": true,
+          "file_count": 4,
+          "largest_file": "hydration_receipt.json",
+          "largest_file_path": "reports/hydration_receipt.json",
+          "size_mb": "0.08"
+        },
+        "simulations": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "slides": {
+          "exists": false,
+          "file_count": 0,
+          "size_mb": "0.00"
+        },
+        "web": {
+          "exists": true,
+          "file_count": 273,
+          "largest_file": "source-web-fonts.js",
+          "largest_file_path": "web/assets/source-web-fonts.js",
+          "size_mb": "23.90"
+        }
+      },
+      "file_counts": {
+        "benchmarks": 5,
+        "data": 1,
+        "figures": 37,
+        "pdf": 1,
+        "reports": 4,
+        "web": 273
+      },
+      "inventory_mode": "stable-local-output-v1",
+      "issues_by_severity": {
+        "critical": [],
+        "info": [],
+        "warning": []
+      },
+      "recommendations": [],
+      "structure": {
+        "directory_structure": {
+          "benchmarks": {
+            "exists": true,
+            "files": 5,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 7.4
+          },
+          "combined_pdf": {
+            "exists": true,
+            "readable": true,
+            "size_mb": 7.99
+          },
+          "data": {
+            "exists": true,
+            "files": 1,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 0.0
+          },
+          "docx": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "epub": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "figures": {
+            "exists": true,
+            "files": 37,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 8.37
+          },
+          "llm": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "logs": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "pdf": {
+            "exists": true,
+            "files": 1,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 7.99
+          },
+          "reports": {
+            "exists": true,
+            "files": 4,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 0.08
+          },
+          "simulations": {
+            "exists": false,
+            "files": 0,
+            "optional": true,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "slides": {
+            "exists": false,
+            "files": 0,
+            "optional": false,
+            "required": false,
+            "size_mb": 0.0
+          },
+          "web": {
+            "exists": true,
+            "files": 273,
+            "optional": false,
+            "readable": true,
+            "required": true,
+            "size_mb": 23.9
+          }
+        },
+        "inventory_mode": "stable-local-output-v1",
+        "issues": [],
+        "missing_files": [],
+        "suspicious_sizes": [],
+        "valid": true,
+        "warnings": []
+      },
+      "total_size_mb": 47.75372314453125
+    },
+    "evidence_issues": [
+      "03_game_model.md:94: unsupported citation def:catalog-binding",
+      "04_engine.md:232: unsupported citation prop:residual-deal",
+      "05_active_inference.md:175: unsupported citation def:aif-exact-marginal",
+      "05_active_inference.md:321: unsupported citation prop:aif-preference-limit",
+      "06_gnn_binding.md:27: unsupported citation def:gnn-binding",
+      "07_benchmark_methods.md:157: unsupported number 400"
+    ],
+    "figures": {
+      "files": 37,
+      "size_mb": 8.374832153320312
+    },
+    "inventory_mode": "stable-local-output-v1",
+    "pdf": {
+      "files": 1,
+      "size_mb": 7.98826789855957
+    },
+    "stable_inventory": {
+      "categories": {
+        "benchmarks": {
+          "files": 5,
+          "size_bytes": 7763207
+        },
+        "data": {
+          "files": 1,
+          "size_bytes": 5183
+        },
+        "figures": {
+          "files": 37,
+          "size_bytes": 8781648
+        },
+        "pdf": {
+          "files": 1,
+          "size_bytes": 8376306
+        },
+        "reports": {
+          "files": 4,
+          "size_bytes": 81578
+        },
+        "web": {
+          "files": 273,
+          "size_bytes": 25065486
+        }
+      },
+      "mode": "stable-local-output-v1",
+      "total_files": 321,
+      "total_size_bytes": 50073408
+    }
+  },
+  "recommendations": [],
+  "summary": {
+    "all_passed": true,
+    "failed": 0,
+    "figure_issues_count": 0,
+    "passed": 9,
+    "total_checks": 9
+  },
+  "timestamp": "2026-12-04T00:02:19Z",
+  "validated_inputs": {
+    "artifact_manifest": {
+      "path": "output/reports/artifact_manifest.json",
+      "sha256": "1b2f3ee9ccbe71da8a1ccc1c687910f0b11a6544eafa51048b0a07abd553aea6",
+      "size_bytes": 111118
+    },
+    "combined_manuscript": {
+      "path": "output/web/_combined_manuscript.md",
+      "sha256": "b50b5bb5d20f56131e2c08e3b4e14346bcc3f3a4a835cb85261ef01a19911a81",
+      "size_bytes": 200824
+    },
+    "composition_manifest": {
+      "path": "output/reports/manuscript_composition.json",
+      "sha256": "84a024e4f463dff7b1c786f6da45dbcc9bbceba3c31d1b969b85d9c8b53a83f1",
+      "size_bytes": 3720
+    },
+    "consumed_manuscript": [
+      {
+        "rendered_path": "output/manuscript/front_engine.md",
+        "rendered_sha256": "0696985d83b6064f09d4894ee1c90f63830601e8b2f8998eaeaef0da021a0c23",
+        "source_path": "manuscript/front_engine.md",
+        "source_sha256": "0696985d83b6064f09d4894ee1c90f63830601e8b2f8998eaeaef0da021a0c23"
+      },
+      {
+        "rendered_path": "output/manuscript/front_inference.md",
+        "rendered_sha256": "e18ed86c9151d16ab02f0daa27b72d6876efbc97e372d0831ebeec4b5f6dbd07",
+        "source_path": "manuscript/front_inference.md",
+        "source_sha256": "e18ed86c9151d16ab02f0daa27b72d6876efbc97e372d0831ebeec4b5f6dbd07"
+      },
+      {
+        "rendered_path": "output/manuscript/00_abstract.md",
+        "rendered_sha256": "d555db2f2e86356c7a7274079727ed47a54e7cea0a508864b8303d39cbd91356",
+        "source_path": "manuscript/00_abstract.md",
+        "source_sha256": "cc46a20e46b07b2a848fdb530d4ddb48285196ed6e2c09ba0756e835a6ad66cd"
+      },
+      {
+        "rendered_path": "output/manuscript/01_introduction.md",
+        "rendered_sha256": "cc9fcbd24c817d161230ddcf284d0159100be0e7f675dbbdb7cb5d47f5117cb3",
+        "source_path": "manuscript/01_introduction.md",
+        "source_sha256": "cc9fcbd24c817d161230ddcf284d0159100be0e7f675dbbdb7cb5d47f5117cb3"
+      },
+      {
+        "rendered_path": "output/manuscript/02_validation_snapshot.md",
+        "rendered_sha256": "ca2eef4a33e46d678658467a61df4c2e1f01ea199a8f52045502d04b0b041ddc",
+        "source_path": "manuscript/02_validation_snapshot.md",
+        "source_sha256": "3b9a3e59bc5bd9b3ed32f59fd0b5d6eed2a523f3a5fda76187feb3cc21bf22d5"
+      },
+      {
+        "rendered_path": "output/manuscript/03_game_model.md",
+        "rendered_sha256": "d6ada9434c8f8426d72a4d830b8eb3afb7546658ca184ebce18e8317bb7a8b01",
+        "source_path": "manuscript/03_game_model.md",
+        "source_sha256": "d6ada9434c8f8426d72a4d830b8eb3afb7546658ca184ebce18e8317bb7a8b01"
+      },
+      {
+        "rendered_path": "output/manuscript/04_engine.md",
+        "rendered_sha256": "c6f1a8fe4c3d8668443ebc1ee61360276b6c77e7cee23bd0c0a1820bc7eda0ed",
+        "source_path": "manuscript/04_engine.md",
+        "source_sha256": "c6f1a8fe4c3d8668443ebc1ee61360276b6c77e7cee23bd0c0a1820bc7eda0ed"
+      },
+      {
+        "rendered_path": "output/manuscript/05_active_inference.md",
+        "rendered_sha256": "e3ef76d28862afb78225140f1e2061909f08a1c317c179aec62d38a22df2fbc2",
+        "source_path": "manuscript/05_active_inference.md",
+        "source_sha256": "07269dece2565caa0add7e06a9f7df06daafd213e90eaf17938ad99a6d3c0192"
+      },
+      {
+        "rendered_path": "output/manuscript/06_gnn_binding.md",
+        "rendered_sha256": "7f58ee56c1d75dad561619f89bf2621cc897e38f5858cae2396d1fe55a5c578e",
+        "source_path": "manuscript/06_gnn_binding.md",
+        "source_sha256": "7f58ee56c1d75dad561619f89bf2621cc897e38f5858cae2396d1fe55a5c578e"
+      },
+      {
+        "rendered_path": "output/manuscript/07_benchmark_methods.md",
+        "rendered_sha256": "656a8e1d3668ddf02f5094b338638b8e5950424de98d838dbdf17b01c08716cf",
+        "source_path": "manuscript/07_benchmark_methods.md",
+        "source_sha256": "894916a56bca3a2a02d99e117b0bc5d2a6e6bb3932947428991c0ba26fc6a932"
+      },
+      {
+        "rendered_path": "output/manuscript/08_results.md",
+        "rendered_sha256": "891116844ce551bbfea6154b68ac95b0f942a9d0cb3f1f5c3aa1908ab6e4ad35",
+        "source_path": "manuscript/08_results.md",
+        "source_sha256": "72e3fcc354e5ce9121c4769a2a42df4a6d4faebb334fddde45748043017a9eb6"
+      },
+      {
+        "rendered_path": "output/manuscript/09_discussion.md",
+        "rendered_sha256": "c89e7393d9c0b179b1ce953bfbf78263d7fbb35f151751347862bb3f023b2a18",
+        "source_path": "manuscript/09_discussion.md",
+        "source_sha256": "c89e7393d9c0b179b1ce953bfbf78263d7fbb35f151751347862bb3f023b2a18"
+      },
+      {
+        "rendered_path": "output/manuscript/10_reproducibility.md",
+        "rendered_sha256": "dc232c28c46febf4e9bd7717328593be09352a86583e2c3208caa6cf1f6410c2",
+        "source_path": "manuscript/10_reproducibility.md",
+        "source_sha256": "dc232c28c46febf4e9bd7717328593be09352a86583e2c3208caa6cf1f6410c2"
+      },
+      {
+        "rendered_path": "output/manuscript/11_conclusion.md",
+        "rendered_sha256": "a8166ca821f3821e7e93120e7acce9efd08e3cef332cf8c07a1d2c09a85f2ac2",
+        "source_path": "manuscript/11_conclusion.md",
+        "source_sha256": "a8166ca821f3821e7e93120e7acce9efd08e3cef332cf8c07a1d2c09a85f2ac2"
+      },
+      {
+        "rendered_path": "output/manuscript/12_gnn_supplement.md",
+        "rendered_sha256": "65e7ff230091b9b07c1aad322322d38fbb06f4097744c54a6b6ec999293eae77",
+        "source_path": "manuscript/12_gnn_supplement.md",
+        "source_sha256": "65e7ff230091b9b07c1aad322322d38fbb06f4097744c54a6b6ec999293eae77"
+      },
+      {
+        "rendered_path": "output/manuscript/99_references.md",
+        "rendered_sha256": "fec3c74377339ae7da444bce547dce6a7ba5a5c255e4bcecda165c034980c94d",
+        "source_path": "manuscript/99_references.md",
+        "source_sha256": "fec3c74377339ae7da444bce547dce6a7ba5a5c255e4bcecda165c034980c94d"
+      }
+    ],
+    "fingerprints": {
+      "config": {
+        "file_count": 33,
+        "sha256": "65dbc78a5ed33acf78a561c229331bf51c0399dc3d7c46e78204565a72f84020"
+      },
+      "output": {
+        "file_count": 321,
+        "sha256": "0f12dbcb8d50b9b45ff8c03b89710cd7c33eae95aa238b1f2e49a9f8b5922060"
+      },
+      "source": {
+        "file_count": 234,
+        "sha256": "e7218bd6433b156ee7f3c96e570fc1a2334c700887d70f4317c7391650d4623e"
+      },
+      "stage": {
+        "file_count": 1597,
+        "sha256": "91a0029f0ec0fb7c85164b9d67f09212608fc10fb09496ee1e65132638edd246"
+      }
+    },
+    "project": "working/active_cardference",
+    "schema_version": "template-validated-rendered-inputs-v1"
+  }
+}

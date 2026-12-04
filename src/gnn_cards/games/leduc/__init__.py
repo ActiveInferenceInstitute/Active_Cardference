@@ -1,0 +1,127 @@
+"""Leduc Hold'em: the two-round betting tree, its payoffs, and the AIF surface.
+
+The rule core in :mod:`gnn_cards.games.leduc.rules` is the fast path and the
+validation oracle's counterpart; :mod:`gnn_cards.games.leduc.hooks` is the engine
+path and carries the AIF/GNN binding. This module re-exports both, plus the flat
+declaration's `GAME_NAME`.
+
+``leduc6`` is ``explicit(J, J, Q, Q, K, K)``: two copies of each rank, one card
+to each seat and one board card revealed after the first betting round. Instance
+ids are copy-major (0 J, 1 Q, 2 K, 3 J, 4 Q, 5 K), so ``type_of(instance)`` is
+``instance % 3``.
+"""
+
+from __future__ import annotations
+
+from gnn_cards.games.leduc.hooks import (
+    ACTION_AXIS,
+    BOARD_VALUES,
+    MODALITY_DIMS,
+    MODEL_ACTION_LABELS,
+    MODEL_OBSERVATION_SPACE,
+    NODE,
+    OPPONENT_ACTION_VALUES,
+    OUTCOME_PAYOFFS,
+    OUTCOME_VALUES,
+    UNSEEN_BOARD,
+    LeducHooks,
+    action_map,
+    build_hooks,
+    model_observation_index,
+    observation_encoder,
+    phases,
+    zones,
+)
+from gnn_cards.games.leduc.rules import (
+    ANTE,
+    BET,
+    BET_ROUND_1,
+    BET_ROUND_2,
+    BOARD_CARDS,
+    CALL,
+    CARD_LABELS,
+    CHECK,
+    COPIES,
+    FOLD,
+    LEDUC_RULES,
+    MAX_RAISES,
+    NODE_INDEX,
+    NODES,
+    ORACLE_SYMBOL,
+    RAISE,
+    ROUNDS,
+    SUCCESSORS,
+    TERMINAL,
+    LeducNode,
+    Line,
+    actions,
+    actor,
+    bet_size,
+    contributions,
+    history,
+    is_terminal,
+    path,
+    play_out,
+    rank_keys,
+    round_of,
+    successor,
+    symbols,
+    terminal_payoffs,
+)
+
+GAME_NAME = "leduc"
+
+__all__ = [
+    "ACTION_AXIS",
+    "ANTE",
+    "BET",
+    "BET_ROUND_1",
+    "BET_ROUND_2",
+    "BOARD_CARDS",
+    "BOARD_VALUES",
+    "CALL",
+    "CARD_LABELS",
+    "CHECK",
+    "COPIES",
+    "FOLD",
+    "GAME_NAME",
+    "LEDUC_RULES",
+    "MAX_RAISES",
+    "MODALITY_DIMS",
+    "MODEL_ACTION_LABELS",
+    "MODEL_OBSERVATION_SPACE",
+    "NODE",
+    "NODES",
+    "NODE_INDEX",
+    "OPPONENT_ACTION_VALUES",
+    "ORACLE_SYMBOL",
+    "OUTCOME_PAYOFFS",
+    "OUTCOME_VALUES",
+    "RAISE",
+    "ROUNDS",
+    "SUCCESSORS",
+    "TERMINAL",
+    "UNSEEN_BOARD",
+    "LeducHooks",
+    "LeducNode",
+    "Line",
+    "action_map",
+    "actions",
+    "actor",
+    "bet_size",
+    "build_hooks",
+    "contributions",
+    "history",
+    "is_terminal",
+    "model_observation_index",
+    "observation_encoder",
+    "path",
+    "phases",
+    "play_out",
+    "rank_keys",
+    "round_of",
+    "successor",
+    "symbols",
+    "terminal_payoffs",
+    "zones",
+]

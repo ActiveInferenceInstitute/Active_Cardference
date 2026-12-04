@@ -1,0 +1,174 @@
+{
+  "figures": [
+    {
+      "label": "fig:graphical-abstract",
+      "filename": "graphical_abstract.png",
+      "alt_text": "A worked Kuhn poker opening traces the acting seat's private king and public history to its posterior outlook, model forecast, and the legal scores for pass and bet. The agent selects bet. A separate matched-deal comparison shows the difference in net chips between GNN and the rule-informed policy against the same stochastic-rule opponent, with a paired bootstrap interval."
+    },
+    {
+      "label": "fig:strategy-focal-abstract",
+      "filename": "strategy_focal_abstract.png",
+      "alt_text": "A diagram shows matched deals, seat rotation, and fixed peers. The table gives candidate-minus-deterministic-rule mean payoff in each listed unit. Dots mark within-configuration Holm decisions. A footer counts all signs by candidate."
+    },
+    {
+      "label": "fig:strategy-matchup-abstract",
+      "filename": "strategy_matchup_abstract.png",
+      "alt_text": "Game columns show the first policy's score share against the second on seat-swapped deals. Dots mark estimates and lines give pointwise deal-block intervals. A highlighted GNN versus neural RL row varies across games. Five-card Draw arrows trace an observed cycle among GNN, neural RL, and rules."
+    },
+    {
+      "label": "fig:engine-atlas",
+      "filename": "engine_atlas.png",
+      "alt_text": "An illustrative Kuhn opening bet. The complete state shows a king, a queen, and the undealt jack. Separate observations show each seat's card and the public bet. The responding seat can fold or call. The engine checks the proposed move and logs the rule hook's events. Replay uses the initial snapshot and complete log."
+    },
+    {
+      "label": "fig:inference-atlas",
+      "filename": "inference_atlas.png",
+      "alt_text": "Two columns follow the audited queen and king openings from private rank to posterior outlook. For pass and bet, each column shows the cue, forecast chip probabilities, and a score in nats from expected log preference and information gain. The selected moves are pass with the queen and bet with the king."
+    },
+    {
+      "label": "fig:validation-atlas",
+      "filename": "validation_atlas.png",
+      "alt_text": "The Blackjack mean from seeded rounds lies inside its shaded acceptance band. Its normal interval and the literature reference are also shown. Baccarat bars give enumerated house edges. Labels report the independent analyzer discrepancy and the number of seeded deals where engine and rules agree. Shuffle dots plot each deck's largest position statistic divided by its own calibrated cutoff."
+    },
+    {
+      "label": "fig:model-tensor-atlas",
+      "filename": "model_tensor_atlas.png",
+      "alt_text": "Four conditional tables from analytical GNN probes use a shared probability scale. Kuhn and Baccarat show outcome likelihoods at fixed states. Blackjack outlines hard sixteen in a hit transition matrix and labels its bust probability. Leduc shows the identity likelihood from the modeled board rank to its observation."
+    },
+    {
+      "label": "fig:play-transition-atlas",
+      "filename": "play_transition_atlas.png",
+      "alt_text": "One three-by-three forecast transition slice per playable GNN model. Columns show adverse, balanced, and favorable latent outlook. Rows name the game's next forecast categories. Each panel fixes the first listed move class and neutral cue. The printed probabilities are rounded."
+    },
+    {
+      "label": "fig:base-prior-predictive",
+      "filename": "base_prior_predictive.png",
+      "alt_text": "The diagram weights likelihood A by base latent priors D and sums over latent states. For each modality, a strip shows the resulting observation probabilities, a dot shows entropy in bits, and a separate column gives the positive category count over the total. The Leduc board prior is concentrated on no card yet."
+    },
+    {
+      "label": "fig:gnn-execution-paths",
+      "filename": "gnn_execution_paths.png",
+      "alt_text": "The default path parses shipped GNN bytes with the pinned upstream reader, then binds the card-game model for NumPy and Model Lab. The conformance gate compares with a local reference reader and tests both bindings on synthetic observations. Separate fixed-play and analytical fixtures compare the optional pymdp backend with NumPy."
+    },
+    {
+      "label": "fig:model-inference-audit",
+      "filename": "model_inference_audit.png",
+      "alt_text": "Stacked bars count initial and later focal decisions by game. A table compares runtime and reference arithmetic through the maximum prior, posterior, score, and policy-probability discrepancies at the recorded precision. The reference uses previous runtime beliefs for propagation and current ones for rescoring."
+    },
+    {
+      "label": "fig:model-belief-trajectories",
+      "filename": "model_belief_trajectories.png",
+      "alt_text": "Runtime posterior lines and hollow joint-reference markers show forecast probabilities for Hanabi, Hearts, Klondike, and UNO. Ticks identify the model initializer or the preceding move class and cue used to propagate the prior."
+    },
+    {
+      "label": "fig:deck-game-map",
+      "filename": "deck_game_map.png",
+      "alt_text": "The deck catalog includes packaged recipes and the inline repeat recipes used for Blackjack and Baccarat. Rows report each composition operation, named parent recipe, distinct card types, physical cards, and the identifiers of consuming games."
+    },
+    {
+      "label": "fig:game-capabilities",
+      "filename": "game_capabilities.png",
+      "alt_text": "For each registered game the table gives supported seats and engine status. A circle marks a shipped GNN play model and a diamond a committed game-specific classical record. The audit column counts focal decisions from the fixed trajectories recorded for that game. Dashes mark absent records."
+    },
+    {
+      "label": "fig:poker-rounds",
+      "filename": "poker_rounds.png",
+      "alt_text": "Two ordered phase paths highlight private replacement and the public draw count in Five-card Draw. Texas Hold'em progressively reveals three, four, then five cards on the shared board, with the nonbutton seat opening after preflop. Either game can end by folding. Diamonds mark phases when cards can be dealt or revealed."
+    },
+    {
+      "label": "fig:baccarat-tableau",
+      "filename": "baccarat_tableau.png",
+      "alt_text": "For each banker two-card total modulo ten, the main Baccarat grid gives the action for every possible player third-card value. A separate column covers a player stand. Ten-valued cards map to zero. D represents draw and S represents stand. Natural rounds end before these rules apply."
+    },
+    {
+      "label": "fig:dealer-oracle",
+      "filename": "dealer_oracle.png",
+      "alt_text": "The upper panel compares Blackjack dealer bust probabilities conditional only on the upcard. The rules stand on soft seventeen and include every hole card. The lower panel shows the single- and six-deck probabilities minus the infinite-deck probabilities in percentage points."
+    },
+    {
+      "label": "fig:poker-space",
+      "filename": "poker_space.png",
+      "alt_text": "From straight flush to high card, a circle and a diamond give each class's exact frequencies for five-card and seven-card sets on a logarithmic scale. The table displays the rounded percentage for every class at both set sizes."
+    },
+    {
+      "label": "fig:duplicate-design",
+      "filename": "duplicate_design.png",
+      "alt_text": "A heads-up example uses one fixed deck order twice and swaps the policies between seats. The difference between their average payoffs is one contrast per deal block. Bootstrap resampling keeps both seatings together."
+    },
+    {
+      "label": "fig:poker-oracles",
+      "filename": "poker_oracles.png",
+      "alt_text": "Points and approximate 95 percent intervals show seeded mean payoffs for seat zero on a shared scale in ante units per hand. Dashed lines mark the analytic Kuhn game value and the evaluated Leduc average profile. The Leduc reference sits just outside the sampling interval, and the receipt's separate regression tolerance passes."
+    },
+    {
+      "label": "fig:war-stops",
+      "filename": "war_stops.png",
+      "alt_text": "Bars give counts and shares of simulated War games by stop reason. The lower chart shows the recorded median, mean, upper percentiles, and labeled observed range of top-level battles among terminating games."
+    },
+    {
+      "label": "fig:study-paired-payoffs",
+      "filename": "study_paired_payoffs.png",
+      "alt_text": "Panels for Baccarat through Hanabi show candidate payoff means minus deterministic rules in each game's units. Confidence intervals resample whole deals with all seat assignments. The dashed line marks zero."
+    },
+    {
+      "label": "fig:study-paired-payoffs-continued",
+      "filename": "study_paired_payoffs_continued.png",
+      "alt_text": "Panels for Hearts through UNO show candidate payoff means minus deterministic rules in each game's units. Confidence intervals resample whole deals with all seat assignments. The dashed line marks zero."
+    },
+    {
+      "label": "fig:study-compute-cost",
+      "filename": "study_compute_cost.png",
+      "alt_text": "The upper heatmap prints median above 95th-percentile wall milliseconds for each policy and configuration. Shading encodes the 95th percentile. Below, squares count fixed GNN tensor cells and diamonds count fitted neural weights and biases by game."
+    },
+    {
+      "label": "fig:study-head-to-head",
+      "filename": "study_head_to_head.png",
+      "alt_text": "Separate panels show Elo-scale policy ratings and pointwise intervals from resampling duplicate deals. A separately labeled percentage axis shows three direct Five-card Draw intervals against fifty percent even score."
+    },
+    {
+      "label": "fig:robustness-focal",
+      "filename": "robustness_focal.png",
+      "alt_text": "Panels for Baccarat through Hanabi show candidate payoff differences from deterministic rules in native units. Shapes and offsets identify peer rosters or solo layouts. Lines show pointwise intervals."
+    },
+    {
+      "label": "fig:robustness-focal-continued",
+      "filename": "robustness_focal_continued.png",
+      "alt_text": "Panels for Hearts through UNO show candidate payoff differences from deterministic rules in native units. Shapes and offsets identify peer rosters or solo layouts. Lines show pointwise intervals."
+    },
+    {
+      "label": "fig:robustness-seeds",
+      "filename": "robustness_seeds.png",
+      "alt_text": "Two matrices count positive, zero, and negative neural checkpoint contrasts against deterministic rules and GNN by game, seat count, and peer profile. The segment widths show each sign's share of checkpoints."
+    },
+    {
+      "label": "fig:robustness-ratings",
+      "filename": "robustness_ratings.png",
+      "alt_text": "Each panel plots fitted Elo ratings against the count of trainable scalars. Points are individual fits and vertical lines span their observed ranges. Points can coincide. Fixed GNN tensor counts appear separately."
+    },
+    {
+      "label": "fig:gnn-learning-curves",
+      "filename": "gnn_learning_curves.png",
+      "alt_text": "Panels for Baccarat through Hanabi show held-out payoff differences from fixed GNN at each training budget. Ribbons give pointwise intervals from resampling training runs and held-out deals. Each configuration uses its native units."
+    },
+    {
+      "label": "fig:gnn-learning-curves-continued",
+      "filename": "gnn_learning_curves_continued.png",
+      "alt_text": "Panels for Hearts through UNO show held-out payoff differences from fixed GNN at each training budget. Ribbons give pointwise intervals from resampling training runs and held-out deals. Each configuration uses its native units."
+    },
+    {
+      "label": "fig:gnn-learning-variation",
+      "filename": "gnn_learning_variation.png",
+      "alt_text": "Upper panels show three Hanabi training seeds at the same 32 held-out deals, in team points compared with the fixed GNN. Dots show individual deals, solid lines the seed means, and dashed lines zero. The lower bars count exact A-only ties in raw seat payoff vectors out of 96 seed and deal blocks per game and seat configuration."
+    },
+    {
+      "label": "fig:gnn-learning-parameters",
+      "filename": "gnn_learning_parameters.png",
+      "alt_text": "Aligned bars partition the joint GNN's dense stored cells into fixed, A and B, and compare independent learned coordinates with the neural weight count."
+    },
+    {
+      "label": "fig:kuhn-model-reference",
+      "filename": "kuhn_model_reference.png",
+      "alt_text": "Every declared Kuhn play array, including two likelihoods, the uncontrolled outlook transition, all twelve move-and-cue consequence transitions, signed log preferences, initial priors, and the policy prior before legality filtering. The accompanying JSON gives the full-precision values and named axes."
+    }
+  ]
+}

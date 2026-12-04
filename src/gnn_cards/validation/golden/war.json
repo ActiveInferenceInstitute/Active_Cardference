@@ -1,0 +1,158 @@
+{
+  "record": "war-length-distribution",
+  "spec": "handoff \u00a711.6 (War length distribution and non-termination)",
+  "game": "war",
+  "deck": "french52",
+  "generated_by": "PYTHONPATH=src .venv/bin/python -m gnn_cards.validation.war_golden --seed 20261102 --samples 5000",
+  "root_seed": 20261102,
+  "bit_generator": "PCG64DXSM",
+  "rules": {
+    "n_players": 2,
+    "comparison": "declared-rank-order",
+    "face_down_for_war": 3,
+    "collect": "play-order",
+    "cannot_complete_war": "short seat loses; both short, larger pile wins",
+    "repeat_position": "cycle",
+    "max_battles": 20000,
+    "face_down": 3,
+    "detect_cycles": true
+  },
+  "summary": {
+    "sample_size": 5000,
+    "reasons": {
+      "cannot-war": 2888,
+      "cycle": 529,
+      "empty-pile": 1583
+    },
+    "terminated": 4471,
+    "stopped": 529,
+    "draws": 0,
+    "cycle_rate": 0.1058,
+    "battles": {
+      "count": 4471,
+      "min": 11,
+      "mean": 539.951,
+      "median": 394,
+      "p90": 1185,
+      "p99": 2179,
+      "max": 3875
+    },
+    "flips_mean": 557.8616,
+    "wars_mean": 18.5565,
+    "cycle": {
+      "count": 529,
+      "battles_min": 78,
+      "battles_max": 4842,
+      "lengths": [
+        52,
+        624,
+        1144,
+        1560,
+        1872,
+        2080,
+        2184
+      ]
+    },
+    "seat_zero_win_rate": 0.507045
+  },
+  "checks": {
+    "acceptance": [
+      {
+        "rule": "terminated + stopped == sample_size",
+        "observed": true,
+        "passed": true
+      },
+      {
+        "rule": "100.0 <= mean battles <= 5000.0 (regression bound, not a hypothesis test)",
+        "observed": 539.951,
+        "passed": true
+      },
+      {
+        "rule": "0 < cycle rate < 0.5 (regression bound)",
+        "observed": 0.1058,
+        "passed": true
+      },
+      {
+        "rule": "0.4 <= seat 0 win rate <= 0.6 (loose symmetry bound over terminated games)",
+        "observed": 0.507045,
+        "passed": true
+      }
+    ]
+  },
+  "example": {
+    "deal_id": 0,
+    "winner": 1,
+    "battles": 95,
+    "reason": "cannot-war",
+    "battles_symbolic": [
+      [
+        {
+          "rank": "J",
+          "suit": "c"
+        },
+        {
+          "rank": "8",
+          "suit": "h"
+        }
+      ],
+      [
+        {
+          "rank": "6",
+          "suit": "h"
+        },
+        {
+          "rank": "9",
+          "suit": "s"
+        }
+      ],
+      [
+        {
+          "rank": "T",
+          "suit": "c"
+        },
+        {
+          "rank": "3",
+          "suit": "s"
+        }
+      ],
+      [
+        {
+          "rank": "2",
+          "suit": "d"
+        },
+        {
+          "rank": "8",
+          "suit": "s"
+        }
+      ],
+      [
+        {
+          "rank": "5",
+          "suit": "s"
+        },
+        {
+          "rank": "9",
+          "suit": "h"
+        }
+      ],
+      [
+        {
+          "rank": "K",
+          "suit": "d"
+        },
+        {
+          "rank": "6",
+          "suit": "c"
+        }
+      ]
+    ]
+  },
+  "references": [
+    "Ben-Naim & Krapivsky (2010), Parity and ruin in a stochastic game (the card game War), Eur. Phys. J. B 25, 239-243",
+    "Lakshtanov & Roshchina (2010), On finiteness in the card game of war, arXiv:1007.1371"
+  ],
+  "notes": [
+    "Battles counts top-level battles of games that terminated; a cycle is detected at a repeated pre-battle position and is an exact non-termination proof for this deterministic pickup order.",
+    "The engine path is capped at max_battles and settles a stopped game as 0/0; it cannot detect cycles, which is why the simulator owns this record."
+  ]
+}

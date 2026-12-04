@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>07_benchmark_methods.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="10" id="sec:benchmark-methods"><span
+class="header-section-number">10</span> How matched deals and seat
+rotation support policy comparisons</h1>
+<h2 data-number="10.1"
+id="define-the-game-policies-and-payoff-contrast-before-sampling"><span
+class="header-section-number">10.1</span> Define the game, policies, and
+payoff contrast before sampling</h2>
+<p>A benchmark starts from a named game declaration, a roster that fills
+its seats, fixed agent and model settings, a root seed, a deal count,
+and a compute-budget rule. The engine supplies the seat’s observation
+and available actions at each decision. The driver plays the real engine
+when that game is available. Its preflight attempts a small engine
+episode and the result records which driver ran. A failed probe or
+caught match error produces a reason with the <code>not_run</code>
+status. The synthetic driver provides tests of the harness mechanics
+with known outcomes. It has its own driver identity in the receipt.</p>
+<p>The archived strategy, robustness, timing, and learning studies used
+Cardference’s local document reader and NumPy at their recorded source
+revisions. The current package uses the pinned upstream GNN parser. The
+conformance gate compares the models produced by both readers and
+repeats the inference calculation on controlled inputs. The benchmark
+estimates describe their recorded execution environments and workloads
+sec. <a href="index.html#sec:gnn-binding">9</a>, tbl. <a href="index.html#tbl:reproduction-artifacts">7</a>.</p>
+<p>The comparison conditions on a game, an ordered roster, a model
+source, and an observation and action interface. For strategic
+opponents, changing the roster changes the induced distribution of play.
+A head-to-head payoff estimates a quantity specific to that matchup.
+When several agents share a table, each reported pair contrasts the
+corresponding agents inside that same table. A comparison of policy
+mechanisms also requires that any difference in model knowledge,
+available actions, or training experience be declared. A wider action
+interface can change the value of a policy even if the objectives are
+identical.</p>
+<p>The design follows the distinction between a simulation’s generating
+mechanism, estimand, methods, and performance measures. Here the
+generating mechanism includes the game rules, the shared deal schedule,
+and the peer policies. The focal estimand is an expected payoff
+difference under that mechanism. Training cost, decision latency, and
+model size describe the methods and address separate performance
+questions. Changing the peer roster changes the generating mechanism
+even if the game and estimand’s payoff scale stay the same <span
+class="citation" data-cites="morris2019simulations">(<a href="index.html#ref-morris2019simulations" role="doc-biblioref">Morris et al.
+2019</a>)</span>.</p>
+<p>The generic harness reports roster pairs in left-minus-right order.
+The comparison CLI places its selected reference first and reports
+<strong>reference payoff minus baseline payoff</strong> for each other
+member of that table. A positive estimate means the reference earned
+more in the recorded payoff units. The reported family consists of those
+reference contrasts within the declared matchup.</p>
+<p>The payoff contrast must match the game’s objective. Hanabi assigns
+the same team score to every seat. Its within-table payoff differences
+are identically zero and cannot distinguish the contributions of the
+policies sharing that score. A comparison of focal Hanabi policies would
+use the difference in team scores across matched rosters that hold the
+other policies fixed. Klondike has a solo completion outcome and needs a
+contrast across policies on matched layouts. War supplies an automatic
+rule path for replay and throughput checks. It has no decision at which
+an agent policy can affect settlement. These distinctions follow from
+the rule contracts, independently of how many games the engine or
+dashboard can open.</p>
+<h2 data-number="10.2"
+id="compare-policy-families-with-a-matched-focal-tournament"><span
+class="header-section-number">10.2</span> Compare policy families with a
+matched focal tournament</h2>
+<p>The focal tournament fixes the clockwise peer roster relative to the
+candidate. For every independent deal block, it substitutes each
+candidate into each focal seat under the same deck stream and rule
+variant. Changing only the focal policy makes the block estimand the
+difference in focal outcomes between two otherwise matched rosters. In
+Hanabi those outcomes are team scores. In Klondike they are completion
+outcomes on matched layouts. In competitive games they are the game’s
+native seat payoffs. The study uses engine episodes for every
+comparison. War reports a separate automatic rules benchmark.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 4: Policy families entered in the evaluation roster of the committed benchmark study. Each implementation recei…"><table id="tbl:tournament-policies" data-responsive-table="true">
+<caption>Table 4: Policy families entered in the evaluation roster of
+the committed benchmark study. Each implementation receives the acting
+seat’s projection and chooses from the engine’s enabled actions. The
+table describes decision mechanisms and the interface shared during
+evaluation.</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Policy family</th>
+<th>Decision calculation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GNN active inference</td>
+<td>Update the seat-relative belief and rank the modeled controls from
+the shipped GNN arrays.</td>
+</tr>
+<tr>
+<td>Rule-informed</td>
+<td>Rank enabled actions from game-specific card, score, clue, or move
+features in the seat projection.</td>
+</tr>
+<tr>
+<td>Rule-stochastic</td>
+<td>Draw among the enabled actions using a softmax of the rule
+scores.</td>
+</tr>
+<tr>
+<td>Uniform stochastic</td>
+<td>Assign equal probability to each enabled action.</td>
+</tr>
+<tr>
+<td>Neural reinforcement learning</td>
+<td>Score each enabled action with a trained multilayer perceptron using
+the action type, rule score, and projected features.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The neural policy uses episodic REINFORCE <span class="citation"
+data-cites="williams1992reinforce">(<a href="index.html#ref-williams1992reinforce" role="doc-biblioref">Williams 1992</a>)</span>. The packaged baseline
+has 8 hidden units and uses 48 training episodes per decision game.
+Training samples from the softmax over enabled actions. The update uses
+a running baseline and averages decision gradients within an episode.
+Its training signal uses a clipped normalized payoff with public
+progress terms for Hanabi and Klondike. A game-specific checkpoint
+records weights, source digests, supported seat counts, and training
+seed. Evaluation uses frozen weights and raw game payoff. Training and
+evaluation have separate seed namespaces. The neural policy shares
+projected features with the rule family, so this comparison conditions
+on that feature construction.</p>
+<div id="def:focal-block" class="definition"
+title="Matched focal substitution">
+<p><strong>Definition 8 (Matched focal substitution).</strong> Let <span
+class="math inline">\(Y_{gsa}\)</span> be the raw outcome when candidate
+<span class="math inline">\(a\)</span> occupies focal seat <span
+class="math inline">\(s\)</span> in deal block <span
+class="math inline">\(g\)</span>, with the declared peer roster
+occupying the other seats. If <span class="math inline">\(b\)</span> is
+the reference and <span class="math inline">\(\mathcal S\)</span> the
+set of focal seats, the block contrast is</p>
+<p><span id="eq:focal-block-contrast"><span class="math display">\[
+D_g^{\mathrm{focal}}(a,b) =
+\frac{1}{|\mathcal S|}\sum_{s\in\mathcal S}\bigl(Y_{gsa}-Y_{gsb}\bigr).
+\qquad{(33)}\]</span></span></p>
+<p>The sample mean of eq. <a href="#eq:focal-block-contrast">33</a>
+gives the candidate-minus-reference contrast for those game, peer, and
+checkpoint settings.</p>
+</div>
+<p>The tournament resamples whole blocks. It reports absolute payoff
+intervals, candidate-minus-reference intervals, paired standardized
+effects where defined, and Holm-adjusted tests for the contrasts within
+a configuration <span class="citation"
+data-cites="holm1979sequentially">(<a href="index.html#ref-holm1979sequentially" role="doc-biblioref">Holm 1979</a>)</span>. Between-game payoffs have
+different scales and meanings. They remain in their native units in the
+receipt. The same checkpoint across many evaluation deals measures the
+policy conditioned on that training run. Claims about an algorithm’s
+training variability require independently trained checkpoints <span
+class="citation" data-cites="henderson2018rl agarwal2021rl">(<a href="index.html#ref-henderson2018rl" role="doc-biblioref">Henderson et al.
+2018</a>; <a href="index.html#ref-agarwal2021rl" role="doc-biblioref">Agarwal et
+al. 2021</a>)</span>.</p>
+<p>The opening focal summary fig. <a href="index.html#fig:strategy-focal-abstract">14</a> displays the sign of the
+sample mean in eq. <a href="#eq:focal-block-contrast">33</a> and the
+decision from the recorded Holm procedure. Each game and seat
+configuration defines its own test family. The symbol for zero denotes a
+zero observed contrast. A contrast that does not pass the threshold
+remains unresolved by that test. This view preserves direction across
+outcomes with different meanings and units. The native-unit figure
+fig. <a href="index.html#fig:study-paired-payoffs">15</a> retains the effect
+estimates and pointwise intervals for those same contrasts.</p>
+<p>The fixed peer roster defines the environment for the focal estimate.
+A comparison for a population of possible peers would average these
+conditional effects with prespecified population weights. Empirical
+game-theoretic methods such as policy-space response oracles use
+cross-play payoff tables to select mixtures and train response policies.
+Here each peer roster serves as an experimental condition, with the
+evaluation deals drawn under that condition <span class="citation"
+data-cites="lanctot2017unified">(<a href="index.html#ref-lanctot2017unified" role="doc-biblioref">Lanctot et al. 2017</a>)</span>.</p>
+<h2 data-number="10.3"
+id="separate-head-to-head-expected-score-from-native-payoff"><span
+class="header-section-number">10.3</span> Separate head-to-head expected
+score from native payoff</h2>
+<p>The study uses a distinct all-pairs round robin in two-seat Kuhn,
+Leduc, Five-card Draw, Texas Hold’em, and UNO. Every sampled game deal
+is shared across policy pairs and both seat assignments. The focal and
+head-to-head experiments have distinct seed namespaces. The head-to-head
+runner checks finite zero-sum settlement on every seating. For each
+seating, the higher native payoff earns a win, equal payoffs earn half
+credit, and the lower payoff earns a loss. The pair’s block score
+averages the two seatings. This construction removes payoff magnitude
+from the rating response. A policy can earn a higher mean payoff through
+fewer large wins while scoring lower by this definition.</p>
+<div id="def:study-head-to-head" class="definition"
+title="Head-to-head expected score">
+<p><strong>Definition 9 (Head-to-head expected score).</strong> For
+policies <span class="math inline">\(a\)</span> and <span
+class="math inline">\(b\)</span> in a specified game, define the
+Bradley–Terry expected score <span class="citation"
+data-cites="bradley1952paired">(<a href="index.html#ref-bradley1952paired" role="doc-biblioref">Bradley and Terry 1952</a>)</span> as</p>
+<p><span id="eq:study-rating"><span class="math display">\[
+\operatorname{E}[S_{ab}] =
+\frac{1}{1+\exp[-(\theta_a-\theta_b)]}
+= \frac{1}{1+10^{-(R_a-R_b)/400}}.
+\qquad{(34)}\]</span></span></p>
+<p>Here <span class="math inline">\(S_{ab}\)</span> is the seat-averaged
+win, tie, and loss credit. The Elo-scale coordinates <span
+class="math inline">\(R_a\)</span> are a linear rescaling of the fitted
+log strengths <span class="math inline">\(\theta_a\)</span>. Their
+origin is a convention shared within one game. Equation eq. <a
+href="#eq:study-rating">34</a> gives the expected score, which includes
+partial credit for ties.</p>
+</div>
+<p>For each pair, write <span class="math inline">\(L_{ab}\)</span> for
+the number of seat legs and <span class="math inline">\(W_{ab}\)</span>
+for the sum of the credited scores across those legs. The batch fit
+minimizes the logistic loss with a symmetric ridge penalty</p>
+<p><span id="eq:study-rating-objective"><span class="math display">\[
+\sum_{a&lt;b}\left[
+L_{ab}\log\!\bigl(1+\exp(\theta_a-\theta_b)\bigr)
+-W_{ab}(\theta_a-\theta_b)
+\right] + \frac{\lambda}{2}\sum_a\theta_a^2.
+\qquad{(35)}\]</span></span></p>
+<p>The fit in eq. <a href="#eq:study-rating-objective">35</a> centers
+the Elo-scale ratings at the same reference value in each game. The
+report includes win, tie and loss counts and obtains marginal intervals
+by resampling whole game deals and refitting. Each resampled deal
+retains all pair outcomes and both seatings. Regularization keeps the
+estimates finite for a pair with complete separation. The model
+approximates a common ordering and expected-score differences under this
+roster. Matchup-specific differences can remain when policies have
+cyclic advantages. Cooperative team score, solitaire completion,
+automatic rules and house-bank outcomes retain their native estimands.
+Multiplayer configurations retain the focal substitution design.</p>
+<p>The direct matchup matrix fig. <a href="index.html#fig:strategy-matchup-abstract">17</a> shows <span
+class="math inline">\(\widehat S_{ab}=W_{ab}/L_{ab}\)</span> directly,
+with policies <span class="math inline">\(a\)</span> and <span
+class="math inline">\(b\)</span> named in each row and one game per
+column. Policy <span class="math inline">\(b\)</span> receives the
+complementary share of the available score. Let <span
+class="math inline">\(\widehat P_{ab}\)</span> be the fitted score from
+eq. <a href="#eq:study-rating">34</a>. The signed residual <span
+class="math inline">\(\widehat S_{ab}-\widehat P_{ab}\)</span> measures
+how much the observed score differs from the one-dimensional fit. The
+model is fitted on these same deals, so the residual describes in-sample
+agreement. Prediction error requires separate evaluation deals, and
+claims about cyclic play require inference over the relevant pair scores
+jointly.</p>
+<p>For a prespecified directed cycle, the smallest advantage above half
+credit measures the strength of the weakest edge. A joint check would
+resample the same deal blocks across all its edges and assess all
+directed contrasts together. Selecting a cycle after examining the
+matrix calls for an independent set of deals or a procedure that
+accounts for the search over cycles. The displayed cycle reports the
+observed pair scores.</p>
+<h2 data-number="10.4"
+id="separate-training-replication-held-out-deals-and-peer-sensitivity"><span
+class="header-section-number">10.4</span> Separate training replication,
+held-out deals, and peer sensitivity</h2>
+<p>The robustness extension repeats the REINFORCE procedure from
+independently initialized weights and training streams. It keeps the
+feature map, network architecture, update rule, training budget, and
+training peer policy fixed. Each completed checkpoint has its own
+training seed and digest. All checkpoints stay frozen during evaluation,
+and the held-out deal schedule is addressed in a separate seed
+namespace. A finite deck can produce the same order by chance across
+schedules. The split separates the streams that generate training and
+evaluation episodes.</p>
+<p>Within each game and seat count, the focal experiment crosses each
+checkpoint with the same held-out deals and the declared peer rosters.
+Every candidate occupies every focal seat on each deal. Each nonfocal
+roster is held constant while a candidate replaces the focal policy. The
+test rosters are fixed experimental conditions, including team partners
+in Hanabi. Solo Klondike contributes a matched layout comparison. The
+effect in each condition uses the game’s native objective and outcome
+unit.</p>
+<div id="def:robust-focal" class="definition"
+title="Crossed checkpoint and deal contrast">
+<p><strong>Definition 10 (Crossed checkpoint and deal
+contrast).</strong> Let <span class="math inline">\(D_{sg}(a,b\mid
+r)\)</span> be the seat-averaged payoff difference in eq. <a
+href="#eq:focal-block-contrast">33</a> for checkpoint index <span
+class="math inline">\(s\)</span>, deal block <span
+class="math inline">\(g\)</span>, and peer roster <span
+class="math inline">\(r\)</span>. For a trained policy <span
+class="math inline">\(a\)</span>, the study estimates</p>
+<p><span id="eq:robust-crossed-estimate"><span class="math display">\[
+\widehat\Delta_r(a,b)=\frac{1}{|\mathcal T||\mathcal G|}
+\sum_{s\in\mathcal T}\sum_{g\in\mathcal G}D_{sg}(a,b\mid r).
+\qquad{(36)}\]</span></span></p>
+<p><span class="math inline">\(\mathcal T\)</span> indexes independent
+training runs and <span class="math inline">\(\mathcal G\)</span>
+indexes held-out deal blocks. The deterministic rule policy and GNN
+policy each provide a fixed reference for a separate contrast.</p>
+</div>
+<p>A checkpoint-specific interval resamples whole deals while holding
+that checkpoint fixed. An interval for eq. <a
+href="#eq:robust-crossed-estimate">36</a> independently resamples
+checkpoint indices and deal indices, with the sampled deal vector shared
+across the sampled checkpoints. This row-and-column bootstrap respects
+the crossed design <span class="citation"
+data-cites="owen2007pigeonhole">(<a href="index.html#ref-owen2007pigeonhole" role="doc-biblioref">Owen 2007</a>)</span>. For a contrast between two
+fixed policies, a deal-only bootstrap uses the full matched block. The
+intervals are pointwise. Peer sensitivity is the change in the observed
+effect across the tested rosters, and seed sign counts summarize how
+many of the tested checkpoints favor each comparator. Inference across
+an opponent population would require its own sampling design.</p>
+<p>The robustness round robin repeats the within-game fit for each
+independent neural checkpoint. Each fit has the same fixed baselines and
+one neural checkpoint. The fits share the deal schedule. Pairings
+between two fixed policies can reuse the exact same seat-swapped
+outcomes. Changing the neural checkpoint can shift the ratings of every
+policy because each fit is relative to its roster. Conditional rating
+intervals resample duplicate deals within a fit. A plotted range across
+the fitted point estimates describes the observed variation across those
+rosters.</p>
+<h3 data-number="10.4.1"
+id="count-trainable-scalars-for-the-tested-policy-configuration"><span
+class="header-section-number">10.4.1</span> What counts as a trainable
+parameter in each tested policy</h3>
+<p>For a neural checkpoint, the capacity count includes the
+input-to-hidden weights, hidden biases, and hidden-to-output weights
+trained by the optimizer. Evaluation freezes those scalars. The GNN play
+profiles update belief state while their declared model arrays remain
+fixed. Their fixed tensor cells are inventoried separately from the
+trainable count. Rule and random policies also have a zero trainable
+count in this comparison, while their algorithms and encoded features
+still determine behavior. Each rating point is drawn at its exact
+trainable count. A shared coordinate means that multiple policies use
+the same number of trainable scalars.</p>
+<h2 data-number="10.5"
+id="compare-a-and-b-learning-at-matched-training-budgets-on-held-out-deals"><span
+class="header-section-number">10.5</span> Compare likelihood and
+transition learning on held-out deals</h2>
+<p>For each game and seat configuration, the learning study trains
+independent replicates of the likelihood-only, transition-only, and
+joint GNN variants. The neural policy uses the same seat schedule and
+stochastic rule peers. Each arm collects its own trajectories because
+its moves can change which observations arrive. Checkpoints retain the
+starting model and successive completed-deal budgets from a single
+training trajectory. Fixed GNN supplies a reference on the same held-out
+schedule at every budget. The GNN arms share the fixed profile at
+checkpoint zero. The neural arm starts with seeded random weights and
+uses episodic REINFORCE. The sample budget matches completed engine
+episodes, which can differ in decision count.</p>
+<p>Training and evaluation use different addressed seed domains. At each
+checkpoint the evaluation rotates the focal policy through every seat on
+each held-out deal. Each checkpoint is frozen while it plays. Variants
+and checkpoints share the held-out deal blocks, with the same fixed peer
+rule policy occupying the other seats. Klondike uses matched solo
+layouts. War’s automatic transitions sit outside the policy study.</p>
+<p>Each plotted contrast is the candidate’s seat-averaged native payoff
+minus fixed GNN’s payoff on the same held-out deal. The crossed
+bootstrap resamples training runs and common held-out deals
+independently as in eq. <a href="#eq:robust-crossed-estimate">36</a>.
+Seed-specific intervals condition on the trained checkpoint and resample
+whole deals. Curves compare fixed budget choices with pointwise
+uncertainty. With so few training runs the crossed resampling
+distribution has few distinct sets of runs and understates run-to-run
+variance, so these intervals are descriptive summaries of the tested
+runs and are not tests of the training procedure. The receipt also
+retains evidence counts and array changes, since collecting evidence can
+leave a normalized column unchanged.</p>
+<p>The same training run contributes several checkpoints, and the same
+held-out deal can appear at every budget. Trends across checkpoint
+points therefore use correlated observations. A contrast of improvement
+between two budgets would use their difference within each training-run
+and deal pair, preserving those pairs in resampling. Separately plotted
+pointwise intervals quantify uncertainty at each budget.</p>
+<h2 data-number="10.6"
+id="compare-policy-cost-under-a-common-visible-decision-workload"><span
+class="header-section-number">10.6</span> Compare policy cost under a
+common visible decision workload</h2>
+<p>A separate timing experiment uses an eager deal and a seeded
+stochastic rule policy to generate each trajectory. Every candidate
+scores the same projected observation and enabled actions at each acting
+seat. The GNN candidate commits the driver action to carry the same
+observed action history into its next belief update. This commit is
+timed separately from recommendation. Other candidates time their action
+selection. Policy order rotates across decisions. The receipt reports
+setup, reset, wall and thread CPU time, and excludes warmup deals from
+the decision quantiles. Quantiles describe the measured workload. They
+can change with the mix of phases and enabled actions, so a different
+table size, runtime or machine is a different cost measurement. Nested
+timing studies can distinguish run-level variability from repeated
+measurements within a run <span class="citation"
+data-cites="kalibera2013benchmarking">(<a href="index.html#ref-kalibera2013benchmarking" role="doc-biblioref">Kalibera and
+Jones 2013</a>)</span>.</p>
+<p>We report trainable scalar weights and biases separately from fixed
+GNN tensor cells. A neural weight count describes the fitted policy
+network. The GNN count describes the executable declaration’s
+likelihood, transition, preference, prior and policy tensors. Both
+strategies may perform fixed feature or action preparation in addition
+to their numeric calculations. For a policy with a small network,
+evaluating every enabled action can dominate the computation. For a GNN
+policy, the sizes and dependencies of the state factors, modalities and
+action-conditioned transitions determine the cost of each contraction
+and policy evaluation. Let <span class="math inline">\(K\)</span> be the
+number of enabled actions, <span class="math inline">\(d\)</span> the
+number of input features and <span class="math inline">\(u\)</span> the
+hidden-layer width. After feature construction, the neural scorer
+evaluates its dense layer at each enabled action and normalizes the
+scores, with work <span class="math inline">\(O(Kdu+Ku+K)\)</span>. The
+rule-informed and rule-stochastic strategies add a linear scan or
+softmax over the rule scores. The GNN profile scores declared policies
+before mapping back to concrete enabled actions. With <span
+class="math inline">\(P\)</span> policies, horizon <span
+class="math inline">\(H\)</span>, <span
+class="math inline">\(B_s\)</span> transition entries in one selected
+control slice per factor, and <span class="math inline">\(M\)</span>
+total likelihood entries, its rollout contractions and predicted
+observations contribute <span
+class="math inline">\(O(PH(B_s+M))\)</span> to the decision. Feature
+construction, fixed-point state inference and legal action handling add
+separate terms. The cost receipt exposes these workload dimensions and
+reports the game-specific feature work. Parameter storage, measured
+latency and payoff answer separate questions.</p>
+<h2 data-number="10.7"
+id="reuse-deck-orders-across-policies-and-rotate-seats-within-each-deal"><span
+class="header-section-number">10.7</span> Reuse deck orders across
+policies and rotate seats within each deal</h2>
+<figure id="fig:duplicate-design">
+<a class="figure-full-size-link" href="../figures/duplicate_design.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, What changes when the same deal is played with seats exchanged?"><img src="../figures/duplicate_design.png"
+alt="A heads-up example uses one fixed deck order twice and swaps the policies between seats. The difference between their average payoffs is one contrast per deal block. Bootstrap resampling keeps both seatings together." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 13: What changes when the same
+deal is played with seats exchanged? The design diagram follows one
+shuffled deck into both seat assignments. Later draws can differ when
+policies take different actions. Payoffs are averaged over the assigned
+seats in the game’s native units, then differenced within the deal. A
+bootstrap draw keeps the assignments together as one observation. The
+design balances positions and couples the starting cards.</figcaption>
+</figure>
+<p>The harness addresses each deal by its experiment, matchup, and block
+identifiers beneath the root seed. For an engine-backed run, each
+seating in a block receives the same deal subtree. The game shuffles an
+eager deck from its deck stream. Each seat’s policy randomness uses a
+distinct child stream, and additional draws from that stream leave the
+deck sequence unchanged. Eager shuffle fixes the initial physical order.
+Actions can still change which cards a player eventually sees, such as
+when a player draws more cards, and those trajectory differences belong
+to the policy contrast.</p>
+<p>When duplicate dealing and seat rotation are enabled, each agent
+occupies each seat the same number of times in a deal block. In heads-up
+play the schedule exchanges the two occupants on the same deal. Larger
+rosters can use all permutations or cyclic rotations, with the choice
+recorded in the match configuration. Turning off duplication or rotation
+yields one fixed seating per block. Cyclic rotation balances each
+agent’s exposure to each seat, and the resulting comparison still
+conditions on that selected set of opponent arrangements. A fixed seed
+and ordered roster reproduce the deck schedule across workers. Changing
+roster order changes the matchup key. Pairing results from separate
+rosters would require a shared deal schedule.</p>
+<p>The current harness advances the block key and reuses the same local
+deal index in every block. This matters for Hearts, whose setup uses the
+local deal index to choose the pass direction. A Hearts comparison under
+this schedule estimates payoff with the opening left pass, even as the
+shuffled deck changes by block. The focal tournament varies the deal key
+across blocks, which also varies the Hearts pass direction under the
+game’s setup rule.</p>
+<div id="def:deal-block" class="definition"
+title="Deal-block payoff contrast">
+<p><strong>Definition 11 (Deal-block payoff contrast).</strong> A deal
+block contains every configured seating for one fixed chance stream. Let
+<span class="math inline">\(Y_{g\pi a}\)</span> denote the payoff to
+agent <span class="math inline">\(a\)</span> on block <span
+class="math inline">\(g\)</span> and seating <span
+class="math inline">\(\pi\)</span>, and let <span
+class="math inline">\(\Pi\)</span> be the declared set of seatings. The
+block payoff <span class="math inline">\(M_{ga}\)</span> and the sample
+payoff contrast <span
+class="math inline">\(\widehat{\Delta}_{ab}\)</span> are</p>
+<p><span id="eq:deal-contrast"><span class="math display">\[
+\begin{aligned}
+M_{ga} &amp;= \frac{1}{|\Pi|}\sum_{\pi\in\Pi} Y_{g\pi a}, \\
+D_g &amp;= M_{ga}-M_{gb}, \\
+\widehat{\Delta}_{ab} &amp;= \frac{1}{G}\sum_{g=1}^{G}D_g .
+\end{aligned}
+\qquad{(37)}\]</span></span></p>
+</div>
+<p>Each block contributes one contrast to eq. <a
+href="#eq:deal-contrast">37</a>. With independent blocks drawn under the
+same game and policy conditions, the sample mean estimates the expected
+difference averaged over the declared seatings. Under seat balance, each
+marginal seat contributes the same weight to an agent’s mean. Dependence
+between replays of the same deal remains inside a block. The harness
+constructs fresh agents for each replay. An experiment in which agents
+learn across episodes or continue through a shared shoe would require a
+replication unit that preserves that dependence. Replaying the same root
+seed reproduces the same scheduled deals and is a reproducibility check.
+Additional blocks provide additional draws under the configured chance
+mechanism. The paired variance identity gives the consequence of sharing
+a chance stream.</p>
+<div id="ex:seat-rotation-estimand" class="example"
+title="A focal policy under a fixed peer rule">
+<p><strong>Example 4 (A focal policy under a fixed peer rule).</strong>
+In a two-seat game, let <span
+class="math inline">\(Y_{g,i}(a;r)\)</span> be the payoff from putting
+candidate <span class="math inline">\(a\)</span> in seat <span
+class="math inline">\(i\)</span> on deal <span
+class="math inline">\(g\)</span>, with the other seat using rule <span
+class="math inline">\(r\)</span>. Use the same construction for baseline
+<span class="math inline">\(b\)</span>. The focal contrast averaged over
+the two assignments estimates</p>
+<p><span id="eq:focal-roster-contrast"><span class="math display">\[
+\Delta(a,b;r)=\mathbb E_g\!\left[\frac12\sum_i
+   \bigl(Y_{g,i}(a;r)-Y_{g,i}(b;r)\bigr)\right].
+\qquad{(38)}\]</span></span></p>
+<p>Both assignments keep the initial shuffle from the same block. The
+policy <span class="math inline">\(r\)</span> can respond differently to
+the candidate and the baseline, because the observed history changes.
+Direct <span class="math inline">\(a\)</span> versus <span
+class="math inline">\(b\)</span> instead puts those policies at the same
+table in both seat assignments. It therefore has a different outcome and
+opponent design.</p>
+</div>
+<p><span id="eq:paired-variance"><span class="math display">\[
+\operatorname{Var}(D_g)=\operatorname{Var}(M_{ga})+\operatorname{Var}(M_{gb})
+-2\operatorname{Cov}(M_{ga},M_{gb}).
+\qquad{(39)}\]</span></span></p>
+<p>Sharing deals can remove variation that acts in the same direction
+for both agents. The covariance can be negative, particularly for
+opposing payoffs in a zero-sum game. Duplicate seating can still cancel
+a positional effect when the swapped outcomes offset. The statistical
+unit follows the design whether or not pairing reduces variance. More
+elaborate control variates such as AIVAT combine a state-value heuristic
+with known chance and policy probabilities to subtract zero-expectation
+corrections from realized returns. The present analysis uses observed
+paired deal returns as its estimator <span class="citation"
+data-cites="burch2018aivat">(<a href="index.html#ref-burch2018aivat" role="doc-biblioref">Burch et al. 2018</a>)</span>.</p>
+<p>Common random numbers couple the chance inputs for a specific
+comparison. They address variation from which deals were sampled. Seat
+rotation balances the positions over which that comparison is averaged.
+Neither mechanism specifies a distribution of policies for the other
+seats. To generalize across opponents one needs a roster design with a
+population or a stated set of conditions, in addition to more
+independent deal blocks. In a cooperative game the peer policy also
+determines which signals and conventions a focal agent can use <span
+class="citation"
+data-cites="glasserman1992guidelines hu2020otherplay">(<a href="index.html#ref-glasserman1992guidelines" role="doc-biblioref">Glasserman and
+Yao 1992</a>; <a href="index.html#ref-hu2020otherplay" role="doc-biblioref">Hu et
+al. 2020</a>)</span>.</p>
+<h2 data-number="10.8"
+id="measure-uncertainty-at-the-deal-level-and-record-the-experiment-budget"><span
+class="header-section-number">10.8</span> Measure uncertainty at the
+deal level and record the experiment budget</h2>
+<p>The harness reports episode-level payoff dispersion and computes each
+agent’s mean-payoff standard error from deal-block averages. For a
+contrast, each bootstrap replicate draws <span
+class="math inline">\(G\)</span> of the observed <span
+class="math inline">\(D_g\)</span> values with replacement and averages
+them <span class="citation" data-cites="efron1979bootstrap">(<a href="index.html#ref-efron1979bootstrap" role="doc-biblioref">Efron
+1979</a>)</span>. The comparison’s standard error is the sample standard
+deviation of those replicate means. For requested confidence <span
+class="math inline">\(c\)</span>, the marginal interval uses quantiles
+<span class="math inline">\((1-c)/2\)</span> and <span
+class="math inline">\((1+c)/2\)</span> of the uncentered replicate
+means. With few independent deals, those quantiles can be unstable.
+Repeated resampling of a single observed block produces a point
+interval.</p>
+<p>The standardized contrast is Cohen’s paired <span
+class="math inline">\(d_z\)</span> <span class="citation"
+data-cites="lakens2013effect">(<a href="index.html#ref-lakens2013effect" role="doc-biblioref">Lakens 2013</a>)</span>. For <span
+class="math inline">\(G&gt;1\)</span> and positive sample dispersion
+<span class="math inline">\(s_D\)</span>, it is</p>
+<p><span id="eq:benchmark-paired-effect"><span class="math display">\[
+s_D=\sqrt{\frac{1}{G-1}\sum_{g=1}^{G}(D_g-\widehat{\Delta}_{ab})^2},
+\qquad
+d_z=\frac{\widehat{\Delta}_{ab}}{s_D}.
+\qquad{(40)}\]</span></span></p>
+<p>The report writes JSON <code>null</code> and displays a dash for
+<span class="math inline">\(d_z\)</span> when a block standard deviation
+is unavailable or zero, including a constant nonzero contrast. The raw
+payoff estimate and its interval remain available. The denominator in
+eq. <a href="#eq:benchmark-paired-effect">40</a> depends on the deal
+coupling and seating schedule, so two designs can produce different
+<span class="math inline">\(d_z\)</span> even with the same mean payoff
+contrast.</p>
+<p>The reference-family report tests a zero mean contrast using a
+separate, recentered bootstrap. With <span
+class="math inline">\(B\)</span> resampled means <span
+class="math inline">\(\widehat{\Delta}^{*}_j\)</span> and observed <span
+class="math inline">\(\widehat{\Delta}=\widehat{\Delta}_{ab}\)</span>,
+its approximate two-sided <span class="math inline">\(p\)</span>-value
+is</p>
+<p><span id="eq:benchmark-bootstrap-test"><span class="math display">\[
+p=\frac{1+\#\{j:\left|\widehat{\Delta}^{*}_j-\widehat{\Delta}\right|
+\geq\left|\widehat{\Delta}\right|\}}{B+1}.
+\qquad{(41)}\]</span></span></p>
+<p>The helper returns one for a single block or an observed mean of
+zero. Add-one smoothing in eq. <a
+href="#eq:benchmark-bootstrap-test">41</a> limits the resolution of the
+reported tail probability. Holm’s step-down adjustment applies to the
+reference family’s test probabilities <span class="citation"
+data-cites="holm1979sequentially">(<a href="index.html#ref-holm1979sequentially" role="doc-biblioref">Holm 1979</a>)</span>. Its inferential calibration
+depends on the quality of the individual bootstrap approximations. Each
+displayed confidence interval retains its marginal interpretation. The
+adjusted decisions and marginal interval endpoints can therefore convey
+different information.</p>
+<p>An optional sequential probability-ratio diagnostic in the harness
+reads the collected blocks in schedule order. It assumes a prespecified
+nonzero alternative and a fixed standard deviation for the block
+contrast. The full schedule runs before the diagnostic is calculated, so
+the reported crossing point describes a prefix of an already collected
+sample.</p>
+<p>Per-decision wall time, pooled latency percentiles, and budget
+exceedances are measured by a wrapper. A common cap standardizes the
+threshold used for reporting. Strict mode can fail a run after a
+decision exceeds it. A wall-clock measurement is sensitive to machine
+load and runtime scheduling, and a check after return cannot interrupt
+an uncooperative decision. The process pool preserves episode order in
+its output, while elapsed times can vary with contention. Policy return
+and compute cost therefore need separate interpretation.</p>
+<p>A match receipt carries the command, configuration, seed,
+environment, driver identity, per-episode payoffs, and grouped
+summaries. The receipt’s top-level sample size counts episodes, while
+the reported number of groups counts the units in eq. <a
+href="#eq:deal-contrast">37</a>. The payoff digest binds the ordered
+group and deal identifiers, seat assignments, and payoffs. That allows a
+replay of the same configuration to be checked at the level of outcome
+data. Timing, model contents, and the complete source tree require their
+own provenance. The receipt substantiates the recorded matchup.</p>
+<hr />
+</main>
+</body>
+</html>

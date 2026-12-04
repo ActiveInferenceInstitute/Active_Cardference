@@ -1,0 +1,91 @@
+# Active Cardference — manuscript and render configuration.
+#
+# This file links manuscript prose to the publication pipeline. Numeric values
+# in prose must be double-brace placeholders hydrated from executed analysis
+# reports (see ../docs/manuscript/rendering_pipeline.md).
+
+paper:
+  title: "Active Inference at the Card Table"
+  subtitle: "Generalized Notation Notation Models, Game Replay, and Matched-Deal Experiments"
+  version: "0.2.0"
+  cover:
+    image: "figures/graphical_abstract.png"
+    alt: "An audited Kuhn opening traces the acting seat's private king and public history to the posterior, chip-gain forecast, and legal scores. Bet has the higher score. A separate panel reports the matched-deal payoff difference from the rule-informed reference against a fixed stochastic-rule opponent."
+  frontmatter:
+    - "front_engine.md"
+    - "front_inference.md"
+
+authors:
+  - name: "Daniel Ari Friedman"
+    affiliation: "Active Inference Institute"
+    orcid: "0000-0001-6232-9096"
+
+publication:
+  # repository_url is authoritative for the publishing-metadata exporters;
+  # github_repository mirrors it for consumers that read the GitHub slug.
+  repository_url: "https://github.com/ActiveInferenceInstitute/Active_Cardference"
+  github_repository: "https://github.com/ActiveInferenceInstitute/Active_Cardference"
+  year: "2026"
+  manuscript_date: "2026-12-03"
+  edition_label: "Preprint v1"
+  release_status: "unreleased"
+  # Software metadata exports omit the manuscript DOI.
+  doi: "10.5281/zenodo.24837982"
+  # Manuscript article deposit description. Keep it in sync with 00_abstract.md.
+  zenodo_description: >-
+    A move in a card game can change what a player earns, learns, and reveals.
+    Cardference records replayable transitions and supplies the acting seat
+    with the observations and actions permitted by the rules. Executable
+    models in Generalized Notation Notation connect those observations to
+    belief updates and legal choices. A worked Kuhn poker hand distinguishes
+    the shipped ordinal forecast from a Bayesian reference for interpreting
+    an opponent's bet. Rule checks and a separate arithmetic audit establish
+    what the implementation computes. Matched-deal comparisons of fixed GNN,
+    rule-based policies, uniform play, and neural reinforcement learning
+    show why payoff and matchup conclusions depend on the game and tested
+    peers. Joint likelihood and transition learning yields mixed held-out
+    mean contrasts, with most pointwise intervals including zero.
+    Executable declarations, a tensor inspector, and archived outcomes
+    let readers trace the calculations and reproduce the comparisons.
+
+    GitHub repository: https://github.com/ActiveInferenceInstitute/Active_Cardference
+
+keywords:
+  - "active inference"
+  - "card games"
+  - "generalized notation notation"
+  - "Monte Carlo validation"
+  - "benchmarking"
+
+render:
+  formats:
+    pdf: true
+    html: true
+    slides: false
+    docx: false
+    epub: false
+  html:
+    asset_mode: local
+
+rendering:
+  section_breaks: false
+  cover_height_fraction: 0.67
+  front_matter_figure_height_fraction: 0.75
+  # Fail-closed lock to the canonical producer. The Template preflight and
+  # render receipts refuse any checkout that is not this repository at this
+  # exact commit with a clean worktree. Do not bump without re-running the
+  # source-current sequence and updating the recorded receipt.
+  template_renderer:
+    schema_version: "template-renderer-lock-v1"
+    repository: "docxology/template"
+    git_commit: "7558ee58c624f7554d45b85dce1c9cc42f754610"
+    git_tree_state: "clean"
+
+metadata:
+  license: "MIT"
+  language: "en"
+  geometry: "hmargin=0.35in,vmargin=0.45in,includefoot,footskip=0.18in"
+
+# Any failed test blocks manuscript rendering.
+testing:
+  max_test_failures: 0

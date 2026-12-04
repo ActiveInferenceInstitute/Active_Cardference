@@ -1,0 +1,11 @@
+game: holdem
+variant: heads-up fixed-limit
+deck: french52
+players: 2
+phases: deal, preflop, flop, turn, river, showdown, settle
+hooks: hooks.py
+button: 0
+small_blind: 1
+big_blind: 2
+big_bet: 4
+max_raises: 3

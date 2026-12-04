@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>10_reproducibility.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="13" id="reproducibility-and-research-artifacts"><span
+class="header-section-number">13</span> Reproducing results and tracing
+their evidence to the archived artifacts</h1>
+<h2 data-number="13.1"
+id="which-source-artifacts-support-each-kind-of-manuscript-claim"><span
+class="header-section-number">13.1</span> Which source artifacts support
+each kind of manuscript claim</h2>
+<p>A ruleset determines what an estimate means. A seed makes a stream
+addressable. A receipt identifies the configuration and records a
+result. A comparison depends on all three, as well as on the version of
+the program that joined them.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 7: Artifact inventory for reproducing the reported Cardference results. Each row names the evidence or configur…"><table id="tbl:reproduction-artifacts" data-responsive-table="true">
+<caption>Table 7: Artifact inventory for reproducing the reported
+Cardference results. Each row names the evidence or configuration a
+reader can check and its repository path or producing command.</caption>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Artifact</th>
+<th style="text-align: left;">What it fixes</th>
+<th style="text-align: left;">Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Game and deck declarations</td>
+<td style="text-align: left;">Starting deck, rules, zones and
+phases</td>
+<td style="text-align: left;"><code>src/gnn_cards/games/</code> and
+<code>src/gnn_cards/decks/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Model and parser pin</td>
+<td style="text-align: left;">Model text, vocabulary and parser
+identity</td>
+<td style="text-align: left;"><code>specs/</code> and
+<code>src/gnn_cards/gnn/templates/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Golden records</td>
+<td style="text-align: left;">Rules, seeds, commands, statistics and
+checks</td>
+<td
+style="text-align: left;"><code>src/gnn_cards/validation/golden/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Model inference audit</td>
+<td style="text-align: left;">Fixed GNN trajectories, joint-reference
+marginals, and arithmetic checks</td>
+<td
+style="text-align: left;"><code>src/gnn_cards/validation/golden/model_inference_audit.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tournament integration</td>
+<td style="text-align: left;">Recorded policy coverage and matched
+payoff block identities</td>
+<td
+style="text-align: left;"><code>src/gnn_cards/validation/golden/strategy_tournament_smoke.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Table comparison receipt</td>
+<td style="text-align: left;">Deal grouping, agents and measured
+outcomes</td>
+<td style="text-align: left;">JSON produced by
+<code>gnn_cards.bench.compare</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Comparative study receipt</td>
+<td style="text-align: left;">Frozen policy identities, focal
+configurations, payoff contrasts and head-to-head scores</td>
+<td style="text-align: left;">JSON produced by
+<code>gnn_cards.bench.study</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Learning study archive</td>
+<td style="text-align: left;">Training traces, frozen checkpoints, and
+ordered held-out payoffs</td>
+<td
+style="text-align: left;"><code>output/benchmarks/learning-study-cee4b482/</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Decision-cost receipt</td>
+<td style="text-align: left;">Visible-workload digest, policy
+inventories, timing summaries and environment</td>
+<td style="text-align: left;">JSON produced by
+<code>gnn_cards.bench.policy_costs</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Kuhn tensor data</td>
+<td style="text-align: left;">Ordered axes, declared values, and digests
+for the executable Kuhn play profile</td>
+<td
+style="text-align: left;"><code>../figures/kuhn_play_tensors.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Archived learning diagnostic</td>
+<td style="text-align: left;">Per-seed Hanabi deal differences and
+componentwise payoff-vector agreement</td>
+<td
+style="text-align: left;"><code>output/reports/archived_learning_diagnostics.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Figure receipt</td>
+<td style="text-align: left;">Source hashes and plotted output
+hashes</td>
+<td
+style="text-align: left;"><code>../figures/figure_receipt.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Hydration binding</td>
+<td style="text-align: left;">Digest and extraction rule for empirical
+prose</td>
+<td
+style="text-align: left;"><code>manuscript/hydration_bindings.json</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Render binding</td>
+<td style="text-align: left;">Source tree, renderer and artifact
+hashes</td>
+<td
+style="text-align: left;"><code>output/reports/render_binding.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 data-number="13.2"
+id="reproduce-a-result-from-its-rules-randomness-and-recorded-command"><span
+class="header-section-number">13.2</span> Reproduce a result from its
+rules, randomness, and recorded command</h2>
+<p>Begin with an identified repository revision and its locked
+dependencies. Select a golden record, read its rule options and
+generation command, and invoke that command in a fresh output location.
+Compare the evidence fields and acceptance tests. For numerical
+agreement, use the tolerance declared by the test. For exact
+enumerations and replay checks, compare discrete outputs.</p>
+<p>The archive supports computational reproducibility by recording the
+generated data alongside the source revision and analysis command <span
+class="citation" data-cites="peng2011reproducible">(<a href="index.html#ref-peng2011reproducible" role="doc-biblioref">Peng
+2011</a>)</span>. Rebuilding a summary from archived blocks checks that
+the recorded data support that summary. Running the engine again with
+the original sources and dependencies checks the generation step. A new
+experiment with independently seeded training runs or deals measures
+variation under the specified design.</p>
+<p>When examining a GNN agent, record the document digest, parser
+release and revision, renderer, and model settings. Run the conformance
+validator on the same bytes that the agent loader sees, then inspect the
+shapes, normalization and action mapping of the executable model. The
+current loader uses the pinned upstream parser. For an archived
+benchmark, recover its recorded source revision and environment first.
+Agreement between parser bindings supports the current model
+interpretation. Reproducing a latency, training, or payoff result calls
+for the recorded workload and its matching execution conditions sec. <a href="index.html#sec:gnn-binding">9</a>, <span class="citation"
+data-cites="morris2019simulations">(<a href="index.html#ref-morris2019simulations" role="doc-biblioref">Morris et al. 2019</a>)</span>.</p>
+<p>For a new comparative run, specify the agent configuration, opponent,
+seat design, independently keyed deal groups, budget and estimator
+before looking at outcomes. Keep training and evaluation streams
+distinguishable. Store the machine-readable receipt with the text or
+graphic that interprets it, and record any failures or skipped
+comparisons.</p>
+<h2 data-number="13.3"
+id="recheck-comparative-outcomes-and-repeat-timing-under-the-declared-workload"><span
+class="header-section-number">13.3</span> Recheck comparative outcomes
+and repeat timing under the declared workload</h2>
+<p>Run the study and cost commands recorded in their receipts from the
+identified source revision and locked environment. Save outputs to fresh
+paths. To recheck play, compare game and policy digests, deal settings,
+block outcomes, and the reported summaries. Use the raw payoff and pair
+scores to recompute statistics when evaluating a change to the
+estimator. Preserve the deal as the replication unit, including both
+seat assignments in a head-to-head block.</p>
+<p>For poker studies, include the betting limits, permitted actions, and
+settlement units when specifying a matched rerun. Also record which
+policy weights or beliefs carry between hands and which are reset. A
+best-response check needs the precise fixed policy, the information
+available to the responder, and its legal action set. A pairwise
+competition needs the specific opponent, score convention, and seat
+schedule. These choices fix the quantity each command can reproduce.</p>
+<p>For a cost replay, compare model and fixture identities before
+comparing the sampled latency distributions. Hold the timer boundary,
+worker settings, warmup, thread configuration and runtime constant.
+Report the environment with each new timing sample. The figure and
+hydration receipts identify the recorded measurement used in the
+release.</p>
+<h2 data-number="13.4"
+id="inspecting-a-hand-through-the-same-seat-interface"><span
+class="header-section-number">13.4</span> Inspecting a hand through the
+same seat interface</h2>
+<p>Run <code>uv run --locked python -m gnn_cards.dashboard</code> and
+open the loopback URL printed by the server. Choose a game, then choose
+the available seat count, position, and automated policies where
+applicable. Start the session to play a hand or inspect automatic play.
+A dashboard action has the same meaning as the engine’s corresponding
+legal action. For Five-card Draw, the browser converts the selected
+discards into the subset action offered at the draw decision. For
+Hold’em, it displays the current board and betting street.</p>
+<p>Select <strong>GNN models</strong> to inspect runtime tensors,
+including the full axis order, a heatmap and exact table for a selected
+slice, and a JSON export. The document digest identifies the declared
+model. The tensor digest identifies the numeric array in the byte
+encoding reported by the inspector. See sec. <a href="index.html#sec:gnn-supplement">15</a> for the shipped model files and
+executable examples of tensor inspection and fitting an agent. In the
+Play view, the advisor displays the prior, posterior, and policy scores
+for the human seat. The next decision uses the control associated with
+the move the human actually took. The view excludes opponents’ private
+beliefs during play. Select <strong>Methods &amp; results</strong> to
+trace a measurement to its evidence record, sampling unit, and command.
+The inference audit appears alongside the classical records as a
+separate implementation diagnostic.</p>
+<p>The catalog is available programmatically through
+<code>gnn_cards.catalog</code>. The figure producer rebuilds the
+deck-to-game map from those declarations and joins the game catalog to
+shipped models and committed records for the capability matrix. It
+records input digests alongside figure bytes. To repeat a hand
+deterministically for a test, use the engine with the declared rules, an
+explicit deal key and agent streams, and the recorded action sequence.
+The browser’s interactive sessions are ephemeral demonstrations. They do
+not expose the stock order or a seed that would reveal it.</p>
+<h2 data-number="13.5"
+id="regenerate-source-bound-figures-and-the-locked-manuscript-release"><span
+class="header-section-number">13.5</span> Regenerate source-bound
+figures and the locked manuscript release</h2>
+<p>Regenerate the trajectory audit into a fresh file and compare it with
+the committed record before rebuilding the figures.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/manuscript/build_inference_audit.py <span class="at">--out</span> /tmp/model_inference_audit.json</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmp</span> /tmp/model_inference_audit.json src/gnn_cards/validation/golden/model_inference_audit.json</span></code></pre></div>
+<p>To reproduce the strategy integration run, use the tournament command
+recorded in <code>strategy_tournament_smoke.json</code>. The report
+records native payoffs, the ordered peer roster, and the independent
+deal-block count. The compact manuscript receipt retains the payoff
+block digests while omitting the timing fields. The recorded
+<code>--all-seat-counts</code> flag includes every supported seat
+configuration in the comparison.</p>
+<p>The likelihood and transition learning archive records the measured
+source revision, shard pairs, and merged ordered evidence. Follow its
+verification commands to rebuild the manuscript receipt from those
+shards and compare the receipt and merged blocks with the archived
+files. <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/af72a663439ab747a2866416594b3ea879e784c5/output/benchmarks/learning-study-cee4b482">Learning
+study archive</a>.</p>
+<p>The archive-only diagnostic checks a narrower question using the
+retained outcome blocks. Its producer verifies input digests, aligns
+seed, deal, and seat identities, and writes the ordered differences and
+the exact payoff-vector comparisons used in fig. <a href="index.html#fig:gnn-learning-variation">25</a>. Run it against the retained
+archive and compare the resulting bytes with
+<code>output/reports/archived_learning_diagnostics.json</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--locked</span> python scripts/archived_learning_diagnostics.py <span class="at">--check</span></span></code></pre></div>
+<p>The figure producer reads the committed JSON records and the derived
+model arrays directly. For the tensor reference,
+<code>scripts/manuscript/build_figures.py</code> exports the
+<code>kuhn-play</code> Model Lab tensors with ordered axes,
+full-precision values, and digests. The tensor plate prints every entry
+with rounded decimal labels. The exported JSON preserves the declared
+values and is bound by the figure receipt. The model-tensor atlas
+displays separately derived probability slices from the analytical Kuhn
+probe. <a
+href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/af72a663439ab747a2866416594b3ea879e784c5/output/%66igures/kuhn_play_tensors.json">Full-precision
+Kuhn play tensors</a>.</p>
+<!-- The percent escape preserves the repository URL during figure-path rewriting. -->
+<p>The hydration check verifies numeric substitutions against the
+digests declared in the manuscript. The locked Template producer renders
+the cover, the ordered visual front matter, and the body from the same
+source used for the web reader.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run <span class="at">--extra</span> plot python scripts/manuscript/build_figures.py</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/manuscript/hydrate.py <span class="at">--check</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/manuscript/render.py <span class="at">--template-root</span> /path/to/locked/template</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run python scripts/manuscript/render.py <span class="at">--require-current</span></span></code></pre></div>
+<p>The final check verifies the source tree and hashes of the rendered
+artifacts. Verification of an estimate also requires inspecting its
+rules, experimental design, and underlying receipt.</p>
+<hr />
+</main>
+</body>
+</html>

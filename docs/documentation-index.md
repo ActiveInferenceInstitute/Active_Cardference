@@ -1,0 +1,68 @@
+# Documentation index
+
+Flat index of the long-lived documentation in this repository. The hub is
+[`README.md`](README.md); this page is the complete list, and
+`./run.sh docs` fails when a file under `docs/` or a root-level guide is
+missing from it.
+
+The named producer owns each file marked **generated**, including its
+recorded measurements.
+
+## Entry points
+
+- [`README.md`](../README.md) — project overview, install, and commands.
+- [`AGENTS.md`](../AGENTS.md) — repository operating contract and module registry.
+- [`CONTRIBUTING.md`](../CONTRIBUTING.md) — branch, gate, and review rules.
+- [`TODO.md`](../TODO.md) — owner-facing backlog.
+- [`../.github/GNN.md`](../.github/GNN.md) — what the conformance job parses.
+- [`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) — manuscript editing rules.
+- [`../tests/README.md`](../tests/README.md) — test areas, markers, and related gates.
+
+## Gates and evidence
+
+- [`RUN_GUIDE.md`](RUN_GUIDE.md) — the `./run.sh` arms, what CI runs, and how to
+  reproduce a failing arm locally.
+- [`gate-metrics.md`](gate-metrics.md) — **generated** by `./run.sh measure`:
+  wall time, result, and JUnit totals for the measured arms.
+- [`testing.md`](testing.md) — gate table, pytest markers, GNN conformance exit
+  codes, and evidence rules.
+- [`roadmap.md`](roadmap.md) — milestone status; each checked item names the
+  command that proves it.
+
+## Architecture and play
+
+- [`architecture.md`](architecture.md) — engine, deck, and policy interfaces;
+  card-identity convention.
+- [GNN integration](architecture.md#gnn-integration-spine) — ordinary play,
+  pinned upstream parsing, model binding, and inference checks.
+- [`dashboard.md`](dashboard.md) — browser play, executable models, evidence views.
+- [`design/README.md`](design/README.md) — design notes and terminology.
+- [`design/handoff-v0.1.md`](design/handoff-v0.1.md) — authoritative developer
+  handoff.
+
+## Benchmarks
+
+- [`benchmarks/README.md`](benchmarks/README.md) — study overview.
+- [`benchmarks/protocol.md`](benchmarks/protocol.md) — matched-deal protocol.
+- [`benchmarks/results.md`](benchmarks/results.md) — result tables.
+- [`benchmarks/interpretation.md`](benchmarks/interpretation.md) — how to read
+  the estimates.
+- [`benchmarks/learning.md`](benchmarks/learning.md) — likelihood and transition learning study.
+- [`benchmarks/robustness.md`](benchmarks/robustness.md) — training-seed robustness.
+- [`benchmarks/reproduction.md`](benchmarks/reproduction.md) — commands that
+  regenerate the evidence.
+- [`tournaments.md`](tournaments.md) — smaller matched tournaments.
+
+## Manuscript and publication
+
+- [`manuscript/README.md`](manuscript/README.md) — PDF, offline reader, and evidence links.
+- [Manuscript figure catalogue](manuscript/figure_catalogue.md) — full-size figures and their evidence.
+- [`manuscript/rendering_pipeline.md`](manuscript/rendering_pipeline.md) — locked
+  producer, hydration bindings, two-pass sequence, and render receipt contract.
+- [`publication.md`](publication.md) — release scope, article and software metadata, and final review.
+- [`licensing.md`](licensing.md) — project, runtime, and bundled reader terms.
+
+## This index
+
+- [`documentation-index.md`](documentation-index.md) — this file.
+- [`README.md`](README.md) — documentation hub and topic routing.

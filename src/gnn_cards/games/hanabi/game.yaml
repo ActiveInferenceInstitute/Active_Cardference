@@ -1,0 +1,8 @@
+game: hanabi
+variant: base cooperative fireworks
+deck: hanabi50
+players: 2
+players_min: 2
+players_max: 5
+phases: deal, play, settle
+hooks: hooks.py

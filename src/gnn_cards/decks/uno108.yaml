@@ -1,0 +1,7 @@
+deck: uno108
+attributes:
+  color: {domain: [red, yellow, green, blue, wild]}
+  value: {domain: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, skip, reverse, draw2, wild, wild4]}
+# 13 values per color (one 0, two of each 1..9, skip, reverse, draw2), then 4 + 4 wilds.
+composition: filter(product(color, value), color in red..blue and value in 0..draw2 or color = wild and value in {wild, wild4})
+multiplicity: [1, 2x12, 1, 2x12, 1, 2x12, 1, 2x12, 4, 4]

@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "output/data/manuscript_variables.json": {
+      "bytes": 5183,
+      "sha256": "eab9219d75c91feed19060a1cfc634dc0130050426a887c54456c638c7d32bf7"
+    },
+    "output/pdf/active_cardference_combined.pdf": {
+      "bytes": 8376306,
+      "sha256": "a0a1873611bce4377893ed25b5cc7a452999ddf938c66b5d0c254c2e94fff404"
+    },
+    "output/reports/hydration_receipt.json": {
+      "bytes": 67647,
+      "sha256": "da2436d5bb411815305c96085c531a453a358e0ee7bf31cebc4d94a65c5ba993"
+    },
+    "output/reports/rendered_provenance.json": {
+      "bytes": 6568,
+      "sha256": "1531b3b07d12454c1e050844dfde23a676148326298f4ed998a9aa65cd7d636b"
+    },
+    "output/web/index.html": {
+      "bytes": 344861,
+      "sha256": "834648e491f678b85888f9ef09a0c49a5f3f3e356e0e2d3283c8a66933de61cd"
+    }
+  },
+  "manuscript_date": "2026-12-03",
+  "movement_since_previous": {
+    "commits": [],
+    "commits_since": 0,
+    "commits_truncated": false,
+    "previous_reachable": true,
+    "previous_receipt_sha256": "d8dffe06354853362e6cfc2c3af72f0216341256ca9fbd5ad0161f56f4b3b36b",
+    "previous_source_commit": "6c0b3ff132bb339eb15f23b3e6f39f3740d4c8c4"
+  },
+  "project": "working/active_cardference",
+  "receipt_sha256": "1531b3b07d12454c1e050844dfde23a676148326298f4ed998a9aa65cd7d636b",
+  "schema_version": "manuscript-render-binding-v1",
+  "source_commit": "6c0b3ff132bb339eb15f23b3e6f39f3740d4c8c4",
+  "source_commit_subject": "Keep the local Cardference gate instructions authoritative",
+  "source_commit_time_utc": "2026-12-04T00:02:19Z",
+  "source_date_epoch": "1796342539",
+  "source_tree": "460c3a70afa9ba75abec275bc85e3bea9dfcfb62",
+  "stages": [
+    "render",
+    "validate",
+    "copy"
+  ],
+  "template_renderer": {
+    "git_commit": "7558ee58c624f7554d45b85dce1c9cc42f754610",
+    "git_tree_state": "clean",
+    "repository": "docxology/template"
+  }
+}

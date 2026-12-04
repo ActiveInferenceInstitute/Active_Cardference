@@ -1,0 +1,1555 @@
+{
+  "schema_version": "manuscript-hydration-bindings-v1",
+  "note": [
+    "Every numeric token in manuscript/*.md is declared here with the receipt it",
+    "comes from, the extract that names the value inside that receipt, and the",
+    "SHA-256 the receipt must have. scripts/manuscript/hydrate.py refuses to",
+    "produce variables when a receipt is missing or its bytes moved: update the",
+    "digest only after reading the new receipt, and never hand-edit a value.",
+    "These values are the classical golden records’ measurements and exact",
+    "calculations under the recorded rules. The blackjack reference point and",
+    "acceptance band are recorded fields, distinct from the sampling interval."
+  ],
+  "claims": [
+    {
+      "token": "BLACKJACK_EDGE",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/mean_edge"
+      },
+      "format": "percent:4",
+      "about": "measured house edge over the committed rules, 1e6 rounds"
+    },
+    {
+      "token": "BLACKJACK_EDGE_STANDARD_ERROR",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/standard_error"
+      },
+      "format": "percent:4",
+      "about": "standard error of the same estimate"
+    },
+    {
+      "token": "BLACKJACK_EDGE_ROUNDS",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/rounds"
+      },
+      "format": "comma",
+      "about": "rounds the estimate was measured over"
+    },
+    {
+      "token": "BLACKJACK_PUBLISHED_POINT",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/published_point"
+      },
+      "format": "percent:4",
+      "about": "published reference point the record is compared against"
+    },
+    {
+      "token": "BLACKJACK_BAND_LOW",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/acceptance_band/0"
+      },
+      "format": "percent:4",
+      "about": "lower bound of the record's acceptance band"
+    },
+    {
+      "token": "BLACKJACK_BAND_HIGH",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/acceptance_band/1"
+      },
+      "format": "percent:4",
+      "about": "upper bound of the record's acceptance band"
+    },
+    {
+      "token": "BLACKJACK_ACCEPTANCE_CHECKS_PASSED",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "count_true",
+        "pointer": "/checks/acceptance",
+        "field": "passed"
+      },
+      "format": "int",
+      "about": "acceptance checks recorded as passed in the same record"
+    },
+    {
+      "token": "BLACKJACK_DECKS",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/rules/decks"
+      },
+      "format": "int",
+      "about": "shoe size the record's rules declare"
+    },
+    {
+      "token": "BLACKJACK_PAYS",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/rules/blackjack_pays"
+      },
+      "format": "fixed:1",
+      "about": "blackjack payout the record's rules declare"
+    },
+    {
+      "token": "BLACKJACK_RECORD_SHA256_SHORT",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "source_digest"
+      },
+      "format": "sha256:8",
+      "about": "first bytes of the receipt digest, printed so readers can re-hash it"
+    },
+    {
+      "token": "BLACKJACK_CI_LOW",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/ci95/0"
+      },
+      "format": "percent:4",
+      "about": "Lower limit of the normal-approximation interval for player return."
+    },
+    {
+      "token": "BLACKJACK_CI_HIGH",
+      "source_path": "src/gnn_cards/validation/golden/blackjack.json",
+      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/estimate/ci95/1"
+      },
+      "format": "percent:4",
+      "about": "Upper limit of the normal-approximation interval for player return."
+    },
+    {
+      "token": "BACCARAT_DECKS",
+      "source_path": "src/gnn_cards/validation/golden/baccarat.json",
+      "source_sha256": "76437423f72b3e0088b15241d64612a90ebb42bfcf38c136bf34b1d482375711",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/rules/decks"
+      },
+      "format": "int",
+      "about": "Number of decks in the baccarat enumeration."
+    },
+    {
+      "token": "BACCARAT_BANKER_COMMISSION",
+      "source_path": "src/gnn_cards/validation/golden/baccarat.json",
+      "source_sha256": "76437423f72b3e0088b15241d64612a90ebb42bfcf38c136bf34b1d482375711",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/rules/banker_commission"
+      },
+      "format": "percent:0",
+      "about": "Commission deducted from winning banker wagers in the recorded rules."
+    },
+    {
+      "token": "BACCARAT_TIE_PAYOUT",
+      "source_path": "src/gnn_cards/validation/golden/baccarat.json",
+      "source_sha256": "76437423f72b3e0088b15241d64612a90ebb42bfcf38c136bf34b1d482375711",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/rules/tie_payout"
+      },
+      "format": "int",
+      "about": "Net payout per unit staked on a winning tie wager in the recorded rules."
+    },
+    {
+      "token": "BACCARAT_BANKER_EDGE",
+      "source_path": "src/gnn_cards/validation/golden/baccarat.json",
+      "source_sha256": "76437423f72b3e0088b15241d64612a90ebb42bfcf38c136bf34b1d482375711",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/enumeration/edges/banker"
+      },
+      "format": "percent:4",
+      "about": "Exact rules-driven house edge on the banker wager."
+    },
+    {
+      "token": "BACCARAT_PLAYER_EDGE",
+      "source_path": "src/gnn_cards/validation/golden/baccarat.json",
+      "source_sha256": "76437423f72b3e0088b15241d64612a90ebb42bfcf38c136bf34b1d482375711",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/enumeration/edges/player"
+      },
+      "format": "percent:4",
+      "about": "Exact rules-driven house edge on the player wager."
+    },
+    {
+      "token": "BACCARAT_TIE_EDGE",
+      "source_path": "src/gnn_cards/validation/golden/baccarat.json",
+      "source_sha256": "76437423f72b3e0088b15241d64612a90ebb42bfcf38c136bf34b1d482375711",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/enumeration/edges/tie"
+      },
+      "format": "percent:4",
+      "about": "Exact rules-driven house edge on the tie wager."
+    },
+    {
+      "token": "BACCARAT_ENGINE_DEALS",
+      "source_path": "src/gnn_cards/validation/golden/baccarat.json",
+      "source_sha256": "76437423f72b3e0088b15241d64612a90ebb42bfcf38c136bf34b1d482375711",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/engine_check/deals"
+      },
+      "format": "comma",
+      "about": "Seeded engine and rule-core comparison deals."
+    },
+    {
+      "token": "KUHN_EXACT_VALUE",
+      "source_path": "src/gnn_cards/validation/golden/kuhn.json",
+      "source_sha256": "0c7e5590473491f05daec1de16903b5a532702845ccabe38daaf4340beb86dec",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/oracle/exact_value"
+      },
+      "format": "raw",
+      "about": "Analytic equilibrium value for the first seat."
+    },
+    {
+      "token": "KUHN_ORACLE_VALUE",
+      "source_path": "src/gnn_cards/validation/golden/kuhn.json",
+      "source_sha256": "0c7e5590473491f05daec1de16903b5a532702845ccabe38daaf4340beb86dec",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/oracle/game_value"
+      },
+      "format": "fixed:6",
+      "about": "Exact evaluation of the computed average policy profile."
+    },
+    {
+      "token": "KUHN_EXPLOITABILITY",
+      "source_path": "src/gnn_cards/validation/golden/kuhn.json",
+      "source_sha256": "0c7e5590473491f05daec1de16903b5a532702845ccabe38daaf4340beb86dec",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/oracle/exploitability"
+      },
+      "format": "scientific:3",
+      "about": "Exploitability of the computed average policy profile."
+    },
+    {
+      "token": "KUHN_SAMPLE_VALUE",
+      "source_path": "src/gnn_cards/validation/golden/kuhn.json",
+      "source_sha256": "0c7e5590473491f05daec1de16903b5a532702845ccabe38daaf4340beb86dec",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/mean_payoff_seat_zero"
+      },
+      "format": "fixed:5",
+      "about": "Monte Carlo mean first-seat payoff."
+    },
+    {
+      "token": "KUHN_SAMPLE_DEALS",
+      "source_path": "src/gnn_cards/validation/golden/kuhn.json",
+      "source_sha256": "0c7e5590473491f05daec1de16903b5a532702845ccabe38daaf4340beb86dec",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/samples"
+      },
+      "format": "comma",
+      "about": "Sampled rule-core deals under the oracle average profile."
+    },
+    {
+      "token": "KUHN_SAMPLE_SE",
+      "source_path": "src/gnn_cards/validation/golden/kuhn.json",
+      "source_sha256": "0c7e5590473491f05daec1de16903b5a532702845ccabe38daaf4340beb86dec",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/standard_error"
+      },
+      "format": "fixed:5",
+      "about": "Standard error of the Monte Carlo mean first-seat payoff."
+    },
+    {
+      "token": "LEDUC_ORACLE_VALUE",
+      "source_path": "src/gnn_cards/validation/golden/leduc.json",
+      "source_sha256": "999c88b3b97d43cdc82d861834cc52bbf6a3ced2dc9376807a78e0e2e63229a2",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/oracle/game_value"
+      },
+      "format": "fixed:6",
+      "about": "Exact evaluation of the computed average policy profile."
+    },
+    {
+      "token": "LEDUC_EXPLOITABILITY",
+      "source_path": "src/gnn_cards/validation/golden/leduc.json",
+      "source_sha256": "999c88b3b97d43cdc82d861834cc52bbf6a3ced2dc9376807a78e0e2e63229a2",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/oracle/exploitability"
+      },
+      "format": "scientific:3",
+      "about": "Exploitability of the computed average policy profile."
+    },
+    {
+      "token": "LEDUC_SAMPLE_VALUE",
+      "source_path": "src/gnn_cards/validation/golden/leduc.json",
+      "source_sha256": "999c88b3b97d43cdc82d861834cc52bbf6a3ced2dc9376807a78e0e2e63229a2",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/mean_payoff_seat_zero"
+      },
+      "format": "fixed:5",
+      "about": "Monte Carlo mean first-seat payoff."
+    },
+    {
+      "token": "LEDUC_SAMPLE_DEALS",
+      "source_path": "src/gnn_cards/validation/golden/leduc.json",
+      "source_sha256": "999c88b3b97d43cdc82d861834cc52bbf6a3ced2dc9376807a78e0e2e63229a2",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/samples"
+      },
+      "format": "comma",
+      "about": "Sampled rule-core deals under the oracle average profile."
+    },
+    {
+      "token": "LEDUC_SAMPLE_SE",
+      "source_path": "src/gnn_cards/validation/golden/leduc.json",
+      "source_sha256": "999c88b3b97d43cdc82d861834cc52bbf6a3ced2dc9376807a78e0e2e63229a2",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/standard_error"
+      },
+      "format": "fixed:6",
+      "about": "Standard error of the Monte Carlo mean first-seat payoff."
+    },
+    {
+      "token": "POKER_FIVE_TOTAL",
+      "source_path": "src/gnn_cards/validation/golden/poker_frequencies.json",
+      "source_sha256": "3826b2aba6b4549bf432a99ff69c364840c6e5bb08eaf0e6e6b3ea798107618b",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/five_card/sets"
+      },
+      "format": "comma",
+      "about": "Exact population size for five-card hand frequencies."
+    },
+    {
+      "token": "POKER_SEVEN_TOTAL",
+      "source_path": "src/gnn_cards/validation/golden/poker_frequencies.json",
+      "source_sha256": "3826b2aba6b4549bf432a99ff69c364840c6e5bb08eaf0e6e6b3ea798107618b",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/seven_card/sets"
+      },
+      "format": "comma",
+      "about": "Exact population size for seven-card best-five frequencies."
+    },
+    {
+      "token": "POKER_CLASSIFIER_HANDS",
+      "source_path": "src/gnn_cards/validation/golden/poker_frequencies.json",
+      "source_sha256": "3826b2aba6b4549bf432a99ff69c364840c6e5bb08eaf0e6e6b3ea798107618b",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/classifier_sample/hands"
+      },
+      "format": "comma",
+      "about": "Sample size for the per-hand seven-card classifier comparison."
+    },
+    {
+      "token": "POKER_START_COMBOS",
+      "source_path": "src/gnn_cards/validation/golden/poker_frequencies.json",
+      "source_sha256": "3826b2aba6b4549bf432a99ff69c364840c6e5bb08eaf0e6e6b3ea798107618b",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/starting_hands/combos"
+      },
+      "format": "comma",
+      "about": "Count of distinct unordered physical starting hands."
+    },
+    {
+      "token": "POKER_START_CLASSES",
+      "source_path": "src/gnn_cards/validation/golden/poker_frequencies.json",
+      "source_sha256": "3826b2aba6b4549bf432a99ff69c364840c6e5bb08eaf0e6e6b3ea798107618b",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/starting_hands/classes"
+      },
+      "format": "comma",
+      "about": "Count of rank-and-suitedness starting-hand classes."
+    },
+    {
+      "token": "WAR_GAMES",
+      "source_path": "src/gnn_cards/validation/golden/war.json",
+      "source_sha256": "a4ab7e9dde15137dcd8a2f7b46fc8c9b1e9b3b10ad13a9fb4ed6cf85c544a0b7",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/sample_size"
+      },
+      "format": "comma",
+      "about": "Number of sampled initial deals for the rule-core simulator."
+    },
+    {
+      "token": "WAR_CYCLE_RATE",
+      "source_path": "src/gnn_cards/validation/golden/war.json",
+      "source_sha256": "a4ab7e9dde15137dcd8a2f7b46fc8c9b1e9b3b10ad13a9fb4ed6cf85c544a0b7",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/cycle_rate"
+      },
+      "format": "percent:2",
+      "about": "Share of sampled games with a repeated pre-battle position."
+    },
+    {
+      "token": "WAR_MEAN_BATTLES",
+      "source_path": "src/gnn_cards/validation/golden/war.json",
+      "source_sha256": "a4ab7e9dde15137dcd8a2f7b46fc8c9b1e9b3b10ad13a9fb4ed6cf85c544a0b7",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/battles/mean"
+      },
+      "format": "fixed:2",
+      "about": "Mean top-level battles conditional on termination."
+    },
+    {
+      "token": "WAR_BATTLE_CAP",
+      "source_path": "src/gnn_cards/validation/golden/war.json",
+      "source_sha256": "a4ab7e9dde15137dcd8a2f7b46fc8c9b1e9b3b10ad13a9fb4ed6cf85c544a0b7",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/rules/max_battles"
+      },
+      "format": "comma",
+      "about": "Maximum battles before the engine stops a game."
+    },
+    {
+      "token": "RNG_SHUFFLES_PER_DECK",
+      "source_path": "src/gnn_cards/validation/golden/rng_validation.json",
+      "source_sha256": "2f7937fcecaefd0ba89cc78609828a09ec6e154e14637542216dffdfe649cc42",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/samples"
+      },
+      "format": "comma",
+      "about": "Recorded number of seeded shuffles for each deck."
+    },
+    {
+      "token": "RNG_MAX_RATIO",
+      "source_path": "src/gnn_cards/validation/golden/rng_validation.json",
+      "source_sha256": "2f7937fcecaefd0ba89cc78609828a09ec6e154e14637542216dffdfe649cc42",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/decks/tarot78/ratio"
+      },
+      "format": "fixed:5",
+      "about": "Maximum position-statistic to threshold ratio across the recorded decks."
+    },
+    {
+      "token": "AUDIT_PROJECTED_DECISIONS",
+      "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
+      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/decisions"
+      },
+      "format": "int",
+      "about": "Projected first and later decisions in the deterministic inference audit."
+    },
+    {
+      "token": "AUDIT_MAX_MARGINAL_TV",
+      "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
+      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/max_marginal_tv"
+      },
+      "format": "fixed:6",
+      "about": "Maximum factor-level total variation between runtime and enumerated marginals."
+    },
+    {
+      "token": "AUDIT_POLICY_TOLERANCE",
+      "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
+      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/method/absolute_tolerance"
+      },
+      "format": "scientific:1",
+      "about": "Absolute tolerance for independently checked policy scores and probabilities."
+    },
+    {
+      "token": "AUDIT_GAMES",
+      "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
+      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/games"
+      },
+      "format": "int",
+      "about": "Decision games exercised by the trajectory audit."
+    },
+    {
+      "token": "AUDIT_CONFIGURATIONS",
+      "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
+      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/configurations"
+      },
+      "format": "int",
+      "about": "Supported combinations of game and seat count exercised."
+    },
+    {
+      "token": "AUDIT_LATER_DECISIONS",
+      "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
+      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/later_decisions"
+      },
+      "format": "int",
+      "about": "Projected decisions that use an action-conditioned empirical prior."
+    },
+    {
+      "token": "AUDIT_MAX_PRIOR_ERROR",
+      "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
+      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/max_prior_error"
+      },
+      "format": "fixed:6",
+      "about": "Largest discrepancy between the recorded input prior and the independent reference."
+    },
+    {
+      "token": "TOURNAMENT_GAMES",
+      "source_path": "src/gnn_cards/validation/golden/strategy_tournament_smoke.json",
+      "source_sha256": "923c5a007d816f0998e8accf52557977bd6cb6b90640d31f8ba1c2d8d8714651",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/decision_games"
+      },
+      "format": "int",
+      "about": "Registered decision games in the integration run."
+    },
+    {
+      "token": "TOURNAMENT_POLICIES",
+      "source_path": "src/gnn_cards/validation/golden/strategy_tournament_smoke.json",
+      "source_sha256": "923c5a007d816f0998e8accf52557977bd6cb6b90640d31f8ba1c2d8d8714651",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/policy_families"
+      },
+      "format": "int",
+      "about": "Distinct candidate policy families in the smoke."
+    },
+    {
+      "token": "TOURNAMENT_EPISODES",
+      "source_path": "src/gnn_cards/validation/golden/strategy_tournament_smoke.json",
+      "source_sha256": "923c5a007d816f0998e8accf52557977bd6cb6b90640d31f8ba1c2d8d8714651",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/episodes"
+      },
+      "format": "int",
+      "about": "Executed focal episodes over all configured seats."
+    },
+    {
+      "token": "TOURNAMENT_DEAL_BLOCKS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_tournament_smoke.json",
+      "source_sha256": "923c5a007d816f0998e8accf52557977bd6cb6b90640d31f8ba1c2d8d8714651",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/automatic_episodes"
+      },
+      "format": "int",
+      "about": "Independent deal blocks per seat configuration and automatic War deals."
+    },
+    {
+      "token": "NEURAL_TRAINING_EPISODES",
+      "source_path": "src/gnn_cards/agents/checkpoints/decision_policies.json",
+      "source_sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/games/hanabi/episodes"
+      },
+      "format": "int",
+      "about": "Number of engine episodes per game, constant across the packaged checkpoints."
+    },
+    {
+      "token": "NEURAL_HIDDEN_UNITS",
+      "source_path": "src/gnn_cards/agents/checkpoints/decision_policies.json",
+      "source_sha256": "834730f2196a40c880e168beba24a76103491077ba9d2a3f910fe3fee6e21951",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/hidden_units"
+      },
+      "format": "int",
+      "about": "Hidden-layer width of the packaged masked neural strategy."
+    },
+    {
+      "token": "TOURNAMENT_CONFIGURATIONS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_tournament_smoke.json",
+      "source_sha256": "923c5a007d816f0998e8accf52557977bd6cb6b90640d31f8ba1c2d8d8714651",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/configurations"
+      },
+      "format": "int",
+      "about": "Game and seat-count configurations exercised in the tournament."
+    },
+    {
+      "token": "STUDY_CONFIGS",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/focal_game_configurations"
+      },
+      "format": "int",
+      "about": "Configs"
+    },
+    {
+      "token": "STUDY_POLICIES",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/policies"
+      },
+      "format": "int",
+      "about": "Policies"
+    },
+    {
+      "token": "STUDY_FOCAL_DEALS_PER_CONFIG",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/config/focal_deals"
+      },
+      "format": "int",
+      "about": "Focal Deals Per Config"
+    },
+    {
+      "token": "STUDY_FOCAL_EPISODES",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/focal_episodes"
+      },
+      "format": "comma",
+      "about": "Focal Episodes"
+    },
+    {
+      "token": "STUDY_RATING_CONFIGS",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/head_to_head_games"
+      },
+      "format": "int",
+      "about": "Rating Configs"
+    },
+    {
+      "token": "STUDY_RATING_DEALS_PER_PAIR",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/config/h2h_deals"
+      },
+      "format": "int",
+      "about": "Rating Deals Per Pair"
+    },
+    {
+      "token": "STUDY_RATING_EPISODES",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/head_to_head_episodes"
+      },
+      "format": "comma",
+      "about": "Rating Episodes"
+    },
+    {
+      "token": "STUDY_HOLM_ALPHA",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/holm_alpha"
+      },
+      "format": "fixed:2",
+      "about": "Holm Alpha"
+    },
+    {
+      "token": "STUDY_GNN_HOLM_HIGHER",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/reference_directions/gnn/higher"
+      },
+      "format": "int",
+      "about": "Gnn Holm Higher"
+    },
+    {
+      "token": "STUDY_GNN_HOLM_LOWER",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/reference_directions/gnn/lower"
+      },
+      "format": "int",
+      "about": "Gnn Holm Lower"
+    },
+    {
+      "token": "STUDY_NEURAL_HOLM_HIGHER",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/reference_directions/neural-rl/higher"
+      },
+      "format": "int",
+      "about": "Neural Holm Higher"
+    },
+    {
+      "token": "STUDY_NEURAL_HOLM_LOWER",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/reference_directions/neural-rl/lower"
+      },
+      "format": "int",
+      "about": "Neural Holm Lower"
+    },
+    {
+      "token": "STUDY_DRAW_GNN_NEURAL_OBSERVED",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/head_to_head/0/pairs/3/score_a/estimate"
+      },
+      "format": "percent:1",
+      "about": "Observed GNN score against the neural policy in Five-card Draw"
+    },
+    {
+      "token": "STUDY_DRAW_GNN_NEURAL_FITTED",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/head_to_head/0/pairs/3/fitted_score_a"
+      },
+      "format": "percent:1",
+      "about": "Fitted GNN score against the neural policy in Five-card Draw"
+    },
+    {
+      "token": "STUDY_UNO_GNN_WINS",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/uno_gnn_vs_neural/wins_a"
+      },
+      "format": "int",
+      "about": "Uno Gnn Wins"
+    },
+    {
+      "token": "STUDY_UNO_GNN_LOSSES",
+      "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+      "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/uno_gnn_vs_neural/losses_a"
+      },
+      "format": "int",
+      "about": "Uno Gnn Losses"
+    },
+    {
+      "token": "STUDY_COST_CONFIGS",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/configurations"
+      },
+      "format": "int",
+      "about": "Cost Configs"
+    },
+    {
+      "token": "STUDY_COST_POLICIES",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/policies"
+      },
+      "format": "int",
+      "about": "Cost Policies"
+    },
+    {
+      "token": "STUDY_COST_DECISIONS",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/policy_decisions"
+      },
+      "format": "comma",
+      "about": "Cost Decisions"
+    },
+    {
+      "token": "STUDY_GNN_FIXED_MIN",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/gnn_fixed_min"
+      },
+      "format": "int",
+      "about": "Gnn Fixed Min"
+    },
+    {
+      "token": "STUDY_GNN_FIXED_MAX",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/gnn_fixed_max"
+      },
+      "format": "int",
+      "about": "Gnn Fixed Max"
+    },
+    {
+      "token": "STUDY_NEURAL_WEIGHTS",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/neural_weights"
+      },
+      "format": "int",
+      "about": "Neural Weights"
+    },
+    {
+      "token": "STUDY_COST_GNN_MEDIAN_MIN",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/gnn_median_ms_min"
+      },
+      "format": "fixed:3",
+      "about": "Cost Gnn Median Min"
+    },
+    {
+      "token": "STUDY_COST_GNN_MEDIAN_MAX",
+      "source_path": "src/gnn_cards/validation/golden/policy_cost_study.json",
+      "source_sha256": "ab672624c2f11448ea50df508ca0d9d06cbf4a894f8a6ce379afc004e457fd3f",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/gnn_median_ms_max"
+      },
+      "format": "fixed:3",
+      "about": "Cost Gnn Median Max"
+    },
+    {
+      "token": "ROBUST_TRAIN_SEEDS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/training_seeds"
+      },
+      "format": "comma",
+      "about": "training seeds"
+    },
+    {
+      "token": "ROBUST_TRAIN_EPISODES_PER_GAME",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/training_episodes_per_game"
+      },
+      "format": "comma",
+      "about": "training episodes per game"
+    },
+    {
+      "token": "ROBUST_EVAL_DEALS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/evaluation_deals"
+      },
+      "format": "comma",
+      "about": "evaluation deals"
+    },
+    {
+      "token": "ROBUST_CONFIGS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/focal_configurations"
+      },
+      "format": "comma",
+      "about": "focal configurations"
+    },
+    {
+      "token": "ROBUST_FOCAL_CELLS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/focal_cells"
+      },
+      "format": "comma",
+      "about": "focal cells"
+    },
+    {
+      "token": "ROBUST_FOCAL_EPISODES",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/focal_episodes"
+      },
+      "format": "comma",
+      "about": "focal episodes"
+    },
+    {
+      "token": "ROBUST_RATING_EPISODES",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/rating_episodes"
+      },
+      "format": "comma",
+      "about": "rating episodes"
+    },
+    {
+      "token": "ROBUST_RATING_GAMES",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/rating_games"
+      },
+      "format": "comma",
+      "about": "rating games"
+    },
+    {
+      "token": "ROBUST_ROSTERS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/peer_profiles"
+      },
+      "format": "comma",
+      "about": "peer profiles"
+    },
+    {
+      "token": "ROBUST_NEURAL_PARAMETERS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/neural_trainable_parameters"
+      },
+      "format": "comma",
+      "about": "neural trainable parameters"
+    },
+    {
+      "token": "ROBUST_GNN_ROSTER_REVERSALS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/gnn_roster_sign_reversals"
+      },
+      "format": "comma",
+      "about": "gnn roster sign reversals"
+    },
+    {
+      "token": "ROBUST_NEURAL_RULE_SEED_REVERSALS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/neural_rule_seed_sign_reversals"
+      },
+      "format": "comma",
+      "about": "neural rule seed sign reversals"
+    },
+    {
+      "token": "ROBUST_NEURAL_GNN_SEED_REVERSALS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/neural_gnn_seed_sign_reversals"
+      },
+      "format": "comma",
+      "about": "neural gnn seed sign reversals"
+    },
+    {
+      "token": "ROBUST_HOLDEM_NEURAL_RULE_PEERS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/holdem_neural_vs_rules/rule-informed"
+      },
+      "format": "fixed:3",
+      "about": "Holdem neural minus rule payoff with rule-informed peers"
+    },
+    {
+      "token": "ROBUST_HOLDEM_NEURAL_STOCHASTIC_PEERS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/holdem_neural_vs_rules/rule-stochastic"
+      },
+      "format": "fixed:3",
+      "about": "Holdem neural minus rule payoff with rule-stochastic peers"
+    },
+    {
+      "token": "ROBUST_HOLDEM_NEURAL_GNN_PEERS",
+      "source_path": "src/gnn_cards/validation/golden/strategy_robustness.json",
+      "source_sha256": "93c04d2c3db42eef81142e19436ce819e8b0add1772265452ecfa71d3f662aa6",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/holdem_neural_vs_rules/gnn"
+      },
+      "format": "fixed:3",
+      "about": "Holdem neural minus rule payoff with gnn peers"
+    },
+    {
+      "token": "LEARNING_GAMES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/games"
+      },
+      "format": "comma",
+      "about": "games"
+    },
+    {
+      "token": "LEARNING_CONFIGS",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/configurations"
+      },
+      "format": "comma",
+      "about": "configurations"
+    },
+    {
+      "token": "LEARNING_SEEDS",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/training_replicates"
+      },
+      "format": "comma",
+      "about": "training replicates"
+    },
+    {
+      "token": "LEARNING_MAX_TRAIN",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/max_training_episodes_per_replicate"
+      },
+      "format": "comma",
+      "about": "max training episodes per replicate"
+    },
+    {
+      "token": "LEARNING_HELDOUT",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/heldout_deals_per_configuration"
+      },
+      "format": "comma",
+      "about": "heldout deals per configuration"
+    },
+    {
+      "token": "LEARNING_TRAIN_EPISODES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/training_episodes"
+      },
+      "format": "comma",
+      "about": "training episodes"
+    },
+    {
+      "token": "LEARNING_EVAL_EPISODES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/heldout_episodes"
+      },
+      "format": "comma",
+      "about": "heldout episodes"
+    },
+    {
+      "token": "LEARNING_CELLS_MIN",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/joint_gnn_learnable_cells/min"
+      },
+      "format": "comma",
+      "about": "joint gnn learnable cells min"
+    },
+    {
+      "token": "LEARNING_CELLS_MAX",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/joint_gnn_learnable_cells/max"
+      },
+      "format": "comma",
+      "about": "joint gnn learnable cells max"
+    },
+    {
+      "token": "LEARNING_DOF_MIN",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/joint_gnn_learnable_dof/min"
+      },
+      "format": "comma",
+      "about": "joint gnn learnable dof min"
+    },
+    {
+      "token": "LEARNING_DOF_MAX",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/joint_gnn_learnable_dof/max"
+      },
+      "format": "comma",
+      "about": "joint gnn learnable dof max"
+    },
+    {
+      "token": "LEARNING_A_POS",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-a/positive"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-a positive"
+    },
+    {
+      "token": "LEARNING_A_ZERO",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-a/zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-a zero"
+    },
+    {
+      "token": "LEARNING_A_NEG",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-a/negative"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-a negative"
+    },
+    {
+      "token": "LEARNING_A_INCLUDES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-a/interval_includes_zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-a interval includes zero"
+    },
+    {
+      "token": "LEARNING_B_POS",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-b/positive"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-b positive"
+    },
+    {
+      "token": "LEARNING_B_ZERO",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-b/zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-b zero"
+    },
+    {
+      "token": "LEARNING_B_NEG",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-b/negative"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-b negative"
+    },
+    {
+      "token": "LEARNING_B_INCLUDES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-b/interval_includes_zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-b interval includes zero"
+    },
+    {
+      "token": "LEARNING_AB_POS",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-ab/positive"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-ab positive"
+    },
+    {
+      "token": "LEARNING_AB_ZERO",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-ab/zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-ab zero"
+    },
+    {
+      "token": "LEARNING_AB_NEG",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-ab/negative"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-ab negative"
+    },
+    {
+      "token": "LEARNING_AB_INCLUDES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/gnn-learn-ab/interval_includes_zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed gnn-learn-ab interval includes zero"
+    },
+    {
+      "token": "LEARNING_RL_POS",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/neural-rl/positive"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed neural-rl positive"
+    },
+    {
+      "token": "LEARNING_RL_ZERO",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/neural-rl/zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed neural-rl zero"
+    },
+    {
+      "token": "LEARNING_RL_NEG",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/neural-rl/negative"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed neural-rl negative"
+    },
+    {
+      "token": "LEARNING_RL_INCLUDES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_fixed/neural-rl/interval_includes_zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs fixed neural-rl interval includes zero"
+    },
+    {
+      "token": "LEARNING_HANABI_AB_EST",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/hanabi_3_final_vs_fixed/gnn-learn-ab/estimate"
+      },
+      "format": "fixed:2",
+      "about": "hanabi 3 final vs fixed gnn-learn-ab estimate"
+    },
+    {
+      "token": "LEARNING_HANABI_AB_LOW",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/hanabi_3_final_vs_fixed/gnn-learn-ab/low"
+      },
+      "format": "fixed:2",
+      "about": "hanabi 3 final vs fixed gnn-learn-ab low"
+    },
+    {
+      "token": "LEARNING_HANABI_AB_HIGH",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/hanabi_3_final_vs_fixed/gnn-learn-ab/high"
+      },
+      "format": "fixed:2",
+      "about": "hanabi 3 final vs fixed gnn-learn-ab high"
+    },
+    {
+      "token": "LEARNING_AB_RL_POS",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_neural/gnn-learn-ab/positive"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs neural gnn-learn-ab positive"
+    },
+    {
+      "token": "LEARNING_AB_RL_NEG",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_neural/gnn-learn-ab/negative"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs neural gnn-learn-ab negative"
+    },
+    {
+      "token": "LEARNING_AB_RL_INCLUDES",
+      "source_path": "src/gnn_cards/validation/golden/gnn_learning_study.json",
+      "source_sha256": "6766f16b92bfe7eccbad9216a4e19cf4f50138cddd6910f3390689728023cd9a",
+      "extract": {
+        "kind": "pointer",
+        "pointer": "/summary/final_checkpoint_vs_neural/gnn-learn-ab/interval_includes_zero"
+      },
+      "format": "comma",
+      "about": "final checkpoint vs neural gnn-learn-ab interval includes zero"
+    },
+      {
+        "token": "STUDY_DRAW_GNN_NEURAL_LOW",
+        "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+        "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/head_to_head/0/pairs/3/score_a/low"
+        },
+        "format": "percent:1",
+        "about": "Lower endpoint of the pointwise deal-block interval for the observed GNN score against neural RL in Five-card Draw"
+      },
+      {
+        "token": "STUDY_DRAW_GNN_NEURAL_HIGH",
+        "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+        "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/head_to_head/0/pairs/3/score_a/high"
+        },
+        "format": "percent:1",
+        "about": "Upper endpoint of the pointwise deal-block interval for the observed GNN score against neural RL in Five-card Draw"
+      },
+      {
+        "token": "STUDY_DRAW_GNN_NEURAL_CONFIDENCE",
+        "source_path": "src/gnn_cards/validation/golden/benchmark_study.json",
+        "source_sha256": "0471baa7d2064c27d8dbd92b233dcda25d26f51b442274f19433767907ddf8e6",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/head_to_head/0/pairs/3/score_a/confidence"
+        },
+        "format": "percent:0",
+        "about": "Confidence level of the pointwise deal-block interval for the observed GNN score against neural RL in Five-card Draw"
+      },
+      {
+        "token": "ARCHIVED_LEARNING_A_TIED_CONFIGS",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/a_only/exact_fixed_payoff_configurations"
+        },
+        "format": "int",
+        "about": "Configurations with exact fixed-GNN seat payoff vectors for every A-only seed-deal block"
+      },
+      {
+        "token": "ARCHIVED_LEARNING_SEED_DEAL_BLOCKS_PER_CONFIG",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/a_only/seed_deal_blocks_per_configuration"
+        },
+        "format": "int",
+        "about": "Archived seed-deal blocks per A-only final-checkpoint configuration"
+      },
+      {
+        "token": "ARCHIVED_HANABI_DEALS_PER_SEED",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/hanabi_three_seat/deals_per_seed"
+        },
+        "format": "int",
+        "about": "Aligned held-out deals per archived three-seat Hanabi training seed"
+      },
+      {
+        "token": "ARCHIVED_HANABI_JOINT_SEED_FIRST_MEAN",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/hanabi_three_seat/seeds/0/mean_delta_team_points"
+        },
+        "format": "fixed:2",
+        "about": "Archived Hanabi team-point contrast of joint A/B against fixed GNN for the first training seed"
+      },
+      {
+        "token": "ARCHIVED_HANABI_JOINT_SEED_FIRST_LOSSES",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/hanabi_three_seat/seeds/0/negative_deals"
+        },
+        "format": "int",
+        "about": "Archived Hanabi deals with a negative joint A/B contrast for the first training seed"
+      },
+      {
+        "token": "ARCHIVED_HANABI_JOINT_SEED_SECOND_MEAN",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/hanabi_three_seat/seeds/1/mean_delta_team_points"
+        },
+        "format": "fixed:2",
+        "about": "Archived Hanabi team-point contrast of joint A/B against fixed GNN for the second training seed"
+      },
+      {
+        "token": "ARCHIVED_HANABI_JOINT_SEED_SECOND_LOSSES",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/hanabi_three_seat/seeds/1/negative_deals"
+        },
+        "format": "int",
+        "about": "Archived Hanabi deals with a negative joint A/B contrast for the second training seed"
+      },
+      {
+        "token": "ARCHIVED_HANABI_JOINT_SEED_THIRD_MEAN",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/hanabi_three_seat/seeds/2/mean_delta_team_points"
+        },
+        "format": "fixed:2",
+        "about": "Archived Hanabi team-point contrast of joint A/B against fixed GNN for the third training seed"
+      },
+      {
+        "token": "ARCHIVED_HANABI_JOINT_SEED_THIRD_LOSSES",
+        "source_path": "output/reports/archived_learning_diagnostics.json",
+        "source_sha256": "68753665a33ece007f400632b1c44494c832c5fe9a740ed66701dbcedbdabc99",
+        "extract": {
+          "kind": "pointer",
+          "pointer": "/hanabi_three_seat/seeds/2/negative_deals"
+        },
+        "format": "int",
+        "about": "Archived Hanabi deals with a negative joint A/B contrast for the third training seed"
+      }
+  ]
+}

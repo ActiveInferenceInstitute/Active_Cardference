@@ -1,0 +1,8 @@
+game: klondike
+deck: french52
+players: 1
+phases: play, settle
+hooks: hooks.py
+variant: draw-one with two redeals
+max_redeals: 2
+move_limit: 400

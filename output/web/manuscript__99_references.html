@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>99_references.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="16" id="references"><span
+class="header-section-number">16</span> References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-agarwal2021rl" class="csl-entry" role="listitem">
+Agarwal, Rishabh, Max Schwarzer, Pablo Samuel Castro, Aaron Courville,
+and Marc G. Bellemare. 2021. <span>“Deep Reinforcement Learning at the
+Edge of the Statistical Precipice.”</span> <em>Advances in Neural
+Information Processing Systems</em> 34. <a
+href="https://arxiv.org/abs/2108.13264">https://arxiv.org/abs/2108.13264</a>.
+</div>
+<div id="ref-balduzzi2018evaluation" class="csl-entry" role="listitem">
+Balduzzi, David, Karl Tuyls, Julien Perolat, and Thore Graepel. 2018.
+<span>“Re-Evaluating Evaluation.”</span> <em>Advances in Neural
+Information Processing Systems</em> 31. <a
+href="https://proceedings.neurips.cc/paper_files/paper/2018/hash/cdf1035c34ec380218a8cc9a43d438f9-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2018/hash/cdf1035c34ec380218a8cc9a43d438f9-Abstract.html</a>.
+</div>
+<div id="ref-baldwin1956optimum" class="csl-entry" role="listitem">
+Baldwin, Roger R., Wilbert E. Cantey, Herbert Maisel, and James P.
+McDermott. 1956. <span>“The Optimum Strategy in Blackjack.”</span>
+<em>Journal of the American Statistical Association</em> 51 (275):
+429–39.
+</div>
+<div id="ref-bard2020hanabi" class="csl-entry" role="listitem">
+Bard, Nolan, Jakob N. Foerster, Sarath Chandar, et al. 2020. <span>“The
+<span>Hanabi</span> Challenge: A New Frontier for <span>AI</span>
+Research.”</span> <em>Artificial Intelligence</em> 280: 103216. <a
+href="https://doi.org/10.1016/j.artint.2019.103216">https://doi.org/10.1016/j.artint.2019.103216</a>.
+</div>
+<div id="ref-blake2026klondike" class="csl-entry" role="listitem">
+Blake, Charlie, and Ian P. Gent. 2026. <span>“The Winnability of
+<span>Klondike</span> Solitaire and Many Other Patience Games.”</span>
+<em>Journal of Artificial Intelligence Research</em> 85: 21. <a
+href="https://doi.org/10.1613/jair.1.17167">https://doi.org/10.1613/jair.1.17167</a>.
+</div>
+<div id="ref-bowling2015holdem" class="csl-entry" role="listitem">
+Bowling, Michael, Neil Burch, Michael Johanson, and Oskari Tammelin.
+2015. <span>“Heads-up Limit Hold’em Poker Is Solved.”</span>
+<em>Science</em> 347 (6218): 145–49. <a
+href="https://doi.org/10.1126/science.1259433">https://doi.org/10.1126/science.1259433</a>.
+</div>
+<div id="ref-bradley1952paired" class="csl-entry" role="listitem">
+Bradley, Ralph Allan, and Milton E. Terry. 1952. <span>“Rank Analysis of
+Incomplete Block Designs: <span>I</span>. The Method of Paired
+Comparisons.”</span> <em>Biometrika</em> 39 (3–4): 324–45. <a
+href="https://doi.org/10.1093/biomet/39.3-4.324">https://doi.org/10.1093/biomet/39.3-4.324</a>.
+</div>
+<div id="ref-brown2020rebel" class="csl-entry" role="listitem">
+Brown, Noam, Anton Bakhtin, Adam Lerer, and Qucheng Gong. 2020.
+<span>“Combining Deep Reinforcement Learning and Search for
+Imperfect-Information Games.”</span> <em>Advances in Neural Information
+Processing Systems</em> 33: 17057–69. <a
+href="https://proceedings.neurips.cc/paper_files/paper/2020/hash/c61f571dbd2fb949d3fe5ae1608dd48b-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2020/hash/c61f571dbd2fb949d3fe5ae1608dd48b-Abstract.html</a>.
+</div>
+<div id="ref-brown2018libratus" class="csl-entry" role="listitem">
+Brown, Noam, and Tuomas Sandholm. 2018. <span>“Superhuman
+<span>AI</span> for Heads-up No-Limit Poker: <span>Libratus</span> Beats
+Top Professionals.”</span> <em>Science</em> 359 (6374): 418–24. <a
+href="https://doi.org/10.1126/science.aao1733">https://doi.org/10.1126/science.aao1733</a>.
+</div>
+<div id="ref-burch2018aivat" class="csl-entry" role="listitem">
+Burch, Neil, Martin Schmid, Matej Moravčík, Dustin Morill, and Michael
+Bowling. 2018. <span>“<span>AIVAT</span>: A New Variance Reduction
+Technique for Agent Evaluation in Imperfect Information Games.”</span>
+<em>Proceedings of the AAAI Conference on Artificial Intelligence</em>
+32. <a
+href="https://doi.org/10.1609/aaai.v32i1.11481">https://doi.org/10.1609/aaai.v32i1.11481</a>.
+</div>
+<div id="ref-cappe2011onlineem" class="csl-entry" role="listitem">
+Cappé, Olivier. 2011. <span>“Online <span>EM</span> Algorithm for Hidden
+<span>Markov</span> Models.”</span> <em>Journal of Computational and
+Graphical Statistics</em> 20 (3): 728–49. <a
+href="https://doi.org/10.1198/jcgs.2011.09109">https://doi.org/10.1198/jcgs.2011.09109</a>.
+</div>
+<div id="ref-dacosta2020discrete" class="csl-entry" role="listitem">
+Da Costa, Lancelot, Thomas Parr, Noor Sajid, Sebastijan Veselic,
+Victorita Neacsu, and Karl Friston. 2020. <span>“Active Inference on
+Discrete State-Spaces: A Synthesis.”</span> <em>Journal of Mathematical
+Psychology</em> 99: 102447. <a
+href="https://doi.org/10.1016/j.jmp.2020.102447">https://doi.org/10.1016/j.jmp.2020.102447</a>.
+</div>
+<div id="ref-demekas2023ipd" class="csl-entry" role="listitem">
+Demekas, Daphne, Conor Heins, and Brennan Klein. 2023. <em>An Analytical
+Model of Active Inference in the Iterated Prisoner’s Dilemma</em>. <a
+href="https://arxiv.org/abs/2306.15494">https://arxiv.org/abs/2306.15494</a>.
+</div>
+<div id="ref-durstenfeld1964random" class="csl-entry" role="listitem">
+Durstenfeld, Richard. 1964. <span>“Algorithm 235: Random
+Permutation.”</span> <em>Communications of the ACM</em> 7 (7): 420. <a
+href="https://doi.org/10.1145/364520.364540">https://doi.org/10.1145/364520.364540</a>.
+</div>
+<div id="ref-efron1979bootstrap" class="csl-entry" role="listitem">
+Efron, Bradley. 1979. <span>“Bootstrap Methods: Another Look at the
+Jackknife.”</span> <em>The Annals of Statistics</em> 7 (1): 1–26. <a
+href="https://doi.org/10.1214/aos/1176344552">https://doi.org/10.1214/aos/1176344552</a>.
+</div>
+<div id="ref-foerster2019bad" class="csl-entry" role="listitem">
+Foerster, Jakob, Francis Song, Edward Hughes, et al. 2019.
+<span>“Bayesian Action Decoder for Deep Multi-Agent Reinforcement
+Learning.”</span> <em>Proceedings of the 36th International Conference
+on Machine Learning</em>, Proceedings of machine learning research, vol.
+97: 1942–51. <a
+href="https://proceedings.mlr.press/v97/foerster19a.html">https://proceedings.mlr.press/v97/foerster19a.html</a>.
+</div>
+<div id="ref-friedman2026gnn" class="csl-entry" role="listitem">
+Friedman, Daniel Ari. 2026. <em>Generalized Notation Notation
+<span>(GNN)</span></em>. Active Inference Institute. <a
+href="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.4.0">https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.4.0</a>.
+</div>
+<div id="ref-friston2021sophisticated" class="csl-entry"
+role="listitem">
+Friston, Karl, Lancelot Da Costa, Danijar Hafner, Casper Hesp, and
+Thomas Parr. 2021. <span>“Sophisticated Inference.”</span> <em>Neural
+Computation</em> 33 (3): 713–63. <a
+href="https://doi.org/10.1162/neco_a_01351">https://doi.org/10.1162/neco_a_01351</a>.
+</div>
+<div id="ref-friston2015epistemic" class="csl-entry" role="listitem">
+Friston, Karl, Francesco Rigoli, Dimitri Ognibene, Christoph Mathys,
+Thomas Fitzgerald, and Giovanni Pezzulo. 2015. <span>“Active Inference
+and Epistemic Value.”</span> <em>Cognitive Neuroscience</em> 6 (4):
+187–214. <a
+href="https://doi.org/10.1080/17588928.2015.1020053">https://doi.org/10.1080/17588928.2015.1020053</a>.
+</div>
+<div id="ref-gilpin2007lossless" class="csl-entry" role="listitem">
+Gilpin, Andrew, and Tuomas Sandholm. 2007. <span>“Lossless Abstraction
+of Imperfect Information Games.”</span> <em>Journal of the ACM</em> 54
+(5). <a
+href="https://doi.org/10.1145/1284320.1284324">https://doi.org/10.1145/1284320.1284324</a>.
+</div>
+<div id="ref-glasserman1992guidelines" class="csl-entry"
+role="listitem">
+Glasserman, Paul, and David D. Yao. 1992. <span>“Some Guidelines and
+Guarantees for Common Random Numbers.”</span> <em>Management
+Science</em> 38 (6): 884–908. <a
+href="https://doi.org/10.1287/mnsc.38.6.884">https://doi.org/10.1287/mnsc.38.6.884</a>.
+</div>
+<div id="ref-gmytrasiewicz2005interactive" class="csl-entry"
+role="listitem">
+Gmytrasiewicz, Piotr J., and Prashant Doshi. 2005. <span>“A Framework
+for Sequential Planning in Multi-Agent Settings.”</span> <em>Journal of
+Artificial Intelligence Research</em> 24: 49–79. <a
+href="https://doi.org/10.1613/jair.1579">https://doi.org/10.1613/jair.1579</a>.
+</div>
+<div id="ref-gneiting2007calibration" class="csl-entry" role="listitem">
+Gneiting, Tilmann, Fadoua Balabdaoui, and Adrian E. Raftery. 2007.
+<span>“Probabilistic Forecasts, Calibration and Sharpness.”</span>
+<em>Journal of the Royal Statistical Society Series B: Statistical
+Methodology</em> 69 (2): 243–68. <a
+href="https://doi.org/10.1111/j.1467-9868.2007.00587.x">https://doi.org/10.1111/j.1467-9868.2007.00587.x</a>.
+</div>
+<div id="ref-gneiting2007strictly" class="csl-entry" role="listitem">
+Gneiting, Tilmann, and Adrian E. Raftery. 2007. <span>“Strictly Proper
+Scoring Rules, Prediction, and Estimation.”</span> <em>Journal of the
+American Statistical Association</em> 102 (477): 359–78. <a
+href="https://doi.org/10.1198/016214506000001437">https://doi.org/10.1198/016214506000001437</a>.
+</div>
+<div id="ref-griffin1999theory" class="csl-entry" role="listitem">
+Griffin, Peter A. 1999. <em>The Theory of Blackjack: The Compleat Card
+Counter’s Guide to the Casino Game of 21</em>. 6th ed. Huntington Press.
+</div>
+<div id="ref-hansen2004dynamic" class="csl-entry" role="listitem">
+Hansen, Eric A., Daniel S. Bernstein, and Shlomo Zilberstein. 2004.
+<span>“Dynamic Programming for Partially Observable Stochastic
+Games.”</span> <em>Proceedings of the Nineteenth National Conference on
+Artificial Intelligence</em>, 709–15. <a
+href="https://cdn.aaai.org/AAAI/2004/AAAI04-112.pdf">https://cdn.aaai.org/AAAI/2004/AAAI04-112.pdf</a>.
+</div>
+<div id="ref-heinrich2016nfsp" class="csl-entry" role="listitem">
+Heinrich, Johannes, and David Silver. 2016. <em>Deep Reinforcement
+Learning from Self-Play in Imperfect-Information Games</em>. <a
+href="https://arxiv.org/abs/1603.01121">https://arxiv.org/abs/1603.01121</a>.
+</div>
+<div id="ref-heins2022pymdp" class="csl-entry" role="listitem">
+Heins, Conor, Beren Millidge, Daphne Demekas, et al. 2022. <span>“Pymdp:
+A Python Library for Active Inference in Discrete State Spaces.”</span>
+<em>Journal of Open Source Software</em> 7 (73): 4098. <a
+href="https://doi.org/10.21105/joss.04098">https://doi.org/10.21105/joss.04098</a>.
+</div>
+<div id="ref-henderson2018rl" class="csl-entry" role="listitem">
+Henderson, Peter, Riashat Islam, Philip Bachman, Joelle Pineau, Doina
+Precup, and David Meger. 2018. <span>“Deep Reinforcement Learning That
+Matters.”</span> <em>Proceedings of the AAAI Conference on Artificial
+Intelligence</em>. <a
+href="https://doi.org/10.1609/aaai.v32i1.11694">https://doi.org/10.1609/aaai.v32i1.11694</a>.
+</div>
+<div id="ref-holm1979sequentially" class="csl-entry" role="listitem">
+Holm, Sture. 1979. <span>“A Simple Sequentially Rejective Multiple Test
+Procedure.”</span> <em>Scandinavian Journal of Statistics</em> 6 (2):
+65–70. <a
+href="https://www.jstor.org/stable/4615733">https://www.jstor.org/stable/4615733</a>.
+</div>
+<div id="ref-howard1966information" class="csl-entry" role="listitem">
+Howard, Ronald A. 1966. <span>“Information Value Theory.”</span>
+<em>IEEE Transactions on Systems Science and Cybernetics</em> 2 (1):
+22–26. <a
+href="https://doi.org/10.1109/TSSC.1966.300074">https://doi.org/10.1109/TSSC.1966.300074</a>.
+</div>
+<div id="ref-hu2020otherplay" class="csl-entry" role="listitem">
+Hu, Hengyuan, Adam Lerer, Alex Peysakhovich, and Jakob Foerster. 2020.
+<span>“<span>‘<span>Other-Play</span>’</span> for Zero-Shot
+Coordination.”</span> <em>Proceedings of the 37th International
+Conference on Machine Learning</em>, Proceedings of machine learning
+research, vol. 119: 4399–410. <a
+href="https://proceedings.mlr.press/v119/hu20a.html">https://proceedings.mlr.press/v119/hu20a.html</a>.
+</div>
+<div id="ref-pymdp2026software" class="csl-entry" role="listitem">
+<span class="nocase">infer-actively</span>. 2026. <em><span
+class="nocase">pymdp</span> V1.0.5</em>. <a
+href="https://github.com/infer-actively/pymdp/releases/tag/v1.0.5">https://github.com/infer-actively/pymdp/releases/tag/v1.0.5</a>.
+</div>
+<div id="ref-johanson2011accelerating" class="csl-entry"
+role="listitem">
+Johanson, Michael, Kevin Waugh, Michael H. Bowling, and Martin
+Zinkevich. 2011. <span>“Accelerating Best Response Calculation in Large
+Extensive Games.”</span> <em>Proceedings of the Twenty-Second
+International Joint Conference on Artificial Intelligence</em>, 258–64.
+<a
+href="https://doi.org/10.5591/978-1-57735-516-8/IJCAI11-054">https://doi.org/10.5591/978-1-57735-516-8/IJCAI11-054</a>.
+</div>
+<div id="ref-kaelbling1998planning" class="csl-entry" role="listitem">
+Kaelbling, Leslie Pack, Michael L. Littman, and Anthony R. Cassandra.
+1998. <span>“Planning and Acting in Partially Observable Stochastic
+Domains.”</span> <em>Artificial Intelligence</em> 101 (1–2): 99–134. <a
+href="https://doi.org/10.1016/S0004-3702(98)00023-X">https://doi.org/10.1016/S0004-3702(98)00023-X</a>.
+</div>
+<div id="ref-kalibera2013benchmarking" class="csl-entry"
+role="listitem">
+Kalibera, Tomas, and Richard Jones. 2013. <span>“Rigorous Benchmarking
+in Reasonable Time.”</span> <em>Proceedings of the ACM SIGPLAN
+International Symposium on Memory Management</em>, 63–74. <a
+href="https://doi.org/10.1145/2464157.2464160">https://doi.org/10.1145/2464157.2464160</a>.
+</div>
+<div id="ref-koller1996sequence" class="csl-entry" role="listitem">
+Koller, Daphne, Nimrod Megiddo, and Bernhard von Stengel. 1996.
+<span>“Efficient Computation of Equilibria for Extensive Two-Person
+Games.”</span> <em>Games and Economic Behavior</em> 14 (2): 247–59. <a
+href="https://doi.org/10.1006/game.1996.0051">https://doi.org/10.1006/game.1996.0051</a>.
+</div>
+<div id="ref-kuhn1950poker" class="csl-entry" role="listitem">
+Kuhn, Harold W. 1950. <span>“A Simplified Two-Person Poker.”</span> In
+<em>Contributions to the Theory of Games, Volume i</em>, edited by
+Harold W. Kuhn and Albert W. Tucker. Princeton University Press. <a
+href="https://www.jstor.org/stable/j.ctt1b9rzq1.12">https://www.jstor.org/stable/j.ctt1b9rzq1.12</a>.
+</div>
+<div id="ref-kuhn1953extensive" class="csl-entry" role="listitem">
+Kuhn, Harold W. 1953. <span>“Extensive Games and the Problem of
+Information.”</span> In <em>Contributions to the Theory of Games, Volume
+II</em>, edited by Harold W. Kuhn and Albert W. Tucker. Princeton
+University Press. <a
+href="https://doi.org/10.1515/9781400881970-012">https://doi.org/10.1515/9781400881970-012</a>.
+</div>
+<div id="ref-lakens2013effect" class="csl-entry" role="listitem">
+Lakens, Daniël. 2013. <span>“Calculating and Reporting Effect Sizes to
+Facilitate Cumulative Science: A Practical Primer for t-Tests and
+ANOVAs.”</span> <em>Frontiers in Psychology</em> 4: 863. <a
+href="https://doi.org/10.3389/fpsyg.2013.00863">https://doi.org/10.3389/fpsyg.2013.00863</a>.
+</div>
+<div id="ref-lanctot2019openspiel" class="csl-entry" role="listitem">
+<span class="nocase">Lanctot, Marc, Edward Lockhart, Jean-Baptiste
+Lespiau, et al.</span> 2019. <em>OpenSpiel: A Framework for
+Reinforcement Learning in Games</em>. <a
+href="https://arxiv.org/abs/1908.09453">https://arxiv.org/abs/1908.09453</a>.
+</div>
+<div id="ref-lanctot2009montecarlo" class="csl-entry" role="listitem">
+Lanctot, Marc, Kevin Waugh, Martin Zinkevich, and Michael Bowling. 2009.
+<span>“<span>Monte Carlo</span> Sampling for Regret Minimization in
+Extensive Games.”</span> <em>Advances in Neural Information Processing
+Systems</em> 22. <a
+href="https://proceedings.neurips.cc/paper_files/paper/2009/hash/00411460f7c92d2124a67ea0f4cb5f85-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2009/hash/00411460f7c92d2124a67ea0f4cb5f85-Abstract.html</a>.
+</div>
+<div id="ref-lanctot2017unified" class="csl-entry" role="listitem">
+Lanctot, Marc, Vinicius Zambaldi, Audrunas Gruslys, et al. 2017.
+<span>“A Unified Game-Theoretic Approach to Multiagent Reinforcement
+Learning.”</span> <em>Advances in Neural Information Processing
+Systems</em> 30. <a
+href="https://papers.neurips.cc/paper_files/paper/2017/hash/3323fe11e9595c09af38fe67567a9394-Abstract.html">https://papers.neurips.cc/paper_files/paper/2017/hash/3323fe11e9595c09af38fe67567a9394-Abstract.html</a>.
+</div>
+<div id="ref-lemire2019interval" class="csl-entry" role="listitem">
+Lemire, Daniel. 2019. <span>“Fast Random Integer Generation in an
+Interval.”</span> <em>ACM Transactions on Modeling and Computer
+Simulation</em> 29 (1). <a
+href="https://doi.org/10.1145/3230636">https://doi.org/10.1145/3230636</a>.
+</div>
+<div id="ref-lindley1956information" class="csl-entry" role="listitem">
+Lindley, D. V. 1956. <span>“On a Measure of the Information Provided by
+an Experiment.”</span> <em>The Annals of Mathematical Statistics</em> 27
+(4): 986–1005. <a
+href="https://doi.org/10.1214/aoms/1177728069">https://doi.org/10.1214/aoms/1177728069</a>.
+</div>
+<div id="ref-mattelUno" class="csl-entry" role="listitem">
+Mattel. n.d. <em><span>UNO</span> Card Game Instructions</em>. <a
+href="https://service.mattel.com/instruction_sheets/B0001-Eng.pdf">https://service.mattel.com/instruction_sheets/B0001-Eng.pdf</a>.
+</div>
+<div id="ref-millidge2021whence" class="csl-entry" role="listitem">
+Millidge, Beren, Alexander Tschantz, and Christopher L. Buckley. 2021.
+<span>“Whence the Expected Free Energy?”</span> <em>Neural
+Computation</em> 33 (2): 447–82. <a
+href="https://doi.org/10.1162/neco_a_01354">https://doi.org/10.1162/neco_a_01354</a>.
+</div>
+<div id="ref-moravcik2017deepstack" class="csl-entry" role="listitem">
+Moravčík, Matej, Martin Schmid, Neil Burch, et al. 2017.
+<span>“<span>DeepStack</span>: Expert-Level Artificial Intelligence in
+Heads-up No-Limit Poker.”</span> <em>Science</em> 356 (6337): 508–13. <a
+href="https://doi.org/10.1126/science.aam6960">https://doi.org/10.1126/science.aam6960</a>.
+</div>
+<div id="ref-morris2019simulations" class="csl-entry" role="listitem">
+Morris, Tim P., Ian R. White, and Michael J. Crowther. 2019.
+<span>“Using Simulation Studies to Evaluate Statistical Methods.”</span>
+<em>Statistics in Medicine</em> 38 (11): 2074–102. <a
+href="https://doi.org/10.1002/sim.8086">https://doi.org/10.1002/sim.8086</a>.
+</div>
+<div id="ref-vonneumann1944theory" class="csl-entry" role="listitem">
+Neumann, John von, and Oskar Morgenstern. 1944. <em>Theory of Games and
+Economic Behavior</em>. Princeton University Press. <a
+href="https://press.princeton.edu/books/ebook/9781400829460/theory-of-games-and-economic-behavior-pdf">https://press.princeton.edu/books/ebook/9781400829460/theory-of-games-and-economic-behavior-pdf</a>.
+</div>
+<div id="ref-owen2007pigeonhole" class="csl-entry" role="listitem">
+Owen, Art B. 2007. <span>“The Pigeonhole Bootstrap.”</span> <em>The
+Annals of Applied Statistics</em> 1 (2): 386–411. <a
+href="https://doi.org/10.1214/07-AOAS122">https://doi.org/10.1214/07-AOAS122</a>.
+</div>
+<div id="ref-peng2011reproducible" class="csl-entry" role="listitem">
+Peng, Roger D. 2011. <span>“Reproducible Research in Computational
+Science.”</span> <em>Science</em> 334 (6060): 1226–27. <a
+href="https://doi.org/10.1126/science.1213847">https://doi.org/10.1126/science.1213847</a>.
+</div>
+<div id="ref-sandholm2010state" class="csl-entry" role="listitem">
+Sandholm, Tuomas. 2010. <span>“The State of Solving Large
+Incomplete-Information Games, and Application to Poker.”</span> <em>AI
+Magazine</em> 31 (4): 13–32. <a
+href="https://doi.org/10.1609/aimag.v31i4.2311">https://doi.org/10.1609/aimag.v31i4.2311</a>.
+</div>
+<div id="ref-schwartenbeck2019exploration" class="csl-entry"
+role="listitem">
+Schwartenbeck, Philipp, Johannes Passecker, Tobias U. Hauser, Thomas HB
+FitzGerald, Martin Kronbichler, and Karl J. Friston. 2019.
+<span>“Computational Mechanisms of Curiosity and Goal-Directed
+Exploration.”</span> <em>eLife</em> 8: e41703. <a
+href="https://doi.org/10.7554/eLife.41703">https://doi.org/10.7554/eLife.41703</a>.
+</div>
+<div id="ref-shannon1948mathematical" class="csl-entry" role="listitem">
+Shannon, Claude E. 1948. <span>“A Mathematical Theory of
+Communication.”</span> <em>Bell System Technical Journal</em> 27 (3):
+379–423. <a
+href="https://doi.org/10.1002/j.1538-7305.1948.tb01338.x">https://doi.org/10.1002/j.1538-7305.1948.tb01338.x</a>.
+</div>
+<div id="ref-smekal2023gnn" class="csl-entry" role="listitem">
+Smékal, Jakub, and Daniel Ari Friedman. 2023. <span>“Generalized
+Notation Notation for Active Inference Models.”</span> <em>Active
+Inference Journal</em>, ahead of print. <a
+href="https://doi.org/10.5281/zenodo.7803328">https://doi.org/10.5281/zenodo.7803328</a>.
+</div>
+<div id="ref-smith2022tutorial" class="csl-entry" role="listitem">
+Smith, Ryan, Karl J. Friston, and Christopher J. Whyte. 2022. <span>“A
+Step-by-Step Tutorial on Active Inference and Its Application to
+Empirical Data.”</span> <em>Journal of Mathematical Psychology</em> 107:
+102632. <a
+href="https://doi.org/10.1016/j.jmp.2021.102632">https://doi.org/10.1016/j.jmp.2021.102632</a>.
+</div>
+<div id="ref-southey2005bayes" class="csl-entry" role="listitem">
+Southey, Finnegan, Michael P. Bowling, Bryce Larson, et al. 2005.
+<span>“Bayes’ Bluff: Opponent Modelling in Poker.”</span>
+<em>Proceedings of the Twenty-First Conference on Uncertainty in
+Artificial Intelligence</em>, 550–58. <a
+href="https://arxiv.org/abs/1207.1411">https://arxiv.org/abs/1207.1411</a>.
+</div>
+<div id="ref-tammelin2014cfr" class="csl-entry" role="listitem">
+Tammelin, Oskari. 2014. <em>Solving Large Imperfect Information Games
+Using <span>CFR+</span></em>. <a
+href="https://arxiv.org/abs/1407.5042">https://arxiv.org/abs/1407.5042</a>.
+</div>
+<div id="ref-terry2021pettingzoo" class="csl-entry" role="listitem">
+Terry, J, Benjamin Black, Nathaniel Grammel, et al. 2021.
+<span>“<span>PettingZoo</span>: Gym for Multi-Agent Reinforcement
+Learning.”</span> <em>Advances in Neural Information Processing
+Systems</em> 34: 15032–43. <a
+href="https://proceedings.neurips.cc/paper/2021/hash/803f7c4c3ff61b71be53a0c803bfb57f-Abstract.html">https://proceedings.neurips.cc/paper/2021/hash/803f7c4c3ff61b71be53a0c803bfb57f-Abstract.html</a>.
+</div>
+<div id="ref-timbers2022approximate" class="csl-entry" role="listitem">
+Timbers, Finbarr, Nolan Bard, Edward Lockhart, et al. 2022.
+<span>“Approximate Exploitability: Learning a Best Response.”</span>
+<em>Proceedings of the Thirty-First International Joint Conference on
+Artificial Intelligence</em>, 3487–93. <a
+href="https://doi.org/10.24963/ijcai.2022/484">https://doi.org/10.24963/ijcai.2022/484</a>.
+</div>
+<div id="ref-wainwright2008variational" class="csl-entry"
+role="listitem">
+Wainwright, Martin J., and Michael I. Jordan. 2008. <span>“Graphical
+Models, Exponential Families, and Variational Inference.”</span>
+<em>Foundations and Trends in Machine Learning</em> 1 (1–2): 1–305. <a
+href="https://doi.org/10.1561/2200000001">https://doi.org/10.1561/2200000001</a>.
+</div>
+<div id="ref-waugh2009abstraction" class="csl-entry" role="listitem">
+Waugh, Kevin, Dave Schnizlein, Michael Bowling, and Duane Szafron. 2009.
+<span>“Abstraction Pathologies in Extensive Games.”</span>
+<em>Proceedings of the Eighth International Conference on Autonomous
+Agents and Multiagent Systems</em>, 781–88. <a
+href="https://bowlingmh.github.io/publications/b2hd-09aamas-abstraction.html">https://bowlingmh.github.io/publications/b2hd-09aamas-abstraction.html</a>.
+</div>
+<div id="ref-williams1992reinforce" class="csl-entry" role="listitem">
+Williams, Ronald J. 1992. <span>“Simple Statistical Gradient-Following
+Algorithms for Connectionist Reinforcement Learning.”</span> <em>Machine
+Learning</em> 8: 229–56. <a
+href="https://doi.org/10.1007/BF00992696">https://doi.org/10.1007/BF00992696</a>.
+</div>
+<div id="ref-zha2020rlcardijcai" class="csl-entry" role="listitem">
+Zha, Daochen, Kwei-Herng Lai, Songyi Huang, et al. 2020. <span>“RLCard:
+A Platform for Reinforcement Learning in Card Games.”</span>
+<em>Proceedings of the Twenty-Ninth International Joint Conference on
+Artificial Intelligence (IJCAI-20), Demos</em>, 5264–66. <a
+href="https://doi.org/10.24963/ijcai.2020/764">https://doi.org/10.24963/ijcai.2020/764</a>.
+</div>
+<div id="ref-zinkevich2007regret" class="csl-entry" role="listitem">
+Zinkevich, Martin, Michael Johanson, Michael Bowling, and Carmelo
+Piccione. 2007. <span>“Regret Minimization in Games with Incomplete
+Information.”</span> <em>Advances in Neural Information Processing
+Systems</em> 20. <a
+href="https://proceedings.neurips.cc/paper_files/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html</a>.
+</div>
+</div>
+</main>
+</body>
+</html>

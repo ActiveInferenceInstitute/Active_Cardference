@@ -1,0 +1,5 @@
+deck: leduc6
+attributes:
+  rank: {domain: [J, Q, K]}
+composition: explicit(J, J, Q, Q, K, K)
+multiplicity: 1

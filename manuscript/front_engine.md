@@ -1,0 +1,3 @@
+# What each seat can see and do
+
+![An illustrative Kuhn hand after the opening bet. The engine holds both private cards, the undealt stock, and the public betting state. Each seat's observation retains its own card and the public bet. Card backs mark withheld identities. The responding seat receives fold and call as legal actions. A human or agent proposes a move. The engine checks legality and appends the events emitted by the rule hook. Authorized replay reconstructs the state from the initial snapshot and the complete sequence of logged changes, including the private deals.](../output/figures/engine_atlas.png){#fig:engine-atlas}

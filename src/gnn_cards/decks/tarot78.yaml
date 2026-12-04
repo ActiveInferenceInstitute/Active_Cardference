@@ -1,0 +1,9 @@
+deck: tarot78
+attributes:
+  suit: {domain: [c, d, h, s, trump]}
+  rank: {domain: [I, II, III, IV, V, VI, VII, VIII, IX, X, XI, XII, XIII, XIV,
+                   XV, XVI, XVII, XVIII, XIX, XX, XXI, fool,
+                   A, 2, 3, 4, 5, 6, 7, 8, 9, 10, J, C, Q, K]}
+# 56 suited cards (cA..cK, dA..dK, hA..hK, sA..sK), then the 22 trumps (I..XXI, fool).
+composition: filter(product(suit, rank), suit in c..s and rank in A..K or suit = trump and rank in I..fool)
+multiplicity: 1

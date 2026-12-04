@@ -1,0 +1,362 @@
+{
+  "record": "rng-validation",
+  "spec": "handoff \u00a711.7 and \u00a711.10 (shuffle uniformity and RNG sanity, generalised from french52 to all nine committed decks)",
+  "owner": "core-engine lane",
+  "generated_by": "PYTHONPATH=src .venv/bin/python -m gnn_cards.core.rng_validation --seed 20261102 --samples 600 --null-trials 12",
+  "root_seed": 20261102,
+  "bit_generator": "PCG64DXSM",
+  "shuffle": "fisher_yates",
+  "samples": 600,
+  "z_alpha": 4.0,
+  "z_multiple": 5.0,
+  "statistic": {
+    "rule": "max over positions p of the Pearson statistic X2_p over (card type, position) counts against samples * m_t / n",
+    "per_position_rule": "X2_p ~ chi-square(n_types - 1) as samples grow: at one position the card is Multinomial(1, m / n), so the counts at that position over independent shuffles are Multinomial(samples, m / n)",
+    "threshold_rule": "Wilson-Hilferty chi-square quantile at df = n_types - 1, z = 5.0, Sidak-covering up to 108 positions at the single-test z = 4.0 level (108 * 2.9e-7 = 3.1e-5)",
+    "null_mean_rule": "sum over types with m_t > 0 of (n - m_t)**2 / (n - 1), the exact null mean of the summed diagnostic statistic: n * (n_types - 1) for singleton decks and smaller when copies repeat, because a type's copies share the positions of one shuffle",
+    "aggregate_rule": "summing the positions is recorded as a diagnostic only: its exact null mean is aggregate_null_mean but its tail is heavier than chi-square at that df, because the positions of one shuffle are dependent (see null_calibration's aggregate_max_ratio)"
+  },
+  "decks": {
+    "french52": {
+      "n_types": 52,
+      "n_instances": 52,
+      "max_copies": 1,
+      "samples": 600,
+      "seed": 114903130073853493759928733903757968082766459807839120701576137105688730184649,
+      "statistic": 86.92,
+      "position": 37,
+      "threshold": 118.822303,
+      "ratio": 0.731512,
+      "passed": true,
+      "aggregate": 2751.32,
+      "aggregate_null_mean": 2652.0,
+      "aggregate_critical": 2953.394796,
+      "counts_are_a_multiset": true
+    },
+    "joker54": {
+      "n_types": 54,
+      "n_instances": 54,
+      "max_copies": 1,
+      "samples": 600,
+      "seed": 77992978939179507946531670725589011811613734879281496652322454879785469924402,
+      "statistic": 88.32,
+      "position": 12,
+      "threshold": 121.778961,
+      "ratio": 0.725248,
+      "passed": true,
+      "aggregate": 2962.26,
+      "aggregate_null_mean": 2862.0,
+      "aggregate_critical": 3174.706037,
+      "counts_are_a_multiset": true
+    },
+    "piquet32": {
+      "n_types": 32,
+      "n_instances": 32,
+      "max_copies": 1,
+      "samples": 600,
+      "seed": 22360068189678582242245270487509519631881260390223540422274147491031518359315,
+      "statistic": 48.64,
+      "position": 15,
+      "threshold": 88.044765,
+      "ratio": 0.552446,
+      "passed": true,
+      "aggregate": 989.013333,
+      "aggregate_null_mean": 992.0,
+      "aggregate_critical": 1180.299269,
+      "counts_are_a_multiset": true
+    },
+    "euchre24": {
+      "n_types": 24,
+      "n_instances": 24,
+      "max_copies": 1,
+      "samples": 600,
+      "seed": 335564439678764244493323135554995629090557100959298908169399364527116807474,
+      "statistic": 35.84,
+      "position": 8,
+      "threshold": 74.835315,
+      "ratio": 0.478918,
+      "passed": true,
+      "aggregate": 499.52,
+      "aggregate_null_mean": 552.0,
+      "aggregate_critical": 695.080327,
+      "counts_are_a_multiset": true
+    },
+    "tarot78": {
+      "n_types": 78,
+      "n_instances": 78,
+      "max_copies": 1,
+      "samples": 600,
+      "seed": 11629297841963168987086912261540799826214260261357825513180598726500479671043,
+      "statistic": 116.3,
+      "position": 71,
+      "threshold": 156.136828,
+      "ratio": 0.74486,
+      "passed": true,
+      "aggregate": 5889.78,
+      "aggregate_null_mean": 6006.0,
+      "aggregate_critical": 6454.45078,
+      "counts_are_a_multiset": true
+    },
+    "uno108": {
+      "n_types": 54,
+      "n_instances": 108,
+      "max_copies": 4,
+      "samples": 600,
+      "seed": 82081317618848372441554575534554436218332837148997342010168586013520354744575,
+      "statistic": 88.005,
+      "position": 73,
+      "threshold": 121.778961,
+      "ratio": 0.722662,
+      "passed": true,
+      "aggregate": 5541.3,
+      "aggregate_null_mean": 5670.616822,
+      "aggregate_critical": 6106.652989,
+      "counts_are_a_multiset": true
+    },
+    "hanabi50": {
+      "n_types": 25,
+      "n_instances": 50,
+      "max_copies": 3,
+      "samples": 600,
+      "seed": 101035622108500629813161513036181057690659249780164778780500346250133189614895,
+      "statistic": 38.625,
+      "position": 22,
+      "threshold": 76.527236,
+      "ratio": 0.504722,
+      "passed": true,
+      "aggregate": 1090.25,
+      "aggregate_null_mean": 1175.714286,
+      "aggregate_critical": 1379.800732,
+      "counts_are_a_multiset": true
+    },
+    "kuhn3": {
+      "n_types": 3,
+      "n_instances": 3,
+      "max_copies": 1,
+      "samples": 600,
+      "seed": 23698648989148434247879576693181449296084210929837606499989256510458968631684,
+      "statistic": 0.76,
+      "position": 1,
+      "threshold": 33.379973,
+      "ratio": 0.022768,
+      "passed": true,
+      "aggregate": 1.92,
+      "aggregate_null_mean": 6.0,
+      "aggregate_critical": 31.215406,
+      "counts_are_a_multiset": true
+    },
+    "leduc6": {
+      "n_types": 3,
+      "n_instances": 6,
+      "max_copies": 2,
+      "samples": 600,
+      "seed": 54152858403169094474138626480509255616157323502755160286202920399953944892167,
+      "statistic": 4.12,
+      "position": 3,
+      "threshold": 33.379973,
+      "ratio": 0.123427,
+      "passed": true,
+      "aggregate": 11.62,
+      "aggregate_null_mean": 9.6,
+      "aggregate_critical": 38.257314,
+      "counts_are_a_multiset": true
+    }
+  },
+  "null_calibration": {
+    "trials": 12,
+    "samples_per_trial": 600,
+    "seed": 19537007036811153607497493103013718097270078534368739056099251774869273598047,
+    "exceedances": 0,
+    "max_ratio": 0.78982,
+    "max_statistic": 123.32,
+    "per_deck": {
+      "french52": {
+        "trials": 12,
+        "max_statistic": 81.2,
+        "mean_statistic": 76.563333,
+        "threshold": 118.822303,
+        "max_ratio": 0.683373,
+        "exceedances": 0,
+        "aggregate_mean": 2677.74,
+        "aggregate_null_mean": 2652.0,
+        "aggregate_critical": 2953.394796,
+        "aggregate_max_ratio": 0.931168
+      },
+      "joker54": {
+        "trials": 12,
+        "max_statistic": 90.48,
+        "mean_statistic": 77.37,
+        "threshold": 121.778961,
+        "max_ratio": 0.742985,
+        "exceedances": 0,
+        "aggregate_mean": 2848.98,
+        "aggregate_null_mean": 2862.0,
+        "aggregate_critical": 3174.706037,
+        "aggregate_max_ratio": 0.931324
+      },
+      "piquet32": {
+        "trials": 12,
+        "max_statistic": 56.32,
+        "mean_statistic": 48.044444,
+        "threshold": 88.044765,
+        "max_ratio": 0.639675,
+        "exceedances": 0,
+        "aggregate_mean": 983.911111,
+        "aggregate_null_mean": 992.0,
+        "aggregate_critical": 1180.299269,
+        "aggregate_max_ratio": 0.891887
+      },
+      "euchre24": {
+        "trials": 12,
+        "max_statistic": 52.24,
+        "mean_statistic": 40.926667,
+        "threshold": 74.835315,
+        "max_ratio": 0.698066,
+        "exceedances": 0,
+        "aggregate_mean": 555.266667,
+        "aggregate_null_mean": 552.0,
+        "aggregate_critical": 695.080327,
+        "aggregate_max_ratio": 0.889336
+      },
+      "tarot78": {
+        "trials": 12,
+        "max_statistic": 123.32,
+        "mean_statistic": 109.193333,
+        "threshold": 156.136828,
+        "max_ratio": 0.78982,
+        "exceedances": 0,
+        "aggregate_mean": 5978.96,
+        "aggregate_null_mean": 6006.0,
+        "aggregate_critical": 6454.45078,
+        "aggregate_max_ratio": 0.957631
+      },
+      "uno108": {
+        "trials": 12,
+        "max_statistic": 88.905,
+        "mean_statistic": 79.95375,
+        "threshold": 121.778961,
+        "max_ratio": 0.730052,
+        "exceedances": 0,
+        "aggregate_mean": 5727.7275,
+        "aggregate_null_mean": 5670.616822,
+        "aggregate_critical": 6106.652989,
+        "aggregate_max_ratio": 0.979386
+      },
+      "hanabi50": {
+        "trials": 12,
+        "max_statistic": 49.152778,
+        "mean_statistic": 40.861111,
+        "threshold": 76.527236,
+        "max_ratio": 0.642291,
+        "exceedances": 0,
+        "aggregate_mean": 1202.74537,
+        "aggregate_null_mean": 1175.714286,
+        "aggregate_critical": 1379.800732,
+        "aggregate_max_ratio": 0.915752
+      },
+      "kuhn3": {
+        "trials": 12,
+        "max_statistic": 7.72,
+        "mean_statistic": 3.03,
+        "threshold": 33.379973,
+        "max_ratio": 0.231276,
+        "exceedances": 0,
+        "aggregate_mean": 5.81,
+        "aggregate_null_mean": 6.0,
+        "aggregate_critical": 31.215406,
+        "aggregate_max_ratio": 0.479251
+      },
+      "leduc6": {
+        "trials": 12,
+        "max_statistic": 8.19,
+        "mean_statistic": 4.303333,
+        "threshold": 33.379973,
+        "max_ratio": 0.245357,
+        "exceedances": 0,
+        "aggregate_mean": 12.271667,
+        "aggregate_null_mean": 9.6,
+        "aggregate_critical": 38.257314,
+        "aggregate_max_ratio": 0.624456
+      }
+    }
+  },
+  "crn": {
+    "identical_keys": {
+      "stream_bytes": 32,
+      "digest": "sha256:6b87e8fb44d1d5e869930d327af9645a470188dcae742b9db6f967cad1875133",
+      "reproducible": true
+    },
+    "distinct_keys": {
+      "keys": 200,
+      "distinct_streams": 200,
+      "mean_bit_difference": 127.145729,
+      "expected_bit_difference": 128.0,
+      "tolerance": 2.26842,
+      "within_tolerance": true
+    },
+    "seat_independence": {
+      "deal_id": 0,
+      "deck": "french52",
+      "orders": {
+        "none": "sha256:0b2693cf402356ae2aa61d9c8550fa3666c8be7310fbd44cc851d982d53f85aa",
+        "0": "sha256:0b2693cf402356ae2aa61d9c8550fa3666c8be7310fbd44cc851d982d53f85aa",
+        "1": "sha256:0b2693cf402356ae2aa61d9c8550fa3666c8be7310fbd44cc851d982d53f85aa",
+        "0|1": "sha256:0b2693cf402356ae2aa61d9c8550fa3666c8be7310fbd44cc851d982d53f85aa",
+        "1|0": "sha256:0b2693cf402356ae2aa61d9c8550fa3666c8be7310fbd44cc851d982d53f85aa",
+        "5|0|3": "sha256:0b2693cf402356ae2aa61d9c8550fa3666c8be7310fbd44cc851d982d53f85aa",
+        "0|1|2|3|4|5": "sha256:0b2693cf402356ae2aa61d9c8550fa3666c8be7310fbd44cc851d982d53f85aa"
+      },
+      "distinct_orders": 1,
+      "independent_of_call_order": true,
+      "seat_streams_distinct": true
+    }
+  },
+  "references": [
+    "Fisher & Yates (1938), Statistical Tables for Biological, Agricultural and Medical Research (shuffle by repeated uniform transposition)",
+    "Knuth (1997), The Art of Computer Programming vol. 2, \u00a73.4.2 algorithm P",
+    "Lemire (2019), Fast random integer generation in an interval, ACM TOMACS 29(1)",
+    "Pearson (1900), On the criterion that a given system of deviations ... Philosophical Magazine 50, 157-175"
+  ],
+  "notes": [
+    "One shuffle per sample from the deck's own key-addressed stream; the seed of each deck entry is derived from the record's root seed, so no two measurements share a stream.",
+    "Copy counts enter the per-position reference through m / n and do not change the degrees of freedom; the summed statistic is the one that carries the finite population correction (n - m_t) / (n - 1) in its null mean, which is why it is recorded rather than tested.",
+    "The threshold is an analytic quantile with a Sidak correction, not a p-value; the null calibration measures the same statistic on independent trials so the threshold is checked rather than assumed.",
+    "Position marginals cannot see structure that leaves every marginal uniform; the exact permutation-level checks for small decks stay in tests/core/test_rng.py.",
+    "The sensitivity checks are the tripwire: a shuffle that stops moving cards, or moves only part of the deck, exceeds the threshold by orders of magnitude (tests/core/test_rng_validation.py asserts this)."
+  ],
+  "checks": {
+    "acceptance": [
+      {
+        "rule": "every deck's worst-position statistic < its threshold, ratio <= 0.85",
+        "observed": "worst 0.74486 (116.3 of 156.136828)",
+        "passed": true
+      },
+      {
+        "rule": "every deck's counts are a multiset of its declared multiplicity",
+        "observed": true,
+        "passed": true
+      },
+      {
+        "rule": "null calibration has no exceedance of the threshold",
+        "observed": "0 of 12 trials per deck",
+        "passed": true
+      },
+      {
+        "rule": "identical keys are byte-identical",
+        "observed": true,
+        "passed": true
+      },
+      {
+        "rule": "distinct keys decorrelate within the recorded tolerance",
+        "observed": 127.145729,
+        "passed": true
+      },
+      {
+        "rule": "one deal's deck stream is independent of the seat streams drawn",
+        "observed": 1,
+        "passed": true
+      }
+    ]
+  },
+  "digest": "sha256:dd0c0790d842e30eca85856f570461ddfef4d1ceb492c211f6b2ecf59e9c39fd"
+}

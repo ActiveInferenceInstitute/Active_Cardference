@@ -1,0 +1,71 @@
+name: ci
+
+# Manual only: merges are gated by the local checks in AGENTS.md, never by
+# GitHub Actions. Re-enable an automatic trigger only by a deliberate,
+# per-workflow decision. The workflow is a single job on one runner OS and one
+# Python leg with no coverage, benchmark, or full-golden gate; those profiles
+# are opt-in locally through ./run.sh (see docs/RUN_GUIDE.md).
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The job also runs lint, type-check, docs, and the fast suite; the exact name
+  # makes the GNN conformance visible in the check list and matches AGENTS.md.
+  # Keeping one job preserves the metered private-repository cost.
+  #
+  # Every gate step calls ./run.sh. The arm commands are defined once, in
+  # scripts/gate.py, so CI and a local run cannot drift apart.
+  test:
+    name: gnn conformance (pinned)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      # Require analytical and fixed-play pymdp/NumPy equivalence fixtures.
+      GATE_REQUIRE_PYMDP: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install uv
+        # v10.3.3; setup-uv publishes no floating v10 major tag, so @v10 is unresolvable
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+        with:
+          version: "0.13.7"
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      # One Python leg only: private-repo minutes are metered. 3.12 is the
+      # declared floor and the interpreter used for the pinned GNN runtime. The
+      # locked resolution was also verified locally on 3.13 and 3.14 with
+      # uv 0.13.6 on 2026-11-02:
+      #   for v in 3.12 3.13 3.14; do uv sync --locked --extra dev --python "$v"; done
+      # Add a leg only when a compatibility need justifies the metered cost.
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      # The locked environment includes the official upstream GNN wheel.
+      - name: Install the locked environment
+        run: uv sync --locked --extra dev --python 3.12
+
+      - name: Lint
+        run: ./run.sh lint
+
+      - name: Type-check
+        run: ./run.sh types
+
+      - name: Documentation links and index
+        run: ./run.sh docs
+
+      - name: Test (fast suite; slow/golden profiles are local opt-in)
+        run: ./run.sh test
+
+      # The upstream importer checks the pin, pointer, and all committed models.
+      # Cardference also verifies parser and inference equivalence for each.
+      - name: GNN conformance against the pinned parser
+        run: ./run.sh gnn

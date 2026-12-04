@@ -1,0 +1,6 @@
+deck: hanabi50
+attributes:
+  color: {domain: [red, yellow, green, blue, white]}
+  rank: {domain: [1, 2, 3, 4, 5]}
+composition: product(color, rank)
+multiplicity: [3, 2, 2, 2, 1, 3, 2, 2, 2, 1, 3, 2, 2, 2, 1, 3, 2, 2, 2, 1, 3, 2, 2, 2, 1]

@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>03_game_model.md.web</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <script data-template-mathjax-config>
+window.MathJax = window.MathJax || {};
+window.MathJax.loader = Object.assign({}, window.MathJax.loader, {paths: {mathjax: "assets/mathjax-4.0.0/mathjax"}});
+window.MathJax.chtml = Object.assign({}, window.MathJax.chtml, {
+  fontURL: new URL("assets/mathjax-4.0.0/newcm/chtml/woff2", document.baseURI).href,
+  dynamicPrefix: new URL("assets/mathjax-4.0.0/newcm/chtml/dynamic", document.baseURI).href
+});
+var templateMathOutput = window.MathJax.output || {};
+window.MathJax.output = Object.assign({}, templateMathOutput, {
+  displayOverflow: "linebreak",
+  linebreaks: Object.assign({}, templateMathOutput.linebreaks, {
+    inline: true,
+    width: "100%",
+    lineleading: 0.5
+  })
+});
+window.normalizeTemplateMathJaxAria = function () {
+  document.querySelectorAll("mjx-speech[aria-roledescription]").forEach(function (node) {
+    var roleDescription = node.getAttribute("aria-roledescription") || "";
+    if (/[-]/.test(roleDescription)) {
+      node.setAttribute("aria-roledescription", "mathematical expression");
+    }
+  });
+};
+window.MathJax.startup = Object.assign({}, window.MathJax.startup, {
+  ready: function () {
+    var measuredWidth = document.documentElement.clientWidth;
+    var reflowQueued = false;
+    window.MathJax.startup.defaultReady();
+    window.templateMathJaxReflowPromise = window.MathJax.startup.promise.then(
+      window.normalizeTemplateMathJaxAria
+    );
+    function reflowDisplayMath() {
+      if (reflowQueued || document.documentElement.clientWidth === measuredWidth) return;
+      reflowQueued = true;
+      window.templateMathJaxReflowPromise = window.templateMathJaxReflowPromise
+        .catch(function () { /* A later resize may retry a failed render. */ })
+        .then(async function () {
+          var width = document.documentElement.clientWidth;
+          try {
+            // MathJax 4 MathItem.STATE.METRICS = 110. The default RERENDER
+            // state retains old container metrics and cannot reflow on zoom.
+            await window.MathJax.startup.document.rerenderPromise(110);
+            window.normalizeTemplateMathJaxAria();
+            window.templateMathJaxReflowError = null;
+          } catch (error) {
+            window.templateMathJaxReflowError = String(error);
+            console.error("MathJax viewport reflow failed", error);
+            throw error;
+          } finally {
+            measuredWidth = width;
+            reflowQueued = false;
+          }
+        })
+        .then(reflowDisplayMath);
+      // Keep failure observable to callers without an unhandled rejection.
+      window.templateMathJaxReflowPromise.catch(function () {});
+    }
+    window.addEventListener("resize", reflowDisplayMath);
+    // Also cover a resize that happened during the initial asynchronous render.
+    window.templateMathJaxReflowPromise.then(reflowDisplayMath);
+  }
+});
+</script>
+<script defer=""
+  type="text/javascript" src="assets/mathjax-4.0.0/mathjax/tex-chtml.js" integrity="sha384-2BWc4dVaHADUocwKrUrK9u3iDwHxVMKXWEcoRmUkXYSFKhAsgVAYClu9ydNuo5Oz" crossorigin="anonymous"></script>
+
+<link data-template-favicon rel="icon" href="favicon.ico">
+
+<style>
+:root {
+  --brand-1: #5b6ee0;
+  --web-bg: #f8f8f8;
+  --web-surface: #ffffff;
+  --web-text: #2c3e50;
+  --web-border: #bdc3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --brand-1: #7e8ce8;
+    --web-bg: #0f1420;
+    --web-surface: #161c2b;
+    --web-text: #e6eaf2;
+    --web-border: #2a3447;
+  }
+}
+.theorem-box {
+  border-left: 4px solid var(--brand-1);
+  background: var(--web-surface);
+  padding: 0.6em 1em;
+  margin: 1.1em 0;
+  border-radius: 0 4px 4px 0;
+}
+.theorem-box.definition { border-left-style: dashed; }
+.theorem-box > p:first-child { margin-top: 0; }
+.theorem-box > p:last-child { margin-bottom: 0; }
+.figure-long-description {
+  border: 1px solid var(--web-border);
+  border-radius: 4px;
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+.figure-long-description > summary { cursor: pointer; font-weight: 700; }
+.figure-long-description > p { max-width: 80ch; overflow-wrap: anywhere; }
+.figure-exact-values { max-width: 80ch; overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; word-break: break-word; }
+pre {
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+pre code { overflow-wrap: inherit; white-space: inherit; word-break: inherit; }
+div.sourceCode { max-width: 100%; overflow: visible; }
+pre.sourceCode { background: #2c3e50; color: #ecf0f1; }
+pre.sourceCode code,
+pre.sourceCode code span { color: inherit; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+mjx-container[display="true"] { max-width: 100%; overflow: visible; }
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+.table-scroll:focus-visible {
+  outline: 3px solid var(--brand-1);
+  outline-offset: 3px;
+}
+.table-scroll > table { margin-block: 0; display: table; min-width: 100%; width: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+body {
+  font-family: 'Liberation Serif', 'Times New Roman', serif;
+  line-height: 1.6;
+  width: min(100%, 800px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f8f8f8;
+  color: #1a1a1a;
+  overflow-wrap: break-word;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+main,
+nav,
+section,
+article,
+figure,
+figcaption {
+  min-width: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.65rem 0.9rem;
+  transform: translateY(-120%);
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.skip-link:visited {
+  color: #ffffff;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  body {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+  }
+
+  figure img {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 800px) {
+  body {
+    width: 100%;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #2c3e50;
+  border-bottom: 2px solid #3498db;
+  padding-bottom: 5px;
+  overflow-wrap: anywhere;
+}
+
+code {
+  background-color: #ecf0f1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Liberation Mono', 'Courier New', monospace;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+pre {
+  background-color: #2c3e50;
+  color: #ecf0f1;
+  padding: 15px;
+  border-radius: 5px;
+  max-width: 100%;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+pre code {
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  overflow-wrap: inherit;
+  white-space: inherit;
+  word-break: inherit;
+}
+
+div.sourceCode {
+  max-width: 100%;
+  overflow: visible;
+}
+
+pre.sourceCode {
+  background: #2c3e50;
+  color: #ecf0f1;
+}
+
+pre.sourceCode code,
+pre.sourceCode code span {
+  color: inherit;
+}
+
+pre > code.sourceCode {
+  white-space: pre-wrap;
+}
+
+pre > code.sourceCode > span {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
+.table-scroll:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.table-scroll > table {
+  margin-block: 0;
+  display: table;
+  min-width: 100%;
+  width: 100%;
+}
+
+figure {
+  max-width: 100%;
+  margin: 1.5rem 0;
+}
+
+th, td {
+  border: 1px solid #bdc3c7;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #1f6f8b;
+  color: white;
+}
+
+/* Preserve a complete inline-code header within the table's scroll region. */
+th code {
+  color: inherit;
+  background-color: transparent;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #bdc3c7;
+  border-radius: 5px;
+  margin: 20px 0;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+a {
+  color: #b91c1c;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+
+a:visited {
+  color: #8f1d1d;
+}
+
+a:hover {
+  text-decoration-thickness: 0.14em;
+}
+
+a:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 3px;
+}
+
+.toc {
+  background-color: #ecf0f1;
+  padding: 20px;
+  border-radius: 5px;
+  margin-bottom: 30px;
+}
+
+.toc a,
+#TOC a {
+  color: #b91c1c;
+  display: inline-block;
+  min-height: 28px;
+  line-height: 1.5;
+  padding-block: 2px;
+}
+
+.toc li,
+#TOC li {
+  margin-block: 1px;
+}
+
+.math {
+  text-align: center;
+  margin: 20px 0;
+  font-size: 1.1em;
+}
+
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  padding-bottom: 0.25rem;
+}
+
+.figure {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid #3498db;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* A reading column keeps prose comfortable, but dense scientific figures need
+   a larger inspection surface.  The rendered image remains responsive and the
+   explicit link opens its source-resolution asset without changing the PDF. */
+.figure-full-size-link {
+  color: inherit;
+  display: block;
+  max-width: 100%;
+  text-align: center;
+}
+
+.figure-full-size-link img {
+  cursor: zoom-in;
+  margin-bottom: 0.45rem;
+}
+
+.figure-full-size-label {
+  color: #1f6f8b;
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.figure-full-size-link:focus-visible {
+  outline: 3px solid #1f6f8b;
+  outline-offset: 4px;
+}
+
+@media (min-width: 1000px) {
+  /* Wide figure links stay within the viewport but extend beyond the prose
+     column. Do not clip their labels at the narrower body boundary. */
+  body {
+    overflow-x: visible;
+  }
+
+  .figure-full-size-link {
+    left: 50%;
+    max-width: none;
+    position: relative;
+    transform: translateX(-50%);
+    width: min(1080px, calc(100vw - 3rem));
+  }
+}
+
+.figure-caption {
+  font-style: italic;
+  color: #4b5563;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.figure-long-description,
+.figure-exact-values {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+</style>
+<script data-template-source-font-loader src="assets/source-web-fonts.js"></script>
+<style id="cardference-link-colors">.figure-full-size-label {color: #b91c1c;}</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main id="main-content" tabindex="-1">
+<h1 data-number="6" id="sec:game-model"><span
+class="header-section-number">6</span> Extensive games, private cards,
+and seat information</h1>
+<h2 data-number="6.1"
+id="card-types-physical-instances-and-the-histories-that-place-them"><span
+class="header-section-number">6.1</span> Card types, physical instances,
+and the histories that place them</h2>
+<p>An extensive-form description separates the game history, the next
+actor, and the information available when that actor chooses. This is
+the distinction introduced by Kuhn and carried into modern
+game-simulation interfaces <span class="citation"
+data-cites="kuhn1953extensive lanctot2019openspiel">(<a href="index.html#ref-kuhn1953extensive" role="doc-biblioref">Kuhn 1953</a>; <a href="index.html#ref-lanctot2019openspiel" role="doc-biblioref"><span
+class="nocase">Lanctot et al.</span> 2019</a>)</span>. In Active
+Cardference, a history includes chance resolutions, card operations, and
+agent actions. A terminal history has a utility vector indexed by seat.
+A dealer may be implemented as an automatic rule, so the seated utility
+vector need not sum to zero. The game specifies when the episode ends
+and how it settles.</p>
+<div id="def:card-placement" class="definition"
+title="Deck and placement">
+<p><strong>Definition 1 (Deck and placement).</strong> Let <span
+class="math inline">\(\mathcal{T}\)</span> be the finite set of card
+types in a declared attribute schema. A type <span
+class="math inline">\(t\)</span> has multiplicity <span
+class="math inline">\(m_t\)</span>, giving a set of physical instances
+<span class="math inline">\(\mathcal{C}=\{(t,j):t\in\mathcal{T},\,1\le
+j\le m_t\}\)</span>. A placement assigns each placed instance to one
+zone and, where the rule requires it, to a position within the zone. A
+game state also carries counters and visibility grants. For a complete
+placement in zones <span class="math inline">\(\mathcal{Z}\)</span>, the
+instance sets <span class="math inline">\(C_z\)</span> satisfy</p>
+<p><span id="eq:card-conservation"><span class="math display">\[
+\bigsqcup_{z\in\mathcal{Z}} C_z=\mathcal{C}.
+\qquad{(1)}\]</span></span></p>
+</div>
+<p>A rank and suit identify a type in a standard deck. Two matching
+cards in a multi-deck shoe still have distinct instance identities. The
+implementation builds types from ordered attributes and integer
+multiplicities in <code>core/deck.py</code>. It keeps physical instance
+IDs separate from type IDs, including in decks whose multiplicities
+produce gaps in the instance IDs. <code>core/zones.py</code> checks that
+a placed instance belongs to the deck and occurs at most once. A
+declared starting state may be partial. When a complete placement is
+given, the primitive operations that move or reorder cards preserve
+eq. <a href="#eq:card-conservation">1</a>. A move removes its selected
+instances from its source and appends those same instances to its
+destination. A shuffle permutes the contents of its target zone.</p>
+<p>Let <span class="math inline">\(H\)</span> be a prefix-closed set of
+histories for a fixed deck, rule configuration, and episode horizon, and
+<span class="math inline">\(Z\subset H\)</span> its terminal histories.
+At <span class="math inline">\(h\in H\setminus Z\)</span> the rules
+specify a seat or an automatic transition. The engine represents the
+current world by <span class="math inline">\(s(h)\)</span>. Different
+histories can reach the same placement, for example when the same cards
+have been exposed in different orders. Retaining a transcript allows a
+policy to use those past observations. The engine’s step cap bounds
+execution and raises a separate error when exceeded. Settlement remains
+a game rule.</p>
+<div id="def:card-game-experiment" class="definition"
+title="Extensive game and replay state">
+<p><strong>Definition 2 (Extensive game and replay state).</strong> Fix
+a deck and declared rules. A game comprises the seats <span
+class="math inline">\(I\)</span>, the histories <span
+class="math inline">\(H\)</span> and terminal histories <span
+class="math inline">\(Z\)</span>, and an actor map <span
+class="math inline">\(\iota\)</span> on nonterminal histories. At a
+chance node, <span class="math inline">\(p_c(\cdot\mid h)\)</span> is a
+conditional distribution on its permitted successors. A deterministic
+rule step has a single successor. Each acting seat <span
+class="math inline">\(i\)</span> receives its information history <span
+class="math inline">\(q_i(h)\)</span> and the rule-defined legal
+actions. At <span class="math inline">\(z\in Z\)</span>, settlement
+assigns a payoff <span class="math inline">\(u_i(z)\)</span> to each
+seat. The implementation represents these histories through a current
+state <span class="math inline">\(s(h)\)</span> and a log of
+operations.</p>
+</div>
+<p>The chance law specifies how histories can occur. The recorded
+shuffle and deal events identify which chance realization occurred on
+one run. In Kuhn poker, changing the unused rank can leave an acting
+seat’s decision unchanged while changing which private rank wins at a
+call. The rule that computes the payoff still uses both private cards. A
+house-banked game can give the seated players an aggregate nonzero
+payoff because a bank outside the seat vector receives the other side of
+the transfer. The payoff convention belongs in the game declaration
+before policies are compared.</p>
+<h2 data-number="6.2"
+id="a-modular-catalog-joins-deck-recipes-to-the-games-that-consume-them"><span
+class="header-section-number">6.2</span> A modular catalog joins deck
+recipes to the games that consume them</h2>
+<p>The deck registry describes what can exist at the table. The game
+registry describes what those cards can do. A recipe can list cards
+explicitly, take a product of ordered attributes, filter candidate
+types, combine recipes, or repeat a deck into a shoe. Type multiplicity
+distinguishes repeated faces from distinct physical instances. Repeating
+a deck multiplies its instance count and preserves its type count. Each
+game declaration chooses a concrete recipe. Hearts and Klondike use the
+same French deck as the full-deck poker variants, with their own zone,
+transition, and scoring rules. A deck can also have a valid construction
+before any game consumes it.</p>
+<div id="def:catalog-binding" class="definition"
+title="Deck-to-game binding">
+<p><strong>Definition 3 (Deck-to-game binding).</strong> Let <span
+class="math inline">\(\mathcal{D}\)</span> denote the catalog of
+resolved recipes and <span class="math inline">\(\mathcal{G}\)</span>
+the catalog of game declarations. The binding <span
+class="math inline">\(d:\mathcal{G}\to\mathcal{D}\)</span> assigns each
+game its declared recipe. The inverse image <span
+class="math inline">\(d^{-1}(D)\)</span> is the collection of game
+declarations that consume recipe <span class="math inline">\(D\)</span>.
+For each declaration <span class="math inline">\(g\)</span>, let <span
+class="math inline">\(S_g\)</span> be the set of player counts for which
+the loader can resolve its hooks under the shipped variant. An
+executable game configuration specifies both <span
+class="math inline">\(g\)</span> and a count in <span
+class="math inline">\(S_g\)</span>. Recipe validity and model
+availability are separate properties.</p>
+</div>
+<p><a href="#def:catalog-binding">Definition 3</a> separates the
+relation from the rules that execute a game. The catalog in fig. <a
+href="#fig:deck-game-map">4</a> includes packaged recipes and inline
+expressions referenced by games. Blackjack and Baccarat choose different
+repetitions of the French deck, and the Piquet and Euchre recipes filter
+it without an associated game module. Kuhn and Leduc enumerate smaller
+stocks with distinct multiplicities. Hanabi takes a color–rank product
+with nonuniform multiplicities. UNO filters a color–value product to
+include colored action cards and the separate wild types. The recipe
+provides stock composition. The selected game defines which cards are
+visible, which moves they permit, and how they affect payoff.</p>
+<figure id="fig:deck-game-map">
+<a class="figure-full-size-link" href="../figures/deck_game_map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Deck recipes and their game bindings."><img src="../figures/deck_game_map.png"
+alt="The deck catalog includes packaged recipes and the inline repeat recipes used for Blackjack and Baccarat. Rows report each composition operation, named parent recipe, distinct card types, physical cards, and the identifiers of consuming games." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Deck recipes and their game
+bindings. The catalog groups packaged and inline recipes named in game
+declarations above the other packaged decks. Each row identifies the
+composition operation and any named inputs, resolved counts of distinct
+card types and physical instances, and the consuming game identifiers.
+Repeated decks preserve the type count and increase the number of
+instances.</figcaption>
+</figure>
+<p>The game view in fig. <a href="#fig:game-capabilities">5</a>
+separates supported seat counts and executable rules from shipped GNN
+documents and the scope of the committed evidence. Hanabi and UNO have
+declared seat ranges, while Hearts uses a fixed competitive table and
+Klondike a solo configuration. These counts describe the implemented
+variants. A broader rule set can change the state space or legal
+decisions even when it uses the same deck.</p>
+<figure id="fig:game-capabilities">
+<a class="figure-full-size-link" href="../figures/game_capabilities.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Engine support, GNN play declarations, and validation coverage by registered game."><img src="../figures/game_capabilities.png"
+alt="For each registered game the table gives supported seats and engine status. A circle marks a shipped GNN play model and a diamond a committed game-specific classical record. The audit column counts focal decisions from the fixed trajectories recorded for that game. Dashes mark absent records." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 5: Engine support, GNN play
+declarations, and validation coverage by registered game. Rows give
+supported seat counts and engine status. Circles mark shipped GNN play
+models and diamonds mark game-specific classical records. The audit
+column counts focal decisions from the fixed trajectories across the
+recorded seat configurations for each game. Shared hand-ranking and
+shuffle checks are documented in the results.</figcaption>
+</figure>
+<h2 data-number="6.3"
+id="information-sets-define-what-a-legal-decision-can-depend-on"><span
+class="header-section-number">6.3</span> Information sets define what a
+legal decision can depend on</h2>
+<p>For seat <span class="math inline">\(i\)</span>, let <span
+class="math inline">\(q_i(h)\)</span> contain its rule-permitted
+observations and own actions along <span
+class="math inline">\(h\)</span>, including the current observation. Two
+histories at which <span class="math inline">\(i\)</span> acts belong to
+the same information set if their <span
+class="math inline">\(q_i\)</span> agree. In particular, histories with
+the same permitted record must offer the same actions. Let <span
+class="math inline">\(\mathcal{A}_i(h)\)</span> be an ordered action
+vocabulary at a decision and <span
+class="math inline">\(m_{i,j}(h)\)</span> the validity flag for its
+<span class="math inline">\(j\)</span>-th entry. A hook can list only
+available actions or return a vocabulary and an explicit mask. The
+admissible support in either case is</p>
+<p><span id="eq:game-masked-actions"><span class="math display">\[
+\mathcal{L}_i(h)
+  =\{a_{i,j}(h)\in\mathcal{A}_i(h):m_{i,j}(h)=1\},
+\qquad
+\sum_{a\in\mathcal{L}_i(h)}\pi_i(a\mid q_i(h))=1 .
+\qquad{(2)}\]</span></span></p>
+<div id="rem:legality-channel" class="remark"
+title="Legality as an observation channel">
+<p><strong>Remark 1 (Legality as an observation channel).</strong> When
+two histories share a permitted record, any difference in the action
+names, ordering, or validity flags presented to a policy can distinguish
+them. Rule authors must therefore check the full decision input,
+including the action mask, under substitutions of hidden cards. Action
+membership checks enforce the chosen move at a node. Information-set
+consistency requires comparison across nodes.</p>
+</div>
+<p>For example, before Leduc’s board is revealed, keep the acting seat’s
+private card and the public betting path fixed. A swap between the
+opponent’s private card and an unseen stock card can alter the showdown
+comparison while preserving the acting seat’s view and its available
+bets. The two histories can still have different posterior weights under
+a model of the opponent. The posterior comes from that model and the
+public decisions, rather than from exposing the opponent’s card through
+the interface.</p>
+<div id="ex:kuhn-seat-information" class="example"
+title="The same queen and the same bet">
+<p><strong>Example 1 (The same queen and the same bet).</strong> <span
+id="kuhn-hidden-card-exchange"></span>In fig. <a href="index.html#fig:engine-atlas">1</a>, hold the responder’s queen and the
+opening bet fixed. Exchange the opener’s king with the stock’s jack. The
+complete engine states differ, and a call settles differently in the two
+histories. The responder still sees a queen, the same public bet, and
+the same ordered options <code>fold</code> and <code>call</code>. A
+strategy conditioned on that information history therefore assigns the
+same action probabilities at both nodes. It can still give the two
+hidden histories different posterior weights. The likelihood of the
+public bet supplies that weighting under a specified opponent strategy
+eq. <a href="index.html#eq:aif-kuhn-posterior">25</a>.</p>
+</div>
+<p>An information abstraction can deliberately merge distinctions that a
+legal strategy would otherwise have available, such as two different
+private ranks with the same decision cue. Each abstraction therefore
+needs its own description of what it preserves. Game-tree abstractions
+for equilibrium calculation can change what strategies and responses are
+representable. Cardference keeps the game rules and the seat interface
+intact while a play model compresses the inputs to its own decision
+problem. Two distinct legal moves can also map to the same control and
+have their tie resolved by the engine order <span class="citation"
+data-cites="sandholm2010state waugh2009abstraction">(<a href="index.html#ref-sandholm2010state" role="doc-biblioref">Sandholm 2010</a>; <a href="index.html#ref-waugh2009abstraction" role="doc-biblioref">Waugh et al.
+2009</a>)</span>.</p>
+<p>An information set constrains a strategy in the game. An agent’s
+belief assigns probabilities to the hidden states it represents and is
+updated from the information the seat receives. In a single-agent
+partially observable Markov decision process, the exact belief over the
+specified Markov state summarizes the action–observation history for
+planning. In a partially observable stochastic game, each player has a
+separate information stream and chooses its own actions. To model the
+game from one seat, one can fix the other policies and include any
+internal state those policies need in the transition model.
+Cardference’s play profiles use coarser categories, so histories that
+have the same encoded cue can still imply different forecasts under the
+game’s actual rules <span class="citation"
+data-cites="kaelbling1998planning hansen2004dynamic">(<a href="index.html#ref-kaelbling1998planning" role="doc-biblioref">Kaelbling et al.
+1998</a>; <a href="index.html#ref-hansen2004dynamic" role="doc-biblioref">Hansen
+et al. 2004</a>)</span>.</p>
+<h2 data-number="6.4"
+id="exact-sampling-distributions-after-visible-cards-are-removed"><span
+class="header-section-number">6.4</span> Exact sampling distributions
+after visible cards are removed</h2>
+<p>Use <span class="math inline">\(c_t\)</span> for the residual
+multiplicity of type <span class="math inline">\(t\)</span> after
+conditioning on known removals and <span class="math inline">\(N=\sum_t
+c_t\)</span>. Assume that the residual physical cards are exchangeable
+in their remaining positions. A uniformly shuffled deck with observed
+identities at fixed dealt positions has this property. Conditioning on
+strategically selected disclosures or observed opponent actions can
+reweight the hidden allocations. An agent incorporating such evidence
+must apply its own likelihood model.</p>
+<div id="prop:residual-deal" class="proposition"
+title="Residual deal law">
+<p><strong>Proposition 1 (Residual deal law).</strong> Let <span
+class="math inline">\(w\)</span> be an ordered word of <span
+class="math inline">\(k\le N\)</span> residual draws with <span
+class="math inline">\(n_t\)</span> occurrences of type <span
+class="math inline">\(t\)</span>. Let <span
+class="math inline">\((c)_r\)</span> denote a falling factorial, with
+<span class="math inline">\((c)_0=1\)</span>. Under exchangeability, the
+word probability and the probability of its unordered count vector are
+respectively</p>
+<p><span id="eq:ordered-deal"><span class="math display">\[
+\Pr(W=w\mid c)=\frac{\prod_t(c_t)_{n_t}}{(N)_k},
+\qquad{(3)}\]</span></span></p>
+<p><span id="eq:unordered-deal"><span class="math display">\[
+\Pr((n_t)_t\mid c)=
+\frac{\prod_t\binom{c_t}{n_t}}{\binom{N}{k}}.
+\qquad{(4)}\]</span></span></p>
+</div>
+<p><strong>Proof.</strong> Every ordered tuple of <span
+class="math inline">\(k\)</span> distinct residual instances is equally
+likely. There are <span class="math inline">\((N)_k\)</span> such
+tuples. The labeled positions occupied by type <span
+class="math inline">\(t\)</span> can be filled in <span
+class="math inline">\((c_t)_{n_t}\)</span> ways. Multiplying across
+types proves the ordered law. The count vector permits <span
+class="math inline">\(k!/\prod_t n_t!\)</span> orderings of the word,
+giving the second expression.</p>
+<p>For distinct types <span class="math inline">\(x,y\)</span>, the
+ordered prefix <span class="math inline">\(xy\)</span> has weight <span
+class="math inline">\(c_xc_y/(N(N-1))\)</span>. The prefix <span
+class="math inline">\(xx\)</span> has weight <span
+class="math inline">\(c_x(c_x-1)/(N(N-1))\)</span>, because its second
+physical card must come from the reduced stock. This distinction is lost
+if draws are modeled as repeated independent samples from the opening
+type proportions. The ordered law supports action-dependent consumption
+of a stock. The unordered law supports tasks such as showdown equity
+when order leaves the hand score unchanged.</p>
+<h2 data-number="6.5"
+id="showdown-equity-conditional-on-fixed-holdings-and-a-known-board"><span
+class="header-section-number">6.5</span> Showdown equity conditional on
+fixed holdings and a known board</h2>
+<p>The Hold’em evaluator provides a finite enumeration example. Fix
+distinct hole cards <span class="math inline">\(h_A,h_B\)</span> and a
+known board <span class="math inline">\(b\)</span>. Let <span
+class="math inline">\(\mathcal{B}\)</span> be all unordered completions
+of <span class="math inline">\(b\)</span> from the remaining cards. The
+hand key <span class="math inline">\(K_i(v)\)</span> for completion
+<span class="math inline">\(v\)</span> is the lexicographic maximum of
+the five-card keys from <span class="math inline">\(h_i\cup b\cup
+v\)</span>. With a uniform residual deck and equal pot division on a
+tie, the expected share for hand <span class="math inline">\(A\)</span>
+is</p>
+<p><span id="eq:fixed-holdem-equity"><span class="math display">\[
+\operatorname{Eq}(A\mid h_A,h_B,b)=
+\frac{\sum_{v\in\mathcal{B}}\left[
+\mathbf{1}_{K_A(v)&gt;K_B(v)}
++\tfrac{1}{2}\mathbf{1}_{K_A(v)=K_B(v)}
+\right]}{|\mathcal{B}|}.
+\qquad{(5)}\]</span></span></p>
+<p><code>eval/equity.py</code> visits each completion once and returns
+integer win, tie, and loss counts alongside a floating-point equity
+derived from those counts. If the completed board already supplies the
+same best hand to both seats, the only completion is empty and the
+indicator expression awards half the pot. A comparison against an
+opponent range would require weighting over opponent hands as well as
+legal board completions. Play against a betting policy would further
+require a model of its decisions and pot contributions.</p>
+<hr />
+</main>
+</body>
+</html>
