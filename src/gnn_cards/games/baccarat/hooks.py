@@ -339,9 +339,12 @@ class BaccaratHooks:
                 return self._draw(state, PLAYER_HAND)
             if banker_total <= baccarat_rules.BANKER_DRAWS_THROUGH:
                 return self._draw(state, BANKER_HAND)
-        elif dealt == 5 and len(self._hand(state, PLAYER_HAND)) == 3:
-            if baccarat_rules.banker_draws(banker_total, self._third_value(state)):
-                return self._draw(state, BANKER_HAND)
+        elif (
+            dealt == 5
+            and len(self._hand(state, PLAYER_HAND)) == 3
+            and baccarat_rules.banker_draws(banker_total, self._third_value(state))
+        ):
+            return self._draw(state, BANKER_HAND)
         return self._resolve(state)
 
     # -- settlement and observations ---------------------------------------
