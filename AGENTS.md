@@ -88,8 +88,8 @@ modules, or when this table omits a package or top-level module.
 conformance tools.
 
 - repository: `ActiveInferenceInstitute/Generalized_Notation_Notation`
-- tag: `v5.4.0`
-- commit: `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`
+- tag: `v6.0.0`
+- commit: `574a43ed25670d52e1e6c0a8418ab25cb2f47041`
 - parser file digests are recorded in the pin
 
 The pinned revision's `gnn.importers` owns the pin schema. The `gnn` arm
@@ -102,7 +102,7 @@ at the pinned commit.
 
 ```bash
 gnn_path=README.md
-git -C ../Generalized_Notation_Notation show "e2bba8ae2bb5c656558a59cfa5927229f3f4e436:$gnn_path"
+git -C ../Generalized_Notation_Notation show "574a43ed25670d52e1e6c0a8418ab25cb2f47041:$gnn_path"
 ```
 
 Read a historical Cardference model from its Cardference commit. Ordinary

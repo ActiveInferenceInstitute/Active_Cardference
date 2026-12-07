@@ -5,12 +5,12 @@
 | Component | Terms and use |
 |---|---|
 | Cardference code, documentation, and authored GNN models | [MIT](../LICENSE) |
-| GNN tooling, version 5.4.0 | Apache-2.0, as recorded in the [pinned upstream license inventory][gnn-reuse]. The runtime uses the wheel URL and SHA-256 in [the package metadata](../pyproject.toml). |
+| GNN tooling, version 6.0.0 | Apache-2.0, as recorded in the [pinned upstream license inventory][gnn-reuse]. The runtime uses the wheel URL and SHA-256 in [the package metadata](../pyproject.toml). |
 | Upstream GNN specification and prose documentation | CC-BY-4.0 by default. [The upstream inventory][gnn-reuse] lists file-specific exceptions and the [upstream notice][gnn-notice] records third-party attributions. Cardference authors its own models in the GNN notation. |
 | NumPy | BSD-3-Clause runtime dependency |
 
-[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/REUSE.toml
-[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/e2bba8ae2bb5c656558a59cfa5927229f3f4e436/NOTICE
+[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/REUSE.toml
+[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/NOTICE
 
 ## Offline reader assets
 
