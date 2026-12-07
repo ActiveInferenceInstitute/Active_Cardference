@@ -37,25 +37,28 @@ in [`AGENTS.md`](AGENTS.md).
 
 ## Owner decisions
 
-- [ ] **Publication / DOI step.** The manuscript configuration is DOI-ready for a
-  planned Zenodo publication. The citation and deposit metadata describe the
-  0.2.0 review artifacts. Decide when to mint the DOI and cross-signpost it with
-  the repository. Owner: Institute publication lane.
-- [ ] **CI matrix stays one leg.** Private-repository CI minutes are metered; the
-  workflow (job key `test`, display name `gnn conformance (pinned)`) runs Python
-  3.12 only (the declared floor and the pinned GNN runtime). Add a leg only if a
-  compatibility need justifies the cost. The workflow calls `./run.sh` arms;
+- [ ] **CI matrix stays one leg.** The manual-only workflow (job key `test`,
+  display name `gnn conformance (pinned)`) runs Python 3.12 only (the declared
+  floor and the pinned GNN runtime); merges are gated by the local arms (see
+  the merge gate in [`AGENTS.md`](AGENTS.md)). Add a leg only if a
+  compatibility need justifies it. The workflow calls `./run.sh` arms;
   `docs/gate-metrics.md` records what each arm cost on the host it ran on.
 - [ ] **Hosted CI is not currently an evidence source.** Runs fail before their
   first step: the 2026-11-11 dispatch on `agent/review-improvements-20261110` is
   `startup_failure` (run `42937004251`), and the last success is 2026-11-05 (run
   `41952401303`), so no merge since then can cite a hosted run and the local
-  arms are the only evidence. Blocked outside this repository: organisation
-  GitHub Actions billing. Owner: Institute organisation administrators.
+  arms are the only evidence. Those failures date from when the repository was
+  private and its minutes were billed to the organisation; re-check with one
+  manual dispatch now that it is public. Owner: Institute organisation
+  administrators.
 - [ ] **Heavy profiles are opt-in locally.** Full golden validation, benchmarks,
   and coverage profiles are not run on every PR; run them once per change set.
 
 ## Done
+
+- [x] ✓ **Publication / DOI step.** Preprint v1 is published on Zenodo,
+  [doi:10.5281/zenodo.24837982](https://doi.org/10.5281/zenodo.24837982)
+  (2026-12-03), and linked from the [README](README.md#manuscript).
 
 - [x] ✓ **Verify and package the learning study.** The run at `cee4b482`
   supplies the packaged receipt used by the manuscript and dashboard. The
