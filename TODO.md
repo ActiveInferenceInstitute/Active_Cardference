@@ -43,13 +43,14 @@ in [`AGENTS.md`](AGENTS.md).
   the merge gate in [`AGENTS.md`](AGENTS.md)). Add a leg only if a
   compatibility need justifies it. The workflow calls `./run.sh` arms;
   `docs/gate-metrics.md` records what each arm cost on the host it ran on.
-- [ ] **Hosted CI is not currently an evidence source.** Runs fail before their
-  first step: the 2026-11-11 dispatch on `agent/review-improvements-20261110` is
-  `startup_failure` (run `42937004251`), and the last success is 2026-11-05 (run
-  `41952401303`), so no merge since then can cite a hosted run and the local
-  arms are the only evidence. Those failures date from when the repository was
-  private and its minutes were billed to the organisation; re-check with one
-  manual dispatch now that it is public. Owner: Institute organisation
+- [ ] **Hosted CI is not currently an evidence source.** Hosted GitHub Actions
+  is currently unavailable for the Institute organisation (an account billing
+  lock): runs fail before their first step, for example the 2026-11-11 dispatch
+  on `agent/review-improvements-20261110` is `startup_failure` (run
+  `42937004251`), and the last success is 2026-11-05 (run `41952401303`). The
+  workflows are kept; until hosted runs work again, the evidence for a merge is
+  a local `./run.sh all`. Re-check with one manual dispatch once the
+  organisation's Actions access is restored. Owner: Institute organisation
   administrators.
 - [ ] **Heavy profiles are opt-in locally.** Full golden validation, benchmarks,
   and coverage profiles are not run on every PR; run them once per change set.
