@@ -9,16 +9,12 @@ updates:
 
     cooldown:
       default-days: 7
-  - package-ecosystem: pip
+  # uv updates pyproject.toml and uv.lock together; a pip entry would edit
+  # pyproject.toml alone and leave the lock that `uv sync --locked` reads stale.
+  - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
-    cooldown:
-      default-days: 7
-  - package-ecosystem: "uv"
-    directory: "/"
-    schedule:
-      interval: "weekly"
     cooldown:
       default-days: 7
