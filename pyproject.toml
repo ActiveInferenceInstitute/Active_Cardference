@@ -31,7 +31,7 @@ classifiers = [
 ]
 dependencies = [
   "numpy>=2.1",
-  "generalized-notation-notation @ https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e0ea668cb11c2d941675c24f2c91a91368258901/generalized_notation_notation-5.4.0-py3-none-any.whl#sha256=f2b076e97f463beba24a90fffdc74c2b48743667e0c28aacee69400e2be1f88b",
+  "generalized-notation-notation @ https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/generalized_notation_notation-6.0.0-py3-none-any.whl#sha256=54dd67a4fe648f6d706c8e269aba1119e096eee34c0740c00c3d81eab87e31c8",
 ]
 
 [project.optional-dependencies]
