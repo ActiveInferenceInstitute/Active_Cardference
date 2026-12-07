@@ -7,18 +7,18 @@ One run of every arm on the host below, recorded by
 repository's docs come from this file; regenerate it instead of typing a
 count or a duration into prose.
 
-- Environment: Linux aarch64 / Python 3.14.2 / uv 0.13.7 (aarch64-unknown-linux-musl)
-- Commit: `673ea82`
-- Measured: 2026-12-04
+- Environment: Linux x86_64 / Python 3.12.16 / uv 0.13.7 (x86_64-unknown-linux-gnu)
+- Commit: `6a8b520`
+- Measured: 2026-12-07
 
 | Arm | Wall time (s) | Result | Tests | Skipped |
 | --- | --- | --- | --- | --- |
-| `lint` | 0.10 | pass | — | — |
-| `types` | 7.32 | pass | — | — |
-| `docs` | 0.08 | pass | — | — |
-| `test` | 171.80 | pass | 1106 | 0 |
-| `gnn` | 19.25 | pass | 16 | 0 |
-| `test-full` | 627.65 | pass | 1140 | 0 |
+| `lint` | 0.24 | pass | — | — |
+| `types` | 41.20 | pass | — | — |
+| `docs` | 0.41 | pass | — | — |
+| `test` | 621.45 | pass | 1106 | 0 |
+| `gnn` | 47.59 | pass | 16 | 0 |
+| `test-full` | 2498.03 | pass | 1140 | 0 |
 
 `tests` and `skipped` are the junit totals of the pytest arms; the static
 arms are not counted. Wall times are one run each on the host above, with
