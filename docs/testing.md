@@ -47,7 +47,8 @@ sets `GATE_REQUIRE_PYMDP=1`; there, a skip is a failure.
 
 `./run.sh gnn` reads [`../specs/gnn-pin.json`](../specs/gnn-pin.json) (schema
 `gnn-importer-pin/v1`) and uses the locked interpreter by default. It runs
-`gnn.importers check` for the pin, pointer, and committed specifications, runs
+`gnn.importers check` for the pin, pointer, committed specifications, and
+`--typecheck`, runs
 the `gnn_runtime` tests with skips rejected, and validates each document against
 that parser. The validator exits `0` on pass,
 `1` on a conformance failure, and `2` when the pinned runtime or checkout is

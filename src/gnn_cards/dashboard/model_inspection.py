@@ -62,20 +62,20 @@ class _Document:
 _DOCUMENTS: Final = {
     "kuhn_aif_p1": _Document(
         "specs/kuhn_aif_p1.gnn.md",
-        "4a820869d3a51977b0efc6725a2ccc68ac0e57b26eecd64f1b22826bf9b0bd62",
+        "850dffe7cc8347d35fcb12e04628f786f8db1d4c13310bc4cfd22289bccc8bf0",
         is_example=True,
     ),
     "blackjack_aif_p1": _Document(
         "src/gnn_cards/gnn/templates/blackjack_aif_p1.gnn.md",
-        "d657cf38c2ce67d501b112b78bb3e5fe19f7a83f3329909771e2fa97bd17a107",
+        "3879ac413276d30e0e80c172f4e95ae68499ab566e02b304581ae8ec3ef86f70",
     ),
     "leduc_aif_p1": _Document(
         "src/gnn_cards/gnn/templates/leduc_aif_p1.gnn.md",
-        "1aa020ed698da00cc08154cfeb6078c8626ed2704b681f02cbe1c4dc7b306489",
+        "23cd5406d2a29be0cf9acd761a167a1151ac6af30bda2a487468a5270f572e57",
     ),
     "baccarat_aif_p1": _Document(
         "src/gnn_cards/gnn/templates/baccarat_aif_p1.gnn.md",
-        "30050f48c055171bab164c46e2c1d6b6d9ad5d56eb439815ad128f3468aab501",
+        "fc8c64e66dc180455e89601b6da5df0aacdddcd59c85fc192eabfc51154483a0",
     ),
 }
 
