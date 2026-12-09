@@ -12,7 +12,9 @@
 The combined PDF is a release asset, not tracked source: clone, then restore it
 at the bound path with `scripts/fetch_release_assets.sh`, which verifies the
 SHA-256 recorded in
-[`output/pdf/release-manifest.tsv`](../../output/pdf/release-manifest.tsv). The
+[`output/pdf/release-manifest.tsv`](../../output/pdf/release-manifest.tsv). Keep
+the restored file untracked but not Git-ignored so the locked renderer can admit
+it to the stable inventory; `./run.sh manuscript` refuses a tracked copy. The
 `manuscript-pdfs-v1` release carries the re-bound render of the post-Preprint-v1
 source tree; `output/reports/render_binding.json` names the source commit and
 artifact digests it describes. The Zenodo DOI above remains the published
