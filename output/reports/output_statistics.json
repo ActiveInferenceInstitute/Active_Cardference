@@ -2,19 +2,26 @@
   "directories": {
     "pdf": {
       "exists": true,
-      "file_count": 1,
+      "file_count": 2,
       "size_mb": "7.99",
-      "total_size_bytes": 8377135,
+      "total_size_bytes": 8377307,
       "largest_files": [
         {
           "name": "active_cardference_combined.pdf",
           "size_mb": "7.99",
           "size_bytes": 8377135,
           "path": "pdf/active_cardference_combined.pdf"
+        },
+        {
+          "name": "release-manifest.tsv",
+          "size_mb": "0.00",
+          "size_bytes": 172,
+          "path": "pdf/release-manifest.tsv"
         }
       ],
       "extensions": {
-        ".pdf": 1
+        ".pdf": 1,
+        ".tsv": 1
       }
     },
     "web": {
@@ -125,7 +132,7 @@
       "exists": true,
       "file_count": 4,
       "size_mb": "0.08",
-      "total_size_bytes": 81023,
+      "total_size_bytes": 82621,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -217,8 +224,8 @@
       }
     }
   },
-  "total_files": 322,
-  "total_size_mb": 55.743287086486816,
+  "total_files": 323,
+  "total_size_mb": 55.744975090026855,
   "largest_files": [
     {
       "name": "active_cardference_combined.pdf",
@@ -293,11 +300,11 @@
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 7.989058494567871,
+    "pdf": 7.989222526550293,
     "web": 23.90455436706543,
     "figures": 8.374832153320312,
     "data": 0.004942893981933594,
-    "reports": 0.0772695541381836,
+    "reports": 0.07879352569580078,
     "benchmarks": 7.403571128845215,
     "root": 7.989058494567871
   },
@@ -306,6 +313,7 @@
   "inventory_root": "output/working/active_cardference",
   "file_counts_by_type": {
     ".pdf": 2,
+    ".tsv": 1,
     ".md": 4,
     ".json": 31,
     "no_extension": 1,
