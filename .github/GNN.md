@@ -22,12 +22,18 @@ runs, in that environment:
 
 ```bash
 python -m gnn.importers check --repo . --require-pointer \
-    --workflow .github/workflows/ci.yml --job test
+    --workflow .github/workflows/ci.yml --job test --typecheck
 ```
 
 That call checks the pin's shape and revision, this pointer, and every committed
-`*.gnn.md` with the parser the pin names. Pin schema changes belong in
-`gnn.importers`.
+`*.gnn.md` with the parser the pin names, including the type checker. Pin schema
+changes belong in `gnn.importers`.
+
+The fourteen committed GNN documents changed after Preprint v1: each `G[pi]`
+declaration now carries the document's numeric policy count, so the GNN 6.0
+type checker resolves the expected-free-energy dimension. The manuscript
+binding that records the old bytes is re-bound in issue 007; do not treat the
+Preprint v1 artifact digests as covering this revision.
 
 ## The parser arm
 

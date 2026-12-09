@@ -63,6 +63,11 @@ output/manuscript/
 # evidence; the Template ignores the same path for its exemplars.
 output/.pipeline/
 
+# The combined manuscript PDF is a release asset, never tracked source. The
+# `manuscript-pdfs-v1` GitHub release holds it; output/pdf/release-manifest.tsv
+# records its SHA-256 and scripts/fetch_release_assets.sh restores it.
+output/pdf/active_cardference_combined.pdf
+
 # IDE / editor
 .vscode/
 .idea/

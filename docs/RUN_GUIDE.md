@@ -46,7 +46,7 @@ GATE_REQUIRE_PYMDP=1 ./run.sh test
 | `test` | `uv run --locked --no-sync pytest -m "not slow and not gnn_runtime"` plus a junit check | The fast suite passes. With `GATE_REQUIRE_PYMDP=1`, the selected analytical and play-profile equivalence tests must run. |
 | `test-full` | `uv run --locked --no-sync pytest` | The full suite runs the slow and golden tests and verifies GNN conformance through the same runtime selection as the `gnn` arm. |
 | `docs` | `scripts/check_docs_links.py`, then the metrics receipt check | Every relative link and anchor in a tracked markdown file resolves, every long-lived doc is in [`documentation-index.md`](documentation-index.md), every package directory under `src/gnn_cards/` has an `AGENTS.md` naming each of its modules, the root [`AGENTS.md`](../AGENTS.md) registry names every package and top-level module, and [`gate-metrics.md`](gate-metrics.md) has a row for every measured arm. |
-| `gnn` | `python -m gnn.importers check --repo . --require-pointer --workflow .github/workflows/ci.yml --job test` in the pinned environment, then `pytest -m "gnn_runtime and not slow"` with skips rejected, then `scripts/validate_gnn_spec.py` for each committed document | The pinned parser accepts the pin, pointer, and registered GNN documents. The runtime tests also bind upstream-parsed play-model values, verify the numerical arrays against ordinary play, and exercise inference. |
+| `gnn` | `python -m gnn.importers check --repo . --require-pointer --workflow .github/workflows/ci.yml --job test --typecheck` in the pinned environment, then `pytest -m "gnn_runtime and not slow"` with skips rejected, then `scripts/validate_gnn_spec.py` for each committed document | The pinned parser accepts the pin, pointer, and registered GNN documents. The runtime tests also bind upstream-parsed play-model values, verify the numerical arrays against ordinary play, and exercise inference. |
 | `package` | [`scripts/check_release_package.py`](../scripts/check_release_package.py) | Fresh wheel and sdist installs verify ordinary play, shipped models, dashboard endpoints, receipt commands, the NumPy floor, optional pymdp selection, and consumer typing. |
 | `manuscript` | `scripts/manuscript/render.py --require-current` | The committed render binding names a reachable source commit, a clean source tree outside `output/`, and artifact digests that still match. Release check: run after rendering; not part of `all`. |
 | `metrics` | the receipt row check, then `git diff --name-only <recorded commit>` over `src`, `tests`, `scripts`, `specs`, `pyproject.toml`, `uv.lock`, and `run.sh`, excluding Markdown | [`gate-metrics.md`](gate-metrics.md) names a clean commit this checkout can read, and no measured path has moved since. Exit `1` is a stale receipt (run `./run.sh measure`); a receipt that records a failing arm is refused the same way; exit `2` means the recorded commit is unreadable here, which is unknown and never a pass. Release check: not part of `all`. |
@@ -92,8 +92,9 @@ The `gnn` arm reads [`../specs/gnn-pin.json`](../specs/gnn-pin.json)
 digests the validator re-checks against the installed package.
 
 The arm invokes the pinned reader with `python -m gnn.importers check --repo .
---require-pointer --workflow .github/workflows/ci.yml --job test`. This checks
-the pin's shape and revision, the pointer, and every committed specification.
+--require-pointer --workflow .github/workflows/ci.yml --job test --typecheck`.
+This checks the pin's shape and revision, the pointer, every committed
+specification, and the type-checker's dimension resolution.
 The validator passes the upstream parser's values into Cardference's binding
 and compares the resulting tensors and inference traces with the local
 diagnostic reader. The runtime tests verify the per-document receipts.

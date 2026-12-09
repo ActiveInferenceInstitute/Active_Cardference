@@ -134,7 +134,7 @@ C_m1[3,type=float]
 D_f0[3,type=float]
 D_f1[3,type=float]
 E[{n_controls},type=float]
-G[pi,type=float]
+G[{n_controls},type=float]
 t[1,type=int]
 
 ## Connections

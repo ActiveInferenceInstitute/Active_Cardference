@@ -50,7 +50,7 @@ D_f0[3,type=float]
 D_f1[3,type=float]
 D_f2[4,type=float]
 D_f3[51,type=float]
-G[pi,type=float]
+G[27,type=float]
 t[1,type=int]
 
 ## Connections

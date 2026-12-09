@@ -59,7 +59,7 @@ DECLARED_VARIABLES: dict[str, tuple[tuple[object, ...], str]] = {
     "D_f0": ((3,), "float"),
     "D_f1": ((3,), "float"),
     "D_f2": ((6,), "float"),
-    "G": (("pi",), "float"),
+    "G": ((8,), "float"),
     "t": ((1,), "int"),
 }
 
@@ -302,12 +302,19 @@ def test_pin_digests_match_the_installed_distribution() -> None:
         assert hashlib.sha256(installed.read_bytes()).hexdigest() == expected, relative
 
 
-def test_symbolic_dimension_survives_upstream_adaptation(spec: GNNSpec) -> None:
+def test_policy_dimension_matches_the_declared_controls_and_horizon(spec: GNNSpec) -> None:
+    # G bounds the policy posterior, so it is the control product repeated over
+    # the declared planning horizon: 2 actions over 3 steps is 8 policies.
+    actions = spec.variable("u_c2").dimensions[0]
+    horizon = spec.time.horizon
+    assert actions == 2
+    assert horizon == 3
+    expected = [int(actions) ** int(horizon)]
     parsed = MarkdownGNNParser().parse_string(SPEC_PATH.read_text(encoding="utf-8"))
     policy = next(variable for variable in parsed.model.variables if variable.name == "G")
-    assert policy.dimensions == [1]
-    assert policy.constraints["dimension_references"] == ["pi"]
-    assert spec.variable("G").dimensions == ("pi",)
+    assert policy.dimensions == expected
+    assert "dimension_references" not in policy.constraints
+    assert spec.variable("G").dimensions == tuple(expected)
 
 
 def test_validator_reports_an_unavailable_runtime_as_exit_2(tmp_path: Path) -> None:
