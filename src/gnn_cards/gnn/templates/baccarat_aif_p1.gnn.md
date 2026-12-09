@@ -36,7 +36,7 @@ C_m0[6,type=float]
 D_f0[3,type=float]
 D_f1[3,type=float]
 D_f2[2,type=float]
-G[pi,type=float]
+G[3,type=float]
 t[1,type=int]
 
 ## Connections

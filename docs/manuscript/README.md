@@ -5,9 +5,16 @@
 - [Zenodo article and version DOI](https://doi.org/10.5281/zenodo.24837982)
 - [GitHub release and complete offline archive](https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/tag/paper-v1)
 
-- [Manuscript PDF](../../output/pdf/active_cardference_combined.pdf)
+- [Manuscript PDF](https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/download/manuscript-pdfs-v1/active_cardference_combined.pdf)
 - [HTML reader](../../output/web/index.html)
 - [Figure catalogue](figure_catalogue.md)
+
+The combined PDF is a release asset, not tracked source: clone, then restore it
+at the bound path with `scripts/fetch_release_assets.sh`, which verifies the
+SHA-256 recorded in
+[`output/pdf/release-manifest.tsv`](../../output/pdf/release-manifest.tsv). The
+`manuscript-pdfs-v1` release reuses the Preprint v1 Zenodo edition above; the
+device-local bind is recorded in `output/reports/rendered_provenance.json`.
 
 For offline reading, keep the complete `output/` directory together and open
 `output/web/index.html`. The combined reader supplies the numbered sections and

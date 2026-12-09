@@ -341,6 +341,7 @@ def _arm_gnn() -> int:
             CONFORMANCE_WORKFLOW,
             "--job",
             CONFORMANCE_JOB,
+            "--typecheck",
         ]
     )
     if status != 0:
@@ -385,6 +386,14 @@ def _arm_gnn() -> int:
 
 
 def _arm_manuscript() -> int:
+    pdf = ROOT / "output/pdf/active_cardference_combined.pdf"
+    if not pdf.is_file():
+        print(
+            "gate: the manuscript PDF is a release asset and is absent; run\n"
+            "    scripts/fetch_release_assets.sh",
+            file=sys.stderr,
+        )
+        return 2
     return _run(_uv("python", "scripts/manuscript/render.py", "--require-current"))
 
 

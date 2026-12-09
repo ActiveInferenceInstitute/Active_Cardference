@@ -827,7 +827,7 @@ C_m2[5,type=float]
 D_f0[3,type=float]
 D_f1[3,type=float]
 D_f2[6,type=float]
-G[pi,type=float]
+G[8,type=float]
 t[1,type=int]
 
 ## Connections
