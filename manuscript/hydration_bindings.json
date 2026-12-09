@@ -465,7 +465,7 @@
     {
       "token": "AUDIT_PROJECTED_DECISIONS",
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "extract": {
         "kind": "pointer",
         "pointer": "/summary/decisions"
@@ -476,7 +476,7 @@
     {
       "token": "AUDIT_MAX_MARGINAL_TV",
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "extract": {
         "kind": "pointer",
         "pointer": "/summary/max_marginal_tv"
@@ -487,7 +487,7 @@
     {
       "token": "AUDIT_POLICY_TOLERANCE",
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "extract": {
         "kind": "pointer",
         "pointer": "/method/absolute_tolerance"
@@ -498,7 +498,7 @@
     {
       "token": "AUDIT_GAMES",
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "extract": {
         "kind": "pointer",
         "pointer": "/summary/games"
@@ -509,7 +509,7 @@
     {
       "token": "AUDIT_CONFIGURATIONS",
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "extract": {
         "kind": "pointer",
         "pointer": "/summary/configurations"
@@ -520,7 +520,7 @@
     {
       "token": "AUDIT_LATER_DECISIONS",
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "extract": {
         "kind": "pointer",
         "pointer": "/summary/later_decisions"
@@ -531,7 +531,7 @@
     {
       "token": "AUDIT_MAX_PRIOR_ERROR",
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "extract": {
         "kind": "pointer",
         "pointer": "/summary/max_prior_error"

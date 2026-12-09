@@ -165,6 +165,12 @@ needs PyYAML and skips itself when it is absent; it writes nothing unless
 5. **Figure references are project-root-relative**
    (`../output/figures/<file>`); bare filenames render but fail the figure
    registry's exact-path check.
+6. **The released combined PDF is untracked, never Git-ignored.** The combined
+   PDF is a `manuscript-pdfs-v1` release asset, not tracked source, but the
+   locked stable-output inventory admits only enabled deliverables Git would
+   ship. A project-specific ignore would hide the PDF from stage 04, so the
+   path stays out of `.gitignore` and out of the index; `scripts/fetch_release_assets.sh`
+   restores it and `./run.sh manuscript` refuses a tracked copy.
 
 ## DOI readiness and deposit metadata
 
