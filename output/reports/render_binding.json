@@ -6,15 +6,15 @@
     },
     "output/pdf/active_cardference_combined.pdf": {
       "bytes": 8377135,
-      "sha256": "c815b934055f5e3ac1f2e980f431149da0faa4c57063dddec31362981a9fa737"
+      "sha256": "0d3a7bddcf7f9bc7da3d95ad230ed95419b0ba398b51368e2f355a56fb1497da"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 67647,
-      "sha256": "ae2362c932230103c003b40a0afba65d1fa946cf71dea7277519b6208ceb1826"
+      "sha256": "1bf1914da4db817dc820095c370a5d8fb7bcd16a77019adc2a2d5ecc07195120"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 6568,
-      "sha256": "ed54ddfd3ab9266b808de5ebecb9c01fa009ad641cd6764d682b8ce007e1df7f"
+      "sha256": "b14de11bdd282e66f648b1fe6efe43536001967c19155586cf7ee54c481a3603"
     },
     "output/web/index.html": {
       "bytes": 345098,
@@ -23,21 +23,23 @@
   },
   "manuscript_date": "2026-12-03",
   "movement_since_previous": {
-    "commits": [],
-    "commits_since": 0,
+    "commits": [
+      "a919798 Refresh the moved inference-audit receipt pin"
+    ],
+    "commits_since": 1,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "2f42c82fc623e1bae7dad402f842028e90bbe0d10391dde42c9d35e9ad0d8121",
-    "previous_source_commit": "b0d728a3de3af8577196f1366b57dc59cd4d0359"
+    "previous_receipt_sha256": "a6d5079a01809f5e6e0b24b4a9f6df9df72078b1e4cf8ef4c413e1ac5f461d65",
+    "previous_source_commit": "e46d3fe6cecb5fba3059fe0689cb35b1d6c3dc29"
   },
   "project": "working/active_cardference",
-  "receipt_sha256": "ed54ddfd3ab9266b808de5ebecb9c01fa009ad641cd6764d682b8ce007e1df7f",
+  "receipt_sha256": "b14de11bdd282e66f648b1fe6efe43536001967c19155586cf7ee54c481a3603",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "b0d728a3de3af8577196f1366b57dc59cd4d0359",
-  "source_commit_subject": "Record Linux Cardference gate metrics",
-  "source_commit_time_utc": "2026-12-04T16:50:45Z",
-  "source_date_epoch": "1796403045",
-  "source_tree": "130efbbc51964f8f688b6cd41e1bc31100ce5526",
+  "source_commit": "a91979884f614f54d819b328e9fe4a98c78355bc",
+  "source_commit_subject": "Refresh the moved inference-audit receipt pin",
+  "source_commit_time_utc": "2026-12-09T23:02:45Z",
+  "source_date_epoch": "1796857365",
+  "source_tree": "46e9ef82d0d996f27d37a015e1485d26ca8893de",
   "stages": [
     "render",
     "validate",

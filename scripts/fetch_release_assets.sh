@@ -8,10 +8,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 base=https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/download/manuscript-pdfs-v1
 check() {
-  if command -v sha256sum >/dev/null 2>&1; then
-    echo "$1  $2" | sha256sum -c --status
-  else
+  if command -v shasum >/dev/null 2>&1; then
     echo "$1  $2" | shasum -a 256 -c --status
+  else
+    echo "$1  $2" | sha256sum -c --status
   fi
 }
 tail -n +2 output/pdf/release-manifest.tsv | grep -E -- "${1:-.}" | while IFS=$'\t' read -r asset bytes sha path; do

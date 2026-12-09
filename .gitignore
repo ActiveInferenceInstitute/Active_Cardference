@@ -65,8 +65,11 @@ output/.pipeline/
 
 # The combined manuscript PDF is a release asset, never tracked source. The
 # `manuscript-pdfs-v1` GitHub release holds it; output/pdf/release-manifest.tsv
-# records its SHA-256 and scripts/fetch_release_assets.sh restores it.
-output/pdf/active_cardference_combined.pdf
+# records its SHA-256 and scripts/fetch_release_assets.sh restores it. It is
+# deliberately not Git-ignored: the locked Template's stable-output inventory
+# admits only enabled deliverables Git would ship, and a project-specific
+# ignore would hide the PDF from the render. `./run.sh manuscript` refuses a
+# tracked copy, so keep this path out of the index.
 
 # IDE / editor
 .vscode/

@@ -387,6 +387,19 @@ def _arm_gnn() -> int:
 
 def _arm_manuscript() -> int:
     pdf = ROOT / "output/pdf/active_cardference_combined.pdf"
+    tracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--error-unmatch", "--", str(pdf.relative_to(ROOT))],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if tracked.returncode == 0:
+        print(
+            "gate: the manuscript PDF is a release asset and must not be tracked;\n"
+            "    remove output/pdf/active_cardference_combined.pdf from the index",
+            file=sys.stderr,
+        )
+        return 1
     if not pdf.is_file():
         print(
             "gate: the manuscript PDF is a release asset and is absent; run\n"

@@ -7,11 +7,11 @@ Inventory Mode: stable-local-output-v1
 Inventory Scope: stage5-delivery-mirror
 Inventory Root: output/working/active_cardference
 
-Total Files: 322
+Total Files: 323
 Total Size: 55.74 MB
 
 Files by Category:
-  • pdf: 1 files (7.99 MB)
+  • pdf: 2 files (7.99 MB)
   • web: 273 files (23.90 MB)
   • figures: 37 files (8.37 MB)
   • data: 1 files (0.00 MB)
@@ -35,5 +35,5 @@ File Types:
   • .md: 4 file(s)
   • .mjs: 4 file(s)
   • .pdf: 2 file(s)
+  • .tsv: 1 file(s)
   • no_extension: 1 file(s)
-  • .cjs: 1 file(s)

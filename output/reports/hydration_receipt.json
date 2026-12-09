@@ -1,6 +1,6 @@
 {
   "bindings_path": "manuscript/hydration_bindings.json",
-  "bindings_sha256": "e3d0a0b2828222bdaf323b6b3b36b6818001d7b1e1016079c78c35dcd1b93b66",
+  "bindings_sha256": "0e7fd99159695f6bd8a88139b32a127876e63b2c47931a88a93e1b37f9ded2fc",
   "claims": [
     {
       "extract": {
@@ -503,7 +503,7 @@
       "formatted_value": "423",
       "raw_value": 423,
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "token": "AUDIT_PROJECTED_DECISIONS"
     },
     {
@@ -515,7 +515,7 @@
       "formatted_value": "0.000000",
       "raw_value": 0.0,
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "token": "AUDIT_MAX_MARGINAL_TV"
     },
     {
@@ -527,7 +527,7 @@
       "formatted_value": "1.0e-12",
       "raw_value": 1e-12,
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "token": "AUDIT_POLICY_TOLERANCE"
     },
     {
@@ -539,7 +539,7 @@
       "formatted_value": "10",
       "raw_value": 10,
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "token": "AUDIT_GAMES"
     },
     {
@@ -551,7 +551,7 @@
       "formatted_value": "15",
       "raw_value": 15,
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "token": "AUDIT_CONFIGURATIONS"
     },
     {
@@ -563,7 +563,7 @@
       "formatted_value": "305",
       "raw_value": 305,
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "token": "AUDIT_LATER_DECISIONS"
     },
     {
@@ -575,7 +575,7 @@
       "formatted_value": "0.000000",
       "raw_value": 0.0,
       "source_path": "src/gnn_cards/validation/golden/model_inference_audit.json",
-      "source_sha256": "5cb417a209042a970def1cca00e3412e60ca64fdae4a942212f58e44dde7da02",
+      "source_sha256": "0773999de44309a290e2290e3d5f35e746bd8f8b21060955bef4b116c759e9bb",
       "token": "AUDIT_MAX_PRIOR_ERROR"
     },
     {
@@ -1684,10 +1684,10 @@
     }
   ],
   "declared_but_unused": [],
-  "generated_at_utc": "2026-12-04T16:50:45Z",
+  "generated_at_utc": "2026-12-09T23:02:45Z",
   "producer": "scripts/manuscript/hydrate.py",
   "schema_version": "manuscript-hydration-receipt-v1",
-  "source_date_epoch": "1796403045",
+  "source_date_epoch": "1796857365",
   "tokens_in_prose": {
     "ARCHIVED_HANABI_DEALS_PER_SEED": [
       "08_results.md",
