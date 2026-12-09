@@ -146,6 +146,12 @@ runs the change-set gate, and `./run.sh measure` regenerates
 and junit totals of every arm on this host. See
 [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md).
 
+`manuscript`, `metrics` and `package` are release arms, not part of `all`. A
+dependency bump (for example a Dependabot `uv.lock` change) moves a path in
+`METRICS_SCOPE`, so `./run.sh metrics` reports the receipt stale until the next
+`./run.sh measure`; that is expected between releases. The evidence for such a
+merge is `./run.sh all`; re-measure once per release, not per bump.
+
 `./run.sh package` builds the sdist and wheel, verifies artifact metadata,
 and checks fresh installs of each. Use the Git checkout for repository gates
 and manuscript reproduction. The sdist provides the installable package.
