@@ -1,0 +1,92 @@
+# AII sidecar — InstituteOS metadata. Schema: aii_platform.aii_sidecar
+meta:
+  sidecar_version: 1.2.1
+  updated: '2026-12-11'
+repo:
+  name: Active_Cardference
+  slug: active-cardference
+  full_name: ActiveInferenceInstitute/Active_Cardference
+  description: A deck-generic card-game engine with GNN-specified active inference
+    agents, classical Monte Carlo validation, and fair CPU-parallel benchmarking.
+institute:
+  category: research-software
+  maturity: released
+  steward: Active Inference Institute
+ecosystem:
+  relations:
+  - repo: ActiveInferenceInstitute/InstituteOS
+    relation: referenced-by
+    note: Federated via the InstituteOS .aii manifest.
+  - repo: ActiveInferenceInstitute/Generalized_Notation_Notation
+    relation: depends-on
+    note: Pinned GNN v6.0.0 consumer; the pin is specs/gnn-pin.json.
+  links:
+    github: https://github.com/ActiveInferenceInstitute/Active_Cardference
+    preprint: https://doi.org/10.5281/zenodo.24837982
+    release: https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/tag/paper-v1
+artifacts:
+- path: README.md
+  kind: doc
+  description: Repository overview and run guide.
+- path: CITATION.cff
+  kind: citation
+  description: Citation metadata.
+- path: LICENSE
+  kind: doc
+  description: License.
+- path: AGENTS.md
+  kind: doc
+  description: Agent guidance and gate contract.
+- path: pyproject.toml
+  kind: code
+  description: Python package configuration (distribution gnn-cards).
+- path: src/gnn_cards
+  kind: code
+  description: Core package (card engine, GNN binding, agents, benchmarks).
+- path: tests
+  kind: test
+  description: Test suite.
+- path: docs
+  kind: doc
+  description: Documentation tree.
+- path: manuscript
+  kind: publication
+  description: Manuscript sources for Active Inference at the Card Table.
+- path: specs
+  kind: data
+  description: GNN binding and specification inputs, including the parser pin.
+provenance:
+  license: MIT
+  citation:
+    doi: 10.5281/zenodo.24837982
+    text: Friedman, D. A. et al. Active Inference at the Card Table (Active_Cardference),
+      preprint v1.
+  current_release: paper-v1
+instituteos:
+  tags:
+  - card-games
+  - gnn
+  - active-inference
+  - monte-carlo
+  - benchmark
+  - python
+capabilities:
+- python-package
+- tested
+- gnn
+- cpu-parallel-benchmark
+- documentation
+tasks:
+  test:
+    cmd: uv run --no-sync python scripts/gate.py test
+    description: Run the fast test suite declared by the repository gate.
+  docs:
+    cmd: uv run --no-sync python scripts/gate.py docs
+    description: Check relative links, the documentation index and the metrics receipt.
+docs:
+- README.md
+- AGENTS.md
+- docs/README.md
+- docs/AGENTS.md
+- docs/INTEGRATION.md
+schema: aii-sidecar/v1
