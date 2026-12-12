@@ -12,8 +12,9 @@
 The Zenodo DOI identifies the published Preprint v1. The archived combined
 PDF above is a separate render from the source revision
 [`a919798`](https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/a91979884f614f54d819b328e9fe4a98c78355bc).
-Use `scripts/fetch_release_assets.sh` from that historical source checkout to
-restore the archived bytes and verify their
+Use `scripts/fetch_release_assets.sh` from the
+[checkout carrying the archive manifest](https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/cf070c5ae94852e124fb35412af70e681875588b)
+to restore the archived bytes and verify their
 [SHA-256](../../output/pdf/release-manifest.tsv).
 
 To verify this checkout, run the [locked two-pass render](guides/rendering_pipeline.md#source-current-two-pass-sequence).

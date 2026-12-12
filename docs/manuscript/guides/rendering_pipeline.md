@@ -170,7 +170,7 @@ needs PyYAML and skips itself when it is absent; it writes nothing unless
    to Git and outside the index. `./run.sh manuscript` rejects a tracked copy.
    Render the current PDF for this checkout. The immutable
    `manuscript-pdfs-v1` release and `scripts/fetch_release_assets.sh` restore
-   the archived PDF for its recorded source revision.
+   the archived PDF from the [checkout carrying its digest](../README.md#read-preprint-v1).
 
 ## DOI readiness and deposit metadata
 
