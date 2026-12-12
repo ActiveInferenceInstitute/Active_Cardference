@@ -5,41 +5,39 @@
       "sha256": "eab9219d75c91feed19060a1cfc634dc0130050426a887c54456c638c7d32bf7"
     },
     "output/pdf/active_cardference_combined.pdf": {
-      "bytes": 8377135,
-      "sha256": "0d3a7bddcf7f9bc7da3d95ad230ed95419b0ba398b51368e2f355a56fb1497da"
+      "bytes": 8377165,
+      "sha256": "8fae77c8acd3c2f69088f1db9c36f1a7586f4e12dbe5bcf116d0bdd86d9b43e9"
     },
     "output/reports/hydration_receipt.json": {
-      "bytes": 67647,
-      "sha256": "1bf1914da4db817dc820095c370a5d8fb7bcd16a77019adc2a2d5ecc07195120"
+      "bytes": 67652,
+      "sha256": "3759809ac994c09cd29f0cee5fb05db61066f71f8a4b2380fc8feb7602f6ae7f"
     },
     "output/reports/rendered_provenance.json": {
-      "bytes": 6568,
-      "sha256": "b14de11bdd282e66f648b1fe6efe43536001967c19155586cf7ee54c481a3603"
+      "bytes": 6648,
+      "sha256": "f9dab87a88a6b475eb1ede19b9e18a4ac98b8de67d0e3afb48221cde3be08ea1"
     },
     "output/web/index.html": {
-      "bytes": 345098,
-      "sha256": "dc18526211f80ac8cb9ab0baafde7de92aa1b4b5940ba0fc3c55094843f82898"
+      "bytes": 345108,
+      "sha256": "96d0ac00fb8948538cfad5e59d6dd0e8c96b8291f3307a88e7d66153e6709169"
     }
   },
-  "manuscript_date": "2026-12-03",
+  "manuscript_date": "2026-12-12",
   "movement_since_previous": {
-    "commits": [
-      "a919798 Refresh the moved inference-audit receipt pin"
-    ],
-    "commits_since": 1,
+    "commits": [],
+    "commits_since": 0,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "a6d5079a01809f5e6e0b24b4a9f6df9df72078b1e4cf8ef4c413e1ac5f461d65",
-    "previous_source_commit": "e46d3fe6cecb5fba3059fe0689cb35b1d6c3dc29"
+    "previous_receipt_sha256": "6f82dfe5d7a9dd8d173ecd02dc02b04983717b4db407f813123af97dbe67cc68",
+    "previous_source_commit": "618eee931f70565c3979f02b8c17358977ebf2fe"
   },
   "project": "working/active_cardference",
-  "receipt_sha256": "b14de11bdd282e66f648b1fe6efe43536001967c19155586cf7ee54c481a3603",
+  "receipt_sha256": "f9dab87a88a6b475eb1ede19b9e18a4ac98b8de67d0e3afb48221cde3be08ea1",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "a91979884f614f54d819b328e9fe4a98c78355bc",
-  "source_commit_subject": "Refresh the moved inference-audit receipt pin",
-  "source_commit_time_utc": "2026-12-09T23:02:45Z",
-  "source_date_epoch": "1796857365",
-  "source_tree": "46e9ef82d0d996f27d37a015e1485d26ca8893de",
+  "source_commit": "618eee931f70565c3979f02b8c17358977ebf2fe",
+  "source_commit_subject": "Pin the Cardference archive restore instructions",
+  "source_commit_time_utc": "2026-12-12T20:12:58Z",
+  "source_date_epoch": "1797106378",
+  "source_tree": "a2ba26730ebdf68f11f6213bac84a5a972b2dc6f",
   "stages": [
     "render",
     "validate",

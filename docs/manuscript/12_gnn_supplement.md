@@ -76,7 +76,7 @@ using that score and the policy prior. The
 [full-precision tensor data for this edition](https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/output/%66igures/kuhn_play_tensors.json) and the recorded inference example
 show the same declared model [@fig:inference-atlas; @sec:active-inference].
 
-![Which arrays determine the audited Kuhn move? Likelihood rows are observations and columns are parent states. Outlook transition rows are successor outlooks, and consequence transition rows are forecast categories. Consequence slices are grouped by move and cue. The plate labels rounded probabilities, log preferences, state priors, and the policy prior for the declared executable model. The linked tensor export supplies full precision. These arrays define a seat-relative ordinal forecast.](../output/figures/kuhn_model_reference.png){#fig:kuhn-model-reference}
+![Which arrays determine the audited Kuhn move? Likelihood rows are observations and columns are parent states. Outlook transition rows are successor outlooks, and consequence transition rows are forecast categories. Consequence slices are grouped by move and cue. The plate labels rounded probabilities, log preferences, state priors, and the policy prior for the declared executable model. The linked tensor export supplies full precision. These arrays define a seat-relative ordinal forecast.](../../output/figures/kuhn_model_reference.png){#fig:kuhn-model-reference}
 
 ## Recompute the opening scores for pass and bet {#recompute-the-opening-score-ordering}
 

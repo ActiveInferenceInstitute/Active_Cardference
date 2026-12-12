@@ -1,7 +1,7 @@
 {
   "schema_version": "manuscript-hydration-bindings-v1",
   "note": [
-    "Every numeric token in manuscript/*.md is declared here with the receipt it",
+    "Every numeric token in docs/manuscript/*.md is declared here with the receipt it",
     "comes from, the extract that names the value inside that receipt, and the",
     "SHA-256 the receipt must have. scripts/manuscript/hydrate.py refuses to",
     "produce variables when a receipt is missing or its bytes moved: update the",

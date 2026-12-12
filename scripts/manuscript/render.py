@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the Active Cardference manuscript through the locked Template producer.
 
-The renderer lock in ``manuscript/config.yaml`` is the source of truth: the
+The renderer lock in ``docs/manuscript/config.yaml`` is the source of truth: the
 Template checkout must be the canonical ``docxology/template`` repository at
 the locked 40-hex commit with a clean worktree, and this checkout must be
 mounted at ``<template-root>/projects/working/<project>``. The driver pins
@@ -25,7 +25,7 @@ source-current pass and refuses to run when an injected ``output/manuscript/``
 already exists. A completed render writes ``output/reports/render_binding.json``
 naming the source commit and tree it was minted against; ``--require-current``
 is the release gate that refuses a binding which no longer describes the tree.
-See ``docs/manuscript/rendering_pipeline.md``.
+See ``docs/manuscript/guides/rendering_pipeline.md``.
 
 Exit codes: ``0`` rendered and bound (or ``--check-only``/``--require-current``
 passed); ``2`` refused by a gate (dirty source tree, existing injected tree
@@ -61,7 +61,7 @@ else:
     from web_chapters import finish_web_chapters
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-CONFIG_PATH = REPO_ROOT / "manuscript" / "config.yaml"
+CONFIG_PATH = REPO_ROOT / "docs" / "manuscript" / "config.yaml"
 DEFAULT_PROJECT = "active_cardference"
 PROJECT_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]*")
 STAGE_SCRIPTS = {
