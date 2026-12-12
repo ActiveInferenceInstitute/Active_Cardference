@@ -2,7 +2,7 @@
 """Hydrate manuscript variables from digest-pinned source receipts.
 
 The manuscript never carries a hand-typed measurement. Every numeric token in
-``manuscript/*.md`` is declared in ``manuscript/hydration_bindings.json`` with
+``docs/manuscript/*.md`` is declared in ``docs/manuscript/hydration_bindings.json`` with
 the receipt it comes from, the extract that names the value inside it, and the
 SHA-256 that receipt must have. This producer then:
 
@@ -51,7 +51,7 @@ from types import ModuleType
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-BINDINGS_RELATIVE = "manuscript/hydration_bindings.json"
+BINDINGS_RELATIVE = "docs/manuscript/hydration_bindings.json"
 VARIABLES_RELATIVE = "output/data/manuscript_variables.json"
 RECEIPT_RELATIVE = "output/reports/hydration_receipt.json"
 BINDINGS_SCHEMA = "manuscript-hydration-bindings-v1"
@@ -234,7 +234,7 @@ def build(repo_root: Path) -> dict[str, Any]:
     """Validate the bindings and return the variables and receipt payloads."""
     bindings_path = repo_root / BINDINGS_RELATIVE
     claims = load_bindings(bindings_path)
-    prose = scan_prose_tokens(repo_root / "manuscript")
+    prose = scan_prose_tokens(bindings_path.parent)
     declared = {str(claim["token"]) for claim in claims}
     undeclared = sorted(set(prose) - declared)
     if undeclared:

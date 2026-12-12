@@ -7,7 +7,7 @@
 
 - [Manuscript PDF](https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/download/manuscript-pdfs-v1/active_cardference_combined.pdf)
 - [HTML reader](../../output/web/index.html)
-- [Figure catalogue](figure_catalogue.md)
+- [Figure catalogue](guides/figure_catalogue.md)
 
 The combined PDF is a release asset, not tracked source: clone, then restore it
 at the bound path with `scripts/fetch_release_assets.sh`, which verifies the
@@ -28,7 +28,10 @@ notices](../licensing.md#offline-reader-assets) when sharing a copy.
 
 ## Follow a result to its evidence
 
-- [Reproducibility section](../../manuscript/10_reproducibility.md) maps claims
+See the [paper source index](../documentation-index.md#manuscript-and-publication)
+for the editable sections, frontispieces, and preamble.
+
+- [Reproducibility section](10_reproducibility.md) maps claims
   to the underlying artifacts and recorded commands.
 - [Benchmark study](../benchmarks/README.md) covers the protocol, reported
   comparisons, and how to reproduce the receipts.
@@ -39,8 +42,8 @@ notices](../licensing.md#offline-reader-assets) when sharing a copy.
 
 ## Build or prepare a release
 
-Use the [rendering pipeline](rendering_pipeline.md) for the locked Template,
+Use the [rendering pipeline](guides/rendering_pipeline.md) for the locked Template,
 hydration, two-pass render, and release binding check. The [manuscript editing
-guide](../../manuscript/AGENTS.md) owns source conventions. The [publication
+guide](AGENTS.md) owns source conventions. The [publication
 guide](../publication.md) covers article metadata, software citation, and the
 final review before publication.

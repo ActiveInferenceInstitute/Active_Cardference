@@ -102,7 +102,7 @@ colored action cards and the separate wild types. The recipe provides stock
 composition. The selected game defines which cards are visible, which moves
 they permit, and how they affect payoff.
 
-![Deck recipes and their game bindings. The catalog groups packaged and inline recipes named in game declarations above the other packaged decks. Each row identifies the composition operation and any named inputs, resolved counts of distinct card types and physical instances, and the consuming game identifiers. Repeated decks preserve the type count and increase the number of instances.](../output/figures/deck_game_map.png){#fig:deck-game-map}
+![Deck recipes and their game bindings. The catalog groups packaged and inline recipes named in game declarations above the other packaged decks. Each row identifies the composition operation and any named inputs, resolved counts of distinct card types and physical instances, and the consuming game identifiers. Repeated decks preserve the type count and increase the number of instances.](../../output/figures/deck_game_map.png){#fig:deck-game-map}
 
 The game view in [@fig:game-capabilities] separates supported seat counts
 and executable rules from shipped GNN documents and the scope of the
@@ -111,7 +111,7 @@ uses a fixed competitive table and Klondike a solo configuration. These
 counts describe the implemented variants. A broader rule set can change
 the state space or legal decisions even when it uses the same deck.
 
-![Engine support, GNN play declarations, and validation coverage by registered game. Rows give supported seat counts and engine status. Circles mark shipped GNN play models and diamonds mark game-specific classical records. The audit column counts focal decisions from the fixed trajectories across the recorded seat configurations for each game. Shared hand-ranking and shuffle checks are documented in the results.](../output/figures/game_capabilities.png){#fig:game-capabilities}
+![Engine support, GNN play declarations, and validation coverage by registered game. Rows give supported seat counts and engine status. Circles mark shipped GNN play models and diamonds mark game-specific classical records. The audit column counts focal decisions from the fixed trajectories across the recorded seat configurations for each game. Shared hand-ranking and shuffle checks are documented in the results.](../../output/figures/game_capabilities.png){#fig:game-capabilities}
 
 ## Information sets define what a legal decision can depend on
 

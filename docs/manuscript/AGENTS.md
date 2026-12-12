@@ -1,9 +1,9 @@
-# Manuscript (`manuscript/`) — editing rules
+# Manuscript (`docs/manuscript/`) — editing rules
 
 Source tree for the Active Cardference framework paper. The render pipeline,
 locked producer, and receipt contract are documented in
-[`../docs/manuscript/rendering_pipeline.md`](../docs/manuscript/rendering_pipeline.md).
-The repository-level contract is [`../AGENTS.md`](../AGENTS.md).
+[`../docs/manuscript/rendering_pipeline.md`](guides/rendering_pipeline.md).
+The repository-level contract is [`../AGENTS.md`](../../AGENTS.md).
 
 ## File inventory
 
@@ -52,7 +52,7 @@ new section by adding a numbered file — do not renumber existing files.
   their labels so inserted blocks can renumber across PDF and HTML.
 
 - Reference figures with project-root-relative paths
-  (`../output/figures/<file>`), never bare filenames.
+  (`../../output/figures/<file>`), never bare filenames.
 - The figure registry (`output/figures/figure_registry.json`) must describe
   every labelled figure (`{#fig:...}`) with non-empty alternative text before a
   render; the locked renderer fails closed on mismatched paths or blank
@@ -62,7 +62,7 @@ new section by adding a numbered file — do not renumber existing files.
 
 ## Rendering
 
-Run renders through [`../scripts/manuscript/render.py`](../scripts/manuscript/render.py),
+Run renders through [`../scripts/manuscript/render.py`](../../scripts/manuscript/render.py),
 which verifies the `rendering.template_renderer` lock before invoking the
 Template stages and pins `SOURCE_DATE_EPOCH` to this repository's HEAD commit
 time.
@@ -77,7 +77,7 @@ first (it refuses when `output/manuscript/` already exists, so a stale hydrated
 tree is never rendered), then hydrates via
 `scripts/z_generate_manuscript_variables.py`, then renders again without the
 flag so the Template stage performs the hydration it records a receipt for. See
-[`../docs/manuscript/rendering_pipeline.md`](../docs/manuscript/rendering_pipeline.md#source-current-two-pass-sequence).
+[`../docs/manuscript/rendering_pipeline.md`](guides/rendering_pipeline.md#source-current-two-pass-sequence).
 
 ## Publication
 
@@ -87,4 +87,4 @@ squash, rebase a published branch, or force-push. Confirm author metadata in
 
 The manuscript PDF deposit uses its reserved DOI in `publication.doi`.
 Generate the three software sidecars from the DOI-filtered configuration in
-the [rendering guide](../docs/manuscript/rendering_pipeline.md#doi-readiness-and-deposit-metadata).
+the [rendering guide](guides/rendering_pipeline.md#doi-readiness-and-deposit-metadata).

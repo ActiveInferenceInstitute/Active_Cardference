@@ -80,11 +80,11 @@ payoff lies below zero while the adjusted test stays above its threshold.
 The focal matrix marks the adjusted decision and the native-unit plates
 show the pointwise intervals.
 
-![Where does substituting a policy change the mean payoff relative to deterministic rules? Each cell is a candidate-minus-rule difference averaged over every focal seat in {{STUDY_FOCAL_DEALS_PER_CONFIG}} matched deal blocks for that configuration. Nonfocal seats use stochastic rules, with matched solo layouts for Klondike. Payoffs use the listed native units, including percentage points for completion. A dot marks a contrast that meets the within-configuration Holm threshold. The footer counts mean differences by sign across configurations with different outcomes. Pointwise intervals appear in the accompanying native-unit plates.](../output/figures/strategy_focal_abstract.png){#fig:strategy-focal-abstract}
+![Where does substituting a policy change the mean payoff relative to deterministic rules? Each cell is a candidate-minus-rule difference averaged over every focal seat in {{STUDY_FOCAL_DEALS_PER_CONFIG}} matched deal blocks for that configuration. Nonfocal seats use stochastic rules, with matched solo layouts for Klondike. Payoffs use the listed native units, including percentage points for completion. A dot marks a contrast that meets the within-configuration Holm threshold. The footer counts mean differences by sign across configurations with different outcomes. Pointwise intervals appear in the accompanying native-unit plates.](../../output/figures/strategy_focal_abstract.png){#fig:strategy-focal-abstract}
 
-![Focal payoff differences from Baccarat through Hanabi. Each point averages the candidate's payoff minus deterministic rules across matched seats and {{STUDY_FOCAL_DEALS_PER_CONFIG}} deal blocks. Rows identify policies and each horizontal axis uses the named game's native unit. Bars are pointwise percentile intervals resampling complete deals. Other seats use stochastic rules. The continuation gives Hearts through UNO under the same comparison.](../output/figures/study_paired_payoffs.png){#fig:study-paired-payoffs}
+![Focal payoff differences from Baccarat through Hanabi. Each point averages the candidate's payoff minus deterministic rules across matched seats and {{STUDY_FOCAL_DEALS_PER_CONFIG}} deal blocks. Rows identify policies and each horizontal axis uses the named game's native unit. Bars are pointwise percentile intervals resampling complete deals. Other seats use stochastic rules. The continuation gives Hearts through UNO under the same comparison.](../../output/figures/study_paired_payoffs.png){#fig:study-paired-payoffs}
 
-![Focal payoff differences from Hearts through UNO. Each point averages the candidate's payoff minus deterministic rules across matched seats and {{STUDY_FOCAL_DEALS_PER_CONFIG}} deal blocks. Rows identify policies and horizontal axes use native units, including completion percentage points for Klondike. Bars are pointwise percentile intervals resampling complete deals. Other seats use stochastic rules, with matched solo layouts in Klondike. Compare directions within the named configuration and roster.](../output/figures/study_paired_payoffs_continued.png){#fig:study-paired-payoffs-continued}
+![Focal payoff differences from Hearts through UNO. Each point averages the candidate's payoff minus deterministic rules across matched seats and {{STUDY_FOCAL_DEALS_PER_CONFIG}} deal blocks. Rows identify policies and horizontal axes use native units, including completion percentage points for Klondike. Bars are pointwise percentile intervals resampling complete deals. Other seats use stochastic rules, with matched solo layouts in Klondike. Compare directions within the named configuration and roster.](../../output/figures/study_paired_payoffs_continued.png){#fig:study-paired-payoffs-continued}
 
 ## Head-to-head expected-score ratings within the eligible games
 
@@ -116,9 +116,9 @@ episodes and lost {{STUDY_UNO_GNN_LOSSES}} against the neural policy. The
 focal UNO experiment instead compares each policy while keeping the
 stochastic peer fixed. The two results answer different questions.
 
-![How much score did each policy earn against a particular opponent? Rows identify the policy pair and columns the game. Dots give the first policy's observed share of points and lines give pointwise confidence intervals resampled by deal. A win earns full credit and a draw half. Both seat assignments from each of {{STUDY_RATING_DEALS_PER_PAIR}} matched deals remain in the same block. The highlighted GNN versus neural row changes across games. The arrows trace the directions of the observed Five-card Draw cycle. The displayed intervals describe individual pairings.](../output/figures/strategy_matchup_abstract.png){#fig:strategy-matchup-abstract}
+![How much score did each policy earn against a particular opponent? Rows identify the policy pair and columns the game. Dots give the first policy's observed share of points and lines give pointwise confidence intervals resampled by deal. A win earns full credit and a draw half. Both seat assignments from each of {{STUDY_RATING_DEALS_PER_PAIR}} matched deals remain in the same block. The highlighted GNN versus neural row changes across games. The arrows trace the directions of the observed Five-card Draw cycle. The displayed intervals describe individual pairings.](../../output/figures/strategy_matchup_abstract.png){#fig:strategy-matchup-abstract}
 
-![Head-to-head results from the committed benchmark study. Points place each policy on the horizontal Elo scale using a separate Bradley–Terry fit for each eligible two-seat game. A win earns full credit and a tie half. Bars give pointwise confidence intervals from refitting after resampling complete deals with both seat assignments and all pairs. The dashed line marks the within-game rating center. Each fit summarizes its own roster.](../output/figures/study_head_to_head.png){#fig:study-head-to-head}
+![Head-to-head results from the committed benchmark study. Points place each policy on the horizontal Elo scale using a separate Bradley–Terry fit for each eligible two-seat game. A win earns full credit and a tie half. Bars give pointwise confidence intervals from refitting after resampling complete deals with both seat assignments and all pairs. The dashed line marks the within-game rating center. Each fit summarizes its own roster.](../../output/figures/study_head_to_head.png){#fig:study-head-to-head}
 
 ## Robustness across independent checkpoints, held-out deals, and peer rosters
 
@@ -153,9 +153,9 @@ peers. These are descriptive contrasts within the tested rosters. The
 head-to-head rating arm below estimates a separate quantity from direct
 competition.
 
-![Peer-roster sensitivity from Baccarat through Hanabi. Each point is the seat-averaged candidate payoff minus deterministic rules on {{ROBUST_EVAL_DEALS}} shared held-out deals per configuration. Rows identify policies, and marker shapes and offsets distinguish peer rosters. Horizontal axes use native payoff units. Pointwise intervals resample complete deals for fixed policies and both the {{ROBUST_TRAIN_SEEDS}} training checkpoints and deals for neural RL. Compare roster estimates within the same rules and payoff scale.](../output/figures/robustness_focal.png){#fig:robustness-focal}
+![Peer-roster sensitivity from Baccarat through Hanabi. Each point is the seat-averaged candidate payoff minus deterministic rules on {{ROBUST_EVAL_DEALS}} shared held-out deals per configuration. Rows identify policies, and marker shapes and offsets distinguish peer rosters. Horizontal axes use native payoff units. Pointwise intervals resample complete deals for fixed policies and both the {{ROBUST_TRAIN_SEEDS}} training checkpoints and deals for neural RL. Compare roster estimates within the same rules and payoff scale.](../../output/figures/robustness_focal.png){#fig:robustness-focal}
 
-![Peer-roster sensitivity from Hearts through UNO. Each point is the seat-averaged candidate payoff minus deterministic rules on {{ROBUST_EVAL_DEALS}} shared held-out deals per configuration. Rows identify policies, and marker shapes and offsets distinguish peer rosters or solo layouts. Horizontal axes use native payoff units. Pointwise intervals resample complete deals for fixed policies and both the {{ROBUST_TRAIN_SEEDS}} training checkpoints and deals for neural RL. The Klondike panel compares policies on solo layouts.](../output/figures/robustness_focal_continued.png){#fig:robustness-focal-continued}
+![Peer-roster sensitivity from Hearts through UNO. Each point is the seat-averaged candidate payoff minus deterministic rules on {{ROBUST_EVAL_DEALS}} shared held-out deals per configuration. Rows identify policies, and marker shapes and offsets distinguish peer rosters or solo layouts. Horizontal axes use native payoff units. Pointwise intervals resample complete deals for fixed policies and both the {{ROBUST_TRAIN_SEEDS}} training checkpoints and deals for neural RL. The Klondike panel compares policies on solo layouts.](../../output/figures/robustness_focal_continued.png){#fig:robustness-focal-continued}
 
 The seed comparison [@fig:robustness-seeds] retains checkpoint-level
 directions. Each segment counts how many checkpoint means are below, equal
@@ -169,7 +169,7 @@ one sign. The directions are descriptive, and a tie refers to the observed
 mean difference. The dashboard retains the point estimate and deal interval
 for each checkpoint.
 
-![Checkpoint-level payoff directions from the committed strategy robustness study. Rows identify the game and seat count, and columns identify the fixed peer roster or solo-layout condition. Within each cell, labels count trained neural policies whose held-out mean was below, equal to, or above the fixed comparator, and segment widths show their shares. Means use each game's native payoff. Counts describe the tested checkpoints, and blank cells denote untested conditions.](../output/figures/robustness_seeds.png){#fig:robustness-seeds}
+![Checkpoint-level payoff directions from the committed strategy robustness study. Rows identify the game and seat count, and columns identify the fixed peer roster or solo-layout condition. Within each cell, labels count trained neural policies whose held-out mean was below, equal to, or above the fixed comparator, and segment widths show their shares. Means use each game's native payoff. Counts describe the tested checkpoints, and blank cells denote untested conditions.](../../output/figures/robustness_seeds.png){#fig:robustness-seeds}
 
 ## Head-to-head rating sensitivity at measured trainable parameter counts
 
@@ -183,7 +183,7 @@ of fixed GNN tensor cells is displayed separately for each game. Exact
 coordinates keep a shared parameter count visible even where rating
 markers overlap.
 
-![Within-game rating sensitivity from the committed strategy robustness study. The horizontal axis counts trainable scalars, and the vertical axis gives Elo-scale Bradley–Terry ratings from seat-swapped play. Points come from separate fits, each combining one independent neural checkpoint with the fixed roster. Points can coincide. Segments show the observed minimum and maximum ratings across fits, and dashed lines mark the rating centers. The GNN's fixed tensor cell count appears separately.](../output/figures/robustness_ratings.png){#fig:robustness-ratings}
+![Within-game rating sensitivity from the committed strategy robustness study. The horizontal axis counts trainable scalars, and the vertical axis gives Elo-scale Bradley–Terry ratings from seat-swapped play. Points come from separate fits, each combining one independent neural checkpoint with the fixed roster. Points can coincide. Segments show the observed minimum and maximum ratings across fits, and dashed lines mark the rating centers. The GNN's fixed tensor cell count appears separately.](../../output/figures/robustness_ratings.png){#fig:robustness-ratings}
 
 ## Held-out learning curves and the size of the adaptive model families
 
@@ -232,9 +232,9 @@ negative configuration means, with {{LEARNING_AB_RL_INCLUDES}}
 intervals including zero. The dashboard shows all four checkpoint
 series for this contrast.
 
-![How does the held-out payoff contrast change with training exposure from Baccarat through Hanabi? The horizontal axis counts completed training episodes per policy and run. Points show seat-averaged payoff minus fixed GNN in each configuration's native unit. Ribbons give pointwise percentile intervals from resampling {{LEARNING_SEEDS}} training runs and {{LEARNING_HELDOUT}} shared held-out deals per configuration. Peers use stochastic rules. Overlapping curves can have coincident means.](../output/figures/gnn_learning_curves.png){#fig:gnn-learning-curves}
+![How does the held-out payoff contrast change with training exposure from Baccarat through Hanabi? The horizontal axis counts completed training episodes per policy and run. Points show seat-averaged payoff minus fixed GNN in each configuration's native unit. Ribbons give pointwise percentile intervals from resampling {{LEARNING_SEEDS}} training runs and {{LEARNING_HELDOUT}} shared held-out deals per configuration. Peers use stochastic rules. Overlapping curves can have coincident means.](../../output/figures/gnn_learning_curves.png){#fig:gnn-learning-curves}
 
-![Held-out payoff contrasts from Hearts through UNO by training exposure. The horizontal axis counts completed training episodes per policy and run, and points show seat-averaged payoff minus fixed GNN in each configuration's native unit. Ribbons give pointwise percentile intervals resampling {{LEARNING_SEEDS}} training runs and {{LEARNING_HELDOUT}} shared held-out deals per configuration. Peers use stochastic rules, with matched solo layouts for Klondike. The intervals apply to individual checkpoints on this shared schedule.](../output/figures/gnn_learning_curves_continued.png){#fig:gnn-learning-curves-continued}
+![Held-out payoff contrasts from Hearts through UNO by training exposure. The horizontal axis counts completed training episodes per policy and run, and points show seat-averaged payoff minus fixed GNN in each configuration's native unit. Ribbons give pointwise percentile intervals resampling {{LEARNING_SEEDS}} training runs and {{LEARNING_HELDOUT}} shared held-out deals per configuration. Peers use stochastic rules, with matched solo layouts for Klondike. The intervals apply to individual checkpoints on this shared schedule.](../../output/figures/gnn_learning_curves_continued.png){#fig:gnn-learning-curves-continued}
 
 ### Archived payoffs by training seed and deal block {#recorded-payoffs-within-training-seeds-and-deals}
 
@@ -273,7 +273,7 @@ the rows statistically. The display describes variation within the
 retained experiment, alongside the pooled pointwise interval in
 [@fig:gnn-learning-curves].
 
-![Which parts of the pooled learning results vary across seeds and deals? In the upper panel, marks show joint A/B minus fixed GNN in team points, averaged over focal seats within each of {{ARCHIVED_HANABI_DEALS_PER_SEED}} aligned held-out Hanabi deals per training seed. Larger marks locate the seed means. The lower panel counts componentwise exact payoff-vector ties for A-only versus fixed GNN across {{ARCHIVED_LEARNING_SEED_DEAL_BLOCKS_PER_CONFIG}} seed–deal blocks per configuration. These are descriptive marks from the retained archive. The learning-curve plates show the pooled pointwise intervals.](../output/figures/gnn_learning_variation.png){#fig:gnn-learning-variation}
+![Which parts of the pooled learning results vary across seeds and deals? In the upper panel, marks show joint A/B minus fixed GNN in team points, averaged over focal seats within each of {{ARCHIVED_HANABI_DEALS_PER_SEED}} aligned held-out Hanabi deals per training seed. Larger marks locate the seed means. The lower panel counts componentwise exact payoff-vector ties for A-only versus fixed GNN across {{ARCHIVED_LEARNING_SEED_DEAL_BLOCKS_PER_CONFIG}} seed–deal blocks per configuration. These are descriptive marks from the retained archive. The learning-curve plates show the pooled pointwise intervals.](../../output/figures/gnn_learning_variation.png){#fig:gnn-learning-variation}
 
 The parameter inventory [@fig:gnn-learning-parameters] shows how many
 stored cells are fixed, which families are enabled for learning, and how
@@ -284,7 +284,7 @@ to {{LEARNING_CELLS_MAX}} supported cells, corresponding to
 {{LEARNING_DOF_MIN}} to {{LEARNING_DOF_MAX}} independent normalized
 coordinates across profiles.
 
-![Model inventory from the committed GNN learning-study receipt. Rows identify executable game profiles and the shared neural architecture. For joint A/B, the left panel counts stored scalars, separating fixed entries from supported learnable A and B cells. The right panel counts the independent learnable coordinates after column normalization. Each neural weight and bias is both a stored scalar and an independent parameter. Fixed GNN stores the same tensor cells as joint A/B and fits none.](../output/figures/gnn_learning_parameters.png){#fig:gnn-learning-parameters}
+![Model inventory from the committed GNN learning-study receipt. Rows identify executable game profiles and the shared neural architecture. For joint A/B, the left panel counts stored scalars, separating fixed entries from supported learnable A and B cells. The right panel counts the independent learnable coordinates after column normalization. Each neural weight and bias is both a stored scalar and an independent parameter. Fixed GNN stores the same tensor cells as joint A/B and fits none.](../../output/figures/gnn_learning_parameters.png){#fig:gnn-learning-parameters}
 
 ## Decision latency and model size on matched visible workloads
 
@@ -305,7 +305,7 @@ counts describe different classes of parameters. Readers can inspect
 the declared tensors directly and repeat the timing protocol to
 collect a fresh sample.
 
-![Decision cost in the committed policy-cost study. In the upper panel, timing cells show median wall time above p95 wall time in milliseconds on shared projected decisions. Rows identify game and seat count, columns identify policies, and color encodes p95 on a logarithmic scale. Below, squares count fixed GNN tensor cells and diamonds count fitted neural weights and biases. Each count is shared across the studied seat counts of its game. The latency percentiles describe the warmed workload on the recorded machine.](../output/figures/study_compute_cost.png){#fig:study-compute-cost}
+![Decision cost in the committed policy-cost study. In the upper panel, timing cells show median wall time above p95 wall time in milliseconds on shared projected decisions. Rows identify game and seat count, columns identify policies, and color encodes p95 on a logarithmic scale. Below, squares count fixed GNN tensor cells and diamonds count fitted neural weights and biases. Each count is shared across the studied seat counts of its game. The latency percentiles describe the warmed workload on the recorded machine.](../../output/figures/study_compute_cost.png){#fig:study-compute-cost}
 
 ## Dealer rules, shoe composition, and expected returns in Blackjack and Baccarat
 
@@ -318,7 +318,7 @@ and settlement code is correct. The committed record tests the published single-
 against the single-deck calculation and preserves the differences for the other conditions
 [@griffin1999theory].
 
-![Blackjack dealer bust probability conditional only on the upcard. The upper panel shows exact percentages under the stand-on-soft-seventeen rule for each recorded shoe model, integrating over every possible hole card. The lower panel gives each finite-shoe probability minus the infinite-shoe probability in percentage points. These distributions condition on the upcard before any peek result.](../output/figures/dealer_oracle.png){#fig:dealer-oracle}
+![Blackjack dealer bust probability conditional only on the upcard. The upper panel shows exact percentages under the stand-on-soft-seventeen rule for each recorded shoe model, integrating over every possible hole card. The lower panel gives each finite-shoe probability minus the infinite-shoe probability in percentage points. These distributions condition on the upcard before any peek result.](../../output/figures/dealer_oracle.png){#fig:dealer-oracle}
 
 The basic-strategy simulation in the validation snapshot uses
 the player's net settlement, including doubles, splits, pushes, and surrender, per initial
@@ -359,7 +359,7 @@ check compares dealt cards, both seats' payoffs, and the settlement index and ob
 payout at seat zero. The seed applies to that engine check. The edges follow from the
 enumeration.
 
-![Banker draw and stand rules in Baccarat after the opening deal yields no natural. Rows give the banker's two-card total modulo ten. The main columns give the player's third-card value, with a separate column for a player stand. D and S mark draw and stand. The rule specifies the action upon reaching each cell. Expected wager returns also depend on the probability of reaching that cell and on terminal payouts.](../output/figures/baccarat_tableau.png){#fig:baccarat-tableau}
+![Banker draw and stand rules in Baccarat after the opening deal yields no natural. Rows give the banker's two-card total modulo ten. The main columns give the player's third-card value, with a separate column for a player stand. D and S mark draw and stand. The rule specifies the action upon reaching each cell. Expected wager returns also depend on the probability of reaching that cell and on terminal payouts.](../../output/figures/baccarat_tableau.png){#fig:baccarat-tableau}
 
 ## Small-game strategic oracles and exact poker hand-class frequencies
 
@@ -402,7 +402,7 @@ larger poker games exploit public-state structure to aggregate private
 hands during traversal. The local oracles use explicit finite
 enumeration for the declared small games [@johanson2011accelerating].
 
-![Poker oracle checks from the committed Kuhn and Leduc records. Points give the seeded rule-core estimate of first-seat payoff for each averaged strategy in ante units per hand. Horizontal bars show normal-approximation intervals from the recorded Monte Carlo standard errors. The dashed references mark the analytic Kuhn value and the exhaustively evaluated Leduc profile. The Leduc reference falls just outside the plotted interval. The discrepancy from the simulated mean falls within the receipt's wider regression tolerance.](../output/figures/poker_oracles.png){#fig:poker-oracles}
+![Poker oracle checks from the committed Kuhn and Leduc records. Points give the seeded rule-core estimate of first-seat payoff for each averaged strategy in ante units per hand. Horizontal bars show normal-approximation intervals from the recorded Monte Carlo standard errors. The dashed references mark the analytic Kuhn value and the exhaustively evaluated Leduc profile. The Leduc reference falls just outside the plotted interval. The discrepancy from the simulated mean falls within the receipt's wider regression tolerance.](../../output/figures/poker_oracles.png){#fig:poker-oracles}
 
 The hand-frequency record covers {{POKER_FIVE_TOTAL}} five-card sets and
 {{POKER_SEVEN_TOTAL}} seven-card sets by exact rank-pattern decomposition. A rank pattern
@@ -418,7 +418,7 @@ Hold'em equity calculation completes the board for a specified pair of holdings 
 ties equally. A matchup table over starting-hand classes would also need to account for suit
 configurations and card removal.
 
-![Exact best-five hand frequencies for unconditioned card sets. Rows rank hand classes from straight flush to high card. Paired marks compare the shares among five-card and seven-card sets on a logarithmic horizontal scale. The table prints rounded percentages from the exhaustive class counts, and the denominators below give the enumerated set totals. Equity at specified holdings requires its own conditioning and enumeration.](../output/figures/poker_space.png){#fig:poker-space}
+![Exact best-five hand frequencies for unconditioned card sets. Rows rank hand classes from straight flush to high card. Paired marks compare the shares among five-card and seven-card sets on a logarithmic horizontal scale. The table prints rounded percentages from the exhaustive class counts, and the denominators below give the enumerated set totals. Equity at specified holdings requires its own conditioning and enumeration.](../../output/figures/poker_space.png){#fig:poker-space}
 
 ## War stopping behavior and empirical diagnostics for deck shuffles
 
@@ -431,7 +431,7 @@ reported average is conditional on termination. The record describes the observe
 and supplies no interval for either summary. A different collection order changes the
 dynamical system and can change both summaries.
 
-![Stopping and duration in the committed seeded War simulation under play-order pickup. The upper panel reports counts and shares by stop reason across all sampled games. The lower panel gives the median, mean, upper percentiles, and labeled minimum and maximum top-level battle counts among terminating games. Both panels show descriptive sample summaries.](../output/figures/war_stops.png){#fig:war-stops}
+![Stopping and duration in the committed seeded War simulation under play-order pickup. The upper panel reports counts and shares by stop reason across all sampled games. The lower panel gives the median, mean, upper percentiles, and labeled minimum and maximum top-level battle counts among terminating games. Both panels show descriptive sample summaries.](../../output/figures/war_stops.png){#fig:war-stops}
 
 The shuffle record uses {{RNG_SHUFFLES_PER_DECK}} shuffles per deck to compare the type
 counts at each position to the deck's declared multiplicities. It reports the ratio of the

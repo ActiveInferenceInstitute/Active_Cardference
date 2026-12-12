@@ -351,7 +351,7 @@ payoff answer separate questions.
 
 ## Reuse deck orders across policies and rotate seats within each deal
 
-![What changes when the same deal is played with seats exchanged? The design diagram follows one shuffled deck into both seat assignments. Later draws can differ when policies take different actions. Payoffs are averaged over the assigned seats in the game's native units, then differenced within the deal. A bootstrap draw keeps the assignments together as one observation. The design balances positions and couples the starting cards.](../output/figures/duplicate_design.png){#fig:duplicate-design}
+![What changes when the same deal is played with seats exchanged? The design diagram follows one shuffled deck into both seat assignments. Later draws can differ when policies take different actions. Payoffs are averaged over the assigned seats in the game's native units, then differenced within the deal. A bootstrap draw keeps the assignments together as one observation. The design balances positions and couples the starting cards.](../../output/figures/duplicate_design.png){#fig:duplicate-design}
 
 The harness addresses each deal by its experiment, matchup, and block identifiers beneath
 the root seed. For an engine-backed run, each seating in a block receives the same deal

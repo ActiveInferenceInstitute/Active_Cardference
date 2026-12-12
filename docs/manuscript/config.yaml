@@ -2,7 +2,7 @@
 #
 # This file links manuscript prose to the publication pipeline. Numeric values
 # in prose must be double-brace placeholders hydrated from executed analysis
-# reports (see ../docs/manuscript/rendering_pipeline.md).
+# reports (see guides/rendering_pipeline.md).
 
 paper:
   title: "Active Inference at the Card Table"

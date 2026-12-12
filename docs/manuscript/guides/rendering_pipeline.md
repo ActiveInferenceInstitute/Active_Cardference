@@ -1,23 +1,23 @@
 # Manuscript pipeline
 
-The manuscript source lives in [`../../manuscript/`](../../manuscript/); this
-directory documents how it becomes a rendered PDF, HTML reader, and receipt.
+The [manuscript source](../) and its pinned evidence produce the PDF, HTML
+reader, and render receipts described here.
 
 | Page | Contents |
 |---|---|
 | This page | Renderer lock, hydration bindings, source-current two-pass sequence, pipeline constraints, receipts |
-| [`../../manuscript/AGENTS.md`](../../manuscript/AGENTS.md) | Manuscript editing rules (file order, tokens, figures) |
+| [Manuscript editing guide](../AGENTS.md) | Manuscript editing rules (file order, tokens, figures) |
 
 ## Current status
 
 The driver verifies the Template lock and hydrates manuscript variables from
 digest-pinned receipts. The figure builder redraws the [catalogued
 figures](figure_catalogue.md) and records their input digests. See the
-[manuscript guide](README.md) for the rendered editions and evidence.
+[manuscript guide](../README.md) for the rendered editions and evidence.
 
 ## Locked producer
 
-`manuscript/config.yaml` carries the fail-closed renderer lock:
+`docs/manuscript/config.yaml` carries the fail-closed renderer lock:
 
 ```yaml
 rendering:
@@ -111,8 +111,8 @@ pass replaces the intermediate render with the hydrated artifact.
 
 ## Hydration
 
-`manuscript/hydration_bindings.json` declares every numeric token in
-`manuscript/*.md`: the receipt it comes from, the JSON extract that names the
+`docs/manuscript/hydration_bindings.json` declares every numeric token in
+`docs/manuscript/*.md`: the receipt it comes from, the JSON extract that names the
 value inside it, and the SHA-256 that receipt must have. The producer
 (`scripts/manuscript/hydrate.py`) refuses when
 
@@ -162,8 +162,8 @@ needs PyYAML and skips itself when it is absent; it writes nothing unless
 4. **Published outputs must not be git-ignored.** The stable-output inventory
    admits only artifacts a fresh clone would ship; `.gitignore` ignores
    renderer intermediates only.
-5. **Figure references are project-root-relative**
-   (`../output/figures/<file>`); bare filenames render but fail the figure
+5. **Figures resolve from the authored and staged manuscripts**
+   (`../../output/figures/<file>`); bare filenames render but fail the figure
    registry's exact-path check.
 6. **The released combined PDF is untracked, never Git-ignored.** The combined
    PDF is a `manuscript-pdfs-v1` release asset, not tracked source, but the
@@ -174,13 +174,13 @@ needs PyYAML and skips itself when it is absent; it writes nothing unless
 
 ## DOI readiness and deposit metadata
 
-The [publication guide](../publication.md) owns release preflight, the article
+The [publication guide](../../publication.md) owns release preflight, the article
 deposit and repository cross-links. Start there to prepare the source before
 running this pipeline.
 
 ### Manuscript article and software metadata
 
-Follow the [metadata procedure](../publication.md#manuscript-article-and-software-metadata)
+Follow the [metadata procedure](../../publication.md#manuscript-article-and-software-metadata)
 for the article DOI and the software citation files. Then return to the
 [source-current two-pass sequence](#source-current-two-pass-sequence).
 
