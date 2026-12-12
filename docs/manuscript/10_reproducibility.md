@@ -21,7 +21,7 @@ program that joined them.
 | Kuhn tensor data | Ordered axes, declared values, and digests for the executable Kuhn play profile | `output/figures/kuhn_play_tensors.json` |
 | Archived learning diagnostic | Per-seed Hanabi deal differences and componentwise payoff-vector agreement | `output/reports/archived_learning_diagnostics.json` |
 | Figure receipt | Source hashes and plotted output hashes | `output/figures/figure_receipt.json` |
-| Hydration binding | Digest and extraction rule for empirical prose | `manuscript/hydration_bindings.json` |
+| Hydration binding | Digest and extraction rule for empirical prose | `docs/manuscript/hydration_bindings.json` |
 | Render binding | Source tree, renderer and artifact hashes | `output/reports/render_binding.json` |
 
 Table: Artifact inventory for reproducing the reported Cardference

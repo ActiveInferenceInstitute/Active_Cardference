@@ -174,7 +174,7 @@ order. Verification of the semantics also requires the independently
 reported shape, axis labels, and binding provenance. The tensor
 digest and the document digest identify different byte sequences.
 
-![Conditional distributions in the analytical GNN probes. The rows give observations or next states, and the columns give the conditioning state. Kuhn conditions on the public betting node with focal queen and opponent jack fixed. Blackjack gives the next hand after a hit during play, with hard sixteen outlined and its bust probability called out. Leduc maps the modeled board category to its observation. Baccarat gives settlement by wager for a resolved tie. Color encodes probability on the same scale across these deterministic runtime tensor slices.](../output/figures/model_tensor_atlas.png){#fig:model-tensor-atlas}
+![Conditional distributions in the analytical GNN probes. The rows give observations or next states, and the columns give the conditioning state. Kuhn conditions on the public betting node with focal queen and opponent jack fixed. Blackjack gives the next hand after a hit during play, with hard sixteen outlined and its bust probability called out. Leduc maps the modeled board category to its observation. Baccarat gives settlement by wager for a resolved tie. Color encodes probability on the same scale across these deterministic runtime tensor slices.](../../output/figures/model_tensor_atlas.png){#fig:model-tensor-atlas}
 
 The slices in [@fig:model-tensor-atlas] retain each model's variable
 order. A selected view exposes the pattern of an actual runtime
@@ -184,7 +184,7 @@ hand, round phase, and hit-or-stand control have separate axes. The
 hand labels distinguish hard and soft totals that share a numerical
 value.
 
-![Declared forecasts in the playable GNN models. Each panel fixes the first listed move class under the neutral cue. Read down a column for the distribution over successor consequence categories conditional on the current latent outlook. Cell color uses the full-precision transition probabilities exposed by Model Lab, and the text rounds them for comparison. Each column belongs to a deterministic model tensor, with categories for ordinal decision value.](../output/figures/play_transition_atlas.png){#fig:play-transition-atlas}
+![Declared forecasts in the playable GNN models. Each panel fixes the first listed move class under the neutral cue. Read down a column for the distribution over successor consequence categories conditional on the current latent outlook. Cell color uses the full-precision transition probabilities exposed by Model Lab, and the text rounds them for comparison. Each column belongs to a deterministic model tensor, with categories for ordinal decision value.](../../output/figures/play_transition_atlas.png){#fig:play-transition-atlas}
 
 In [@fig:play-transition-atlas], each column is the forecast distribution
 after a specified control and cue, conditional on the latent outlook. The
@@ -220,7 +220,7 @@ different quantity from the mutual information in the policy score
 and from the posterior uncertainty of an opponent's card at a
 specific decision.
 
-![Predicted observations under the analytical probes' base factor priors. Each strip shows one modality in tensor order. Gray marks positions outside its category list, and white marks categories with zero probability. The points give Shannon entropy in bits. The support column counts positive-probability categories out of the total. The Leduc board prediction concentrates on the category for no board card yet. These predictions marginalize the likelihood before conditioning on a hand or applying a policy.](../output/figures/base_prior_predictive.png){#fig:base-prior-predictive}
+![Predicted observations under the analytical probes' base factor priors. Each strip shows one modality in tensor order. Gray marks positions outside its category list, and white marks categories with zero probability. The points give Shannon entropy in bits. The support column counts positive-probability categories out of the total. The Leduc board prediction concentrates on the category for no board card yet. These predictions marginalize the likelihood before conditioning on a hand or applying a policy.](../../output/figures/base_prior_predictive.png){#fig:base-prior-predictive}
 
 In [@fig:base-prior-predictive], modalities with a deterministic
 initial readout contrast with modalities whose initial prediction
@@ -256,7 +256,7 @@ arrays under the specified game assumptions. The seat-level audit
 separately checks decisions using live game observations and legal moves
 [@fig:gnn-execution-paths; @fig:model-inference-audit].
 
-![How Cardference runs and checks a GNN declaration. The application reads verified document bytes with the pinned upstream parser. Cardference binds the parsed structure and parameters with the card-game metadata, and NumPy updates beliefs and scores policies using the engine's seat evidence. Model Lab inspects the bound arrays. The conformance gate compares this binding with the local reference reader on the same document and runs both models with synthetic observations and shared modeled controls. The receipt identifies the source document and comparison. Separate fixtures exercise optional pymdp.](../output/figures/gnn_execution_paths.png){#fig:gnn-execution-paths}
+![How Cardference runs and checks a GNN declaration. The application reads verified document bytes with the pinned upstream parser. Cardference binds the parsed structure and parameters with the card-game metadata, and NumPy updates beliefs and scores policies using the engine's seat evidence. Model Lab inspects the bound arrays. The conformance gate compares this binding with the local reference reader on the same document and runs both models with synthetic observations and shared modeled controls. The receipt identifies the source document and comparison. Separate fixtures exercise optional pymdp.](../../output/figures/gnn_execution_paths.png){#fig:gnn-execution-paths}
 
 GNN's `run_pymdp_simulation` reference entry point consumes a categorical
 likelihood with observation and state axes, along with its associated

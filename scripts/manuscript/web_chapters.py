@@ -29,7 +29,7 @@ _VOID = frozenset(
         "wbr",
     ]
 )
-_SOURCE_DIRS = {Path("manuscript"), Path("output/manuscript")}
+_SOURCE_DIRS = {Path("docs/manuscript"), Path("output/manuscript")}
 Attributes = list[tuple[str, str | None]]
 
 

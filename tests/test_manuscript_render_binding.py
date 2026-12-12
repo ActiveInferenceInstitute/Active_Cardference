@@ -215,7 +215,7 @@ def test_web_edition_updates_the_title_block_and_figure_links(tmp_path: Path) ->
     composition.parent.mkdir()
     composition.write_text(json.dumps({
         "schema_version": "template-manuscript-composition-v1",
-        "ordered_inputs": [{"path": "manuscript/01_introduction.md"}],
+        "ordered_inputs": [{"path": "docs/manuscript/01_introduction.md"}],
     }), encoding="utf-8")
     section = index.with_name("manuscript__01_introduction.html")
     section.write_text(

@@ -49,7 +49,7 @@ def _write_repo(tmp_path: Path, prose: str, *, pinned: str | None = None) -> tup
         )
     ]
     bindings = {"schema_version": "manuscript-hydration-bindings-v1", "claims": claims}
-    manuscript = tmp_path / "manuscript"
+    manuscript = tmp_path / "docs" / "manuscript"
     manuscript.mkdir(parents=True, exist_ok=True)
     (manuscript / "hydration_bindings.json").write_text(json.dumps(bindings), encoding="utf-8")
     (manuscript / "00_body.md").write_text(prose, encoding="utf-8")

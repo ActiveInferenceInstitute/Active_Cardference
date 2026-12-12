@@ -164,7 +164,7 @@ kinds of event to form beliefs about the unobserved hands. Their treatment
 then depends on the player policies used in the search
 [@southey2005bayes; @brown2020rebel].
 
-![When information becomes available in heads-up fixed-limit poker. The declared phases run left to right, with diamonds marking opportunities to deal or reveal cards. In Five-card Draw, replacements are private and the draw count is public. In Texas Hold’em, the successive board counts are public, hole cards stay private until showdown, and the nonbutton seat opens the postflop betting rounds. A fold can settle either game early.](../output/figures/poker_rounds.png){#fig:poker-rounds}
+![When information becomes available in heads-up fixed-limit poker. The declared phases run left to right, with diamonds marking opportunities to deal or reveal cards. In Five-card Draw, replacements are private and the draw count is public. In Texas Hold’em, the successive board counts are public, hole cards stay private until showdown, and the nonbutton seat opens the postflop betting rounds. A fold can settle either game early.](../../output/figures/poker_rounds.png){#fig:poker-rounds}
 
 ## How the dashboard takes a human decision through the episode runner
 

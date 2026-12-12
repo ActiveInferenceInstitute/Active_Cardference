@@ -58,6 +58,6 @@ thread settings, timer scope, warmup and legal action workload with any
 comparison. The decision-cost report also separates the automatic War path
 from policy latency.
 
-The [manuscript rendering pipeline](../manuscript/rendering_pipeline.md)
+The [manuscript rendering pipeline](../manuscript/guides/rendering_pipeline.md)
 describes how figure, hydration and render receipts bind reported study
 artifacts to the manuscript and web release.
