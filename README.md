@@ -114,23 +114,29 @@ from gnn_cards.aif import build_game_gnn_agent
 from gnn_cards.agents.random import RandomAgent
 from gnn_cards.core.rng import SeedTree
 from gnn_cards.engine import Orchestrator
+from gnn_cards.engine.replay import state_digest
 from gnn_cards.games import load_game
 
 agent = build_game_gnn_agent("kuhn", seat=0, players=2)
 engine = Orchestrator(load_game("kuhn"), [agent, RandomAgent()], SeedTree(7))
-result = engine.play_episode(deal_id=0)
-final_state = engine.replay(result)
+result, final_state, _ = engine.run_episode(deal_id=0)
+replayed_state = engine.replay(result)
+assert state_digest(replayed_state) == state_digest(final_state) == result.metadata["state_digest"]
+assert engine.hooks.is_terminal(replayed_state)
+assert engine.hooks.payoffs(replayed_state) == result.payoffs
 print(result.payoffs)
 decision = agent.history[0]
 print(decision.posterior, decision.neg_efe, decision.q_pi, decision.action)
 ```
 
-Run a paired comparison with duplicate deals and an explicit root seed.
+Run a paired comparison with duplicate deals, an explicit root seed, and a fresh output directory.
 
 ```bash
-uv run python -m gnn_cards.bench.compare --game kuhn \
+run_dir=$(mktemp -d)
+uv run --locked python -m gnn_cards.bench.compare --game kuhn \
   --agents random,first-legal --reference random --deals 20 --root-seed 7 \
-  --out docs/_build/cards-bench/kuhn.json --report docs/_build/cards-bench/kuhn.md
+  --out "$run_dir/kuhn.json" --report "$run_dir/kuhn.md"
+printf 'Receipts in %s\n' "$run_dir"
 ```
 
 For a fixed heads-up Hold’em matchup, `gnn_cards.eval.equity.holdem_equity`
