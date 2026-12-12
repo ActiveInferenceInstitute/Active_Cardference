@@ -402,8 +402,8 @@ def _arm_manuscript() -> int:
         return 1
     if not pdf.is_file():
         print(
-            "gate: the manuscript PDF is a release asset and is absent; run\n"
-            "    scripts/fetch_release_assets.sh",
+            "gate: the current manuscript PDF is absent; follow the locked render in\n"
+            "    docs/manuscript/guides/rendering_pipeline.md",
             file=sys.stderr,
         )
         return 2
