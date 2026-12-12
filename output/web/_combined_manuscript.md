@@ -355,7 +355,7 @@ these classical validation records.
 ![Examples of three validation designs. The Blackjack panel shows player return per unit initially staked for 1,000,000 independently shuffled rounds. Its interval describes sampling uncertainty, the shaded band is the acceptance range for the mean, and the dashed line is the recorded literature reference. The Baccarat bars give exact house edges checked by an independent analyzer, with paired seeded engine and rule-core checks for the fixed banker and tie wagers. Each shuffle point is the largest marginal position discrepancy for one deck divided by its own calibrated cutoff. These designs check distinct properties of the declared rules and sampler.](../figures/validation_atlas.png){#fig:validation-atlas}
 
 The numeric claims are rendered from the committed JSON records using
-`manuscript/hydration_bindings.json`. For example, the blackjack record's SHA-256 prefix is
+`docs/manuscript/hydration_bindings.json`. For example, the blackjack record's SHA-256 prefix is
 3b3eda30. Hydration verifies the full digest and the field selected
 for each value. Each record gives its generating command and the inputs relevant to its
 calculation. The benchmark design chapter defines which changes in agent
@@ -2994,7 +2994,7 @@ program that joined them.
 | Kuhn tensor data | Ordered axes, declared values, and digests for the executable Kuhn play profile | `../figures/kuhn_play_tensors.json` |
 | Archived learning diagnostic | Per-seed Hanabi deal differences and componentwise payoff-vector agreement | `output/reports/archived_learning_diagnostics.json` |
 | Figure receipt | Source hashes and plotted output hashes | `../figures/figure_receipt.json` |
-| Hydration binding | Digest and extraction rule for empirical prose | `manuscript/hydration_bindings.json` |
+| Hydration binding | Digest and extraction rule for empirical prose | `docs/manuscript/hydration_bindings.json` |
 | Render binding | Source tree, renderer and artifact hashes | `output/reports/render_binding.json` |
 
 Table: Artifact inventory for reproducing the reported Cardference

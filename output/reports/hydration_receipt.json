@@ -1,6 +1,6 @@
 {
-  "bindings_path": "manuscript/hydration_bindings.json",
-  "bindings_sha256": "0e7fd99159695f6bd8a88139b32a127876e63b2c47931a88a93e1b37f9ded2fc",
+  "bindings_path": "docs/manuscript/hydration_bindings.json",
+  "bindings_sha256": "c5545e065669e9fc2146cdbf20962d771284e286d1c58b34b27ad732a7ea3253",
   "claims": [
     {
       "extract": {
@@ -1684,10 +1684,10 @@
     }
   ],
   "declared_but_unused": [],
-  "generated_at_utc": "2026-12-09T23:02:45Z",
+  "generated_at_utc": "2026-12-12T20:12:58Z",
   "producer": "scripts/manuscript/hydrate.py",
   "schema_version": "manuscript-hydration-receipt-v1",
-  "source_date_epoch": "1796857365",
+  "source_date_epoch": "1797106378",
   "tokens_in_prose": {
     "ARCHIVED_HANABI_DEALS_PER_SEED": [
       "08_results.md",
