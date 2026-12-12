@@ -93,4 +93,4 @@ uv run --locked python -B scripts/manuscript/build_robustness_evidence.py \
   fixed tensor cells and the runtime's trainable count are separate fields.
 
 For the figure and hydration steps, see the
-[manuscript pipeline](../manuscript/rendering_pipeline.md).
+[manuscript pipeline](../manuscript/guides/rendering_pipeline.md).

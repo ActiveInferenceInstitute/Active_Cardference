@@ -5,20 +5,23 @@
 - [Zenodo article and version DOI](https://doi.org/10.5281/zenodo.24837982)
 - [GitHub release and complete offline archive](https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/tag/paper-v1)
 
-- [Manuscript PDF](https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/download/manuscript-pdfs-v1/active_cardference_combined.pdf)
+- [Archived combined PDF](https://github.com/ActiveInferenceInstitute/Active_Cardference/releases/download/manuscript-pdfs-v1/active_cardference_combined.pdf)
 - [HTML reader](../../output/web/index.html)
-- [Figure catalogue](figure_catalogue.md)
+- [Figure catalogue](guides/figure_catalogue.md)
 
-The combined PDF is a release asset, not tracked source: clone, then restore it
-at the bound path with `scripts/fetch_release_assets.sh`, which verifies the
-SHA-256 recorded in
-[`output/pdf/release-manifest.tsv`](../../output/pdf/release-manifest.tsv). Keep
-the restored file untracked but not Git-ignored so the locked renderer can admit
-it to the stable inventory; `./run.sh manuscript` refuses a tracked copy. The
-`manuscript-pdfs-v1` release carries the re-bound render of the post-Preprint-v1
-source tree; `output/reports/render_binding.json` names the source commit and
-artifact digests it describes. The Zenodo DOI above remains the published
-Preprint v1 edition, and its PDF is not byte-identical to this release asset.
+The Zenodo DOI identifies the published Preprint v1. The archived combined
+PDF above is a separate render from the source revision
+[`a919798`](https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/a91979884f614f54d819b328e9fe4a98c78355bc).
+Use `scripts/fetch_release_assets.sh` from the
+[checkout carrying the archive manifest](https://github.com/ActiveInferenceInstitute/Active_Cardference/tree/cf070c5ae94852e124fb35412af70e681875588b)
+to restore the archived bytes and verify their
+[SHA-256](../../output/pdf/release-manifest.tsv).
+
+To verify this checkout, run the [locked two-pass render](guides/rendering_pipeline.md#source-current-two-pass-sequence).
+It generates the current PDF and web reader together and records their source
+and digests in the [render binding](../../output/reports/render_binding.json).
+The current PDF stays untracked and visible to the renderer's artifact
+inventory.
 
 For offline reading, keep the complete `output/` directory together and open
 `output/web/index.html`. The combined reader supplies the numbered sections and
@@ -28,7 +31,10 @@ notices](../licensing.md#offline-reader-assets) when sharing a copy.
 
 ## Follow a result to its evidence
 
-- [Reproducibility section](../../manuscript/10_reproducibility.md) maps claims
+See the [paper source index](../documentation-index.md#manuscript-and-publication)
+for the editable sections, frontispieces, and preamble.
+
+- [Reproducibility section](10_reproducibility.md) maps claims
   to the underlying artifacts and recorded commands.
 - [Benchmark study](../benchmarks/README.md) covers the protocol, reported
   comparisons, and how to reproduce the receipts.
@@ -39,8 +45,8 @@ notices](../licensing.md#offline-reader-assets) when sharing a copy.
 
 ## Build or prepare a release
 
-Use the [rendering pipeline](rendering_pipeline.md) for the locked Template,
+Use the [rendering pipeline](guides/rendering_pipeline.md) for the locked Template,
 hydration, two-pass render, and release binding check. The [manuscript editing
-guide](../../manuscript/AGENTS.md) owns source conventions. The [publication
+guide](AGENTS.md) owns source conventions. The [publication
 guide](../publication.md) covers article metadata, software citation, and the
 final review before publication.

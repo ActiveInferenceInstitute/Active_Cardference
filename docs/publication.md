@@ -2,13 +2,13 @@
 
 Use the [manuscript guide](manuscript/README.md) to review the current edition.
 This page gives the preflight for a public release. The [rendering
-pipeline](manuscript/rendering_pipeline.md) owns the local build and receipt
+pipeline](manuscript/guides/rendering_pipeline.md) owns the local build and receipt
 commands.
 
 ## Agree on the release scope
 
 - **Article editor.** Review the author, affiliations, ORCID, title, abstract,
-  and article license against [the manuscript configuration](../manuscript/config.yaml).
+  and article license against [the manuscript configuration](manuscript/config.yaml).
   Assign the first public preprint as article revision 1. The software package
   has its own version, currently `0.2.0` in [the package metadata](../pyproject.toml).
 - **Repository owner.** Approve the tree, history, archive contents, and
@@ -28,8 +28,8 @@ are separate release decisions from the preprint deposit.
 
 For an approved Zenodo v1 preprint deposit, reserve the manuscript version DOI.
 Use `publication.zenodo_description` from
-[the manuscript configuration](../manuscript/config.yaml) for the description.
-Keep it aligned with the [paper abstract](../manuscript/00_abstract.md). The
+[the manuscript configuration](manuscript/config.yaml) for the description.
+Keep it aligned with the [paper abstract](manuscript/00_abstract.md). The
 `publication.repository_url` field supplies the repository identifier for
 metadata exports. Give `publication.github_repository` the same repository.
 Set `upload_type: publication` and `publication_type: preprint` for a
@@ -43,7 +43,7 @@ For a software metadata refresh, use the locked Template exporter with the
 article DOI removed from an in-memory copy of the config. Otherwise the
 exporter assigns that article identifier to the software citation and deposit
 metadata. Use the `TEMPLATE_REPO` and `CARD_MOUNT` paths from the
-[rendering guide](manuscript/rendering_pipeline.md#mount-the-cardference-source).
+[rendering guide](manuscript/guides/rendering_pipeline.md#mount-the-cardference-source).
 
 ```bash
 cd "$TEMPLATE_REPO"
@@ -60,7 +60,7 @@ from infrastructure.publishing.metadata.metadata_export import (
 )
 
 project = Path(sys.argv[1])
-config = yaml.safe_load((project / "manuscript/config.yaml").read_text(encoding="utf-8"))
+config = yaml.safe_load((project / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
 config["publication"].pop("doi", None)
 citation_path = project / "CITATION.cff"
 codemeta_path = project / "codemeta.json"
@@ -91,9 +91,9 @@ edition.
 
 ## Verify the publication candidate
 
-1. Run the [source-current two-pass render](manuscript/rendering_pipeline.md#source-current-two-pass-sequence)
+1. Run the [source-current two-pass render](manuscript/guides/rendering_pipeline.md#source-current-two-pass-sequence)
    on the committed release source. Refresh the [artifact
-   manifest](manuscript/rendering_pipeline.md#artifact-manifest) and run
+   manifest](manuscript/guides/rendering_pipeline.md#artifact-manifest) and run
    `./run.sh manuscript` to verify the final binding.
 2. Review the PDF against the draft deposit and open the HTML from an offline
    copy of the complete output tree. Include the [third-party notices and

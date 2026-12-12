@@ -38,10 +38,10 @@ diagnostics exercise repeated positions,
 multiplicities, and seed addressing. The results chapter describes the scope of
 these classical validation records.
 
-![Examples of three validation designs. The Blackjack panel shows player return per unit initially staked for {{BLACKJACK_EDGE_ROUNDS}} independently shuffled rounds. Its interval describes sampling uncertainty, the shaded band is the acceptance range for the mean, and the dashed line is the recorded literature reference. The Baccarat bars give exact house edges checked by an independent analyzer, with paired seeded engine and rule-core checks for the fixed banker and tie wagers. Each shuffle point is the largest marginal position discrepancy for one deck divided by its own calibrated cutoff. These designs check distinct properties of the declared rules and sampler.](../output/figures/validation_atlas.png){#fig:validation-atlas}
+![Examples of three validation designs. The Blackjack panel shows player return per unit initially staked for {{BLACKJACK_EDGE_ROUNDS}} independently shuffled rounds. Its interval describes sampling uncertainty, the shaded band is the acceptance range for the mean, and the dashed line is the recorded literature reference. The Baccarat bars give exact house edges checked by an independent analyzer, with paired seeded engine and rule-core checks for the fixed banker and tie wagers. Each shuffle point is the largest marginal position discrepancy for one deck divided by its own calibrated cutoff. These designs check distinct properties of the declared rules and sampler.](../../output/figures/validation_atlas.png){#fig:validation-atlas}
 
 The numeric claims are rendered from the committed JSON records using
-`manuscript/hydration_bindings.json`. For example, the blackjack record's SHA-256 prefix is
+`docs/manuscript/hydration_bindings.json`. For example, the blackjack record's SHA-256 prefix is
 {{BLACKJACK_RECORD_SHA256_SHORT}}. Hydration verifies the full digest and the field selected
 for each value. Each record gives its generating command and the inputs relevant to its
 calculation. The benchmark design chapter defines which changes in agent

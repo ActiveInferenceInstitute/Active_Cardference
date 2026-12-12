@@ -15,7 +15,7 @@ recorded measurements.
 - [`CONTRIBUTING.md`](../CONTRIBUTING.md) — branch, gate, and review rules.
 - [`TODO.md`](../TODO.md) — owner-facing backlog.
 - [`../.github/GNN.md`](../.github/GNN.md) — what the conformance job parses.
-- [`../manuscript/AGENTS.md`](../manuscript/AGENTS.md) — manuscript editing rules.
+- [`../manuscript/AGENTS.md`](manuscript/AGENTS.md) — manuscript editing rules.
 - [`../tests/README.md`](../tests/README.md) — test areas, markers, and related gates.
 
 ## Gates and evidence
@@ -56,11 +56,30 @@ recorded measurements.
 ## Manuscript and publication
 
 - [`manuscript/README.md`](manuscript/README.md) — PDF, offline reader, and evidence links.
-- [Manuscript figure catalogue](manuscript/figure_catalogue.md) — full-size figures and their evidence.
-- [`manuscript/rendering_pipeline.md`](manuscript/rendering_pipeline.md) — locked
+- [Manuscript figure catalogue](manuscript/guides/figure_catalogue.md) — full-size figures and their evidence.
+- [`manuscript/guides/rendering_pipeline.md`](manuscript/guides/rendering_pipeline.md) — locked
   producer, hydration bindings, two-pass sequence, and render receipt contract.
 - [`publication.md`](publication.md) — release scope, article and software metadata, and final review.
 - [`licensing.md`](licensing.md) — project, runtime, and bundled reader terms.
+
+Paper sources in reading order.
+
+- [Abstract](manuscript/00_abstract.md)
+- [Frontispieces for the engine](manuscript/front_engine.md) and [inference](manuscript/front_inference.md)
+- [Introduction](manuscript/01_introduction.md)
+- [Validation snapshot](manuscript/02_validation_snapshot.md)
+- [Game model](manuscript/03_game_model.md)
+- [Engine](manuscript/04_engine.md)
+- [Active inference](manuscript/05_active_inference.md)
+- [GNN binding](manuscript/06_gnn_binding.md)
+- [Benchmark methods](manuscript/07_benchmark_methods.md)
+- [Results](manuscript/08_results.md)
+- [Discussion](manuscript/09_discussion.md)
+- [Reproducibility](manuscript/10_reproducibility.md)
+- [Conclusion](manuscript/11_conclusion.md)
+- [GNN supplement](manuscript/12_gnn_supplement.md)
+- [References](manuscript/99_references.md)
+- [LaTeX preamble](manuscript/preamble.md)
 
 ## This index
 

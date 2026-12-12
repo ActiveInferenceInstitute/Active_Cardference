@@ -38,8 +38,7 @@ the package. See [`docs/architecture.md`](docs/architecture.md).
 | `src/gnn_cards/spec.py` | Upstream GNN parser adapter and local conformance reader | core engine |
 | `specs/` | GNN pin and GNN agent specifications | core engine |
 | `scripts/` | GNN conformance validator and parser probe | core engine |
-| `manuscript/` | Manuscript source, render configuration, fail-closed producer lock | manuscript/publication |
-| `docs/manuscript/` | Manuscript pipeline documentation (sequence, constraints, receipts) | manuscript/publication |
+| `docs/manuscript/` | Editable paper, reader guide, render configuration, and fail-closed producer lock | manuscript/publication |
 | `scripts/manuscript/` | Locked-producer render driver | manuscript/publication |
 
 Every module directory has its own `AGENTS.md` with local rules and API notes.
@@ -166,7 +165,7 @@ and manuscript reproduction. The sdist provides the installable package.
 - Authoritative handoff: [`docs/design/handoff-v0.1.md`](docs/design/handoff-v0.1.md)
 - Generated validation receipts: `docs/_build/gnn/validation-receipt.json`
   (gitignored)
-- Manuscript pipeline: [`docs/manuscript/rendering_pipeline.md`](docs/manuscript/rendering_pipeline.md);
+- Manuscript pipeline: [`docs/manuscript/rendering_pipeline.md`](docs/manuscript/guides/rendering_pipeline.md);
   render with `uv run python scripts/manuscript/render.py --template-root <locked checkout>`.
   The committed `output/reports/rendered_provenance.json` binds the rendered
   surfaces to their source fingerprints.

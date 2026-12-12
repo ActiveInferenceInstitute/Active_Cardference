@@ -3,7 +3,7 @@
 | To do this | Start here |
 |---|---|
 | Read the paper or open it offline | [Manuscript and reader](manuscript/README.md) |
-| Trace or reproduce a result | [Benchmark study](benchmarks/README.md) and [figure catalogue](manuscript/figure_catalogue.md) |
+| Trace or reproduce a result | [Benchmark study](benchmarks/README.md) and [figure catalogue](manuscript/guides/figure_catalogue.md) |
 | Prepare a paper or software release | [Publication guide](publication.md) and [licensing](licensing.md) |
 | Play and inspect an executable model | [Dashboard guide](dashboard.md) |
 | Configure a smaller matched tournament | [Tournament guide](tournaments.md) |
