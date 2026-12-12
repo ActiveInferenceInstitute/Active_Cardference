@@ -165,12 +165,12 @@ needs PyYAML and skips itself when it is absent; it writes nothing unless
 5. **Figures resolve from the authored and staged manuscripts**
    (`../../output/figures/<file>`); bare filenames render but fail the figure
    registry's exact-path check.
-6. **The released combined PDF is untracked, never Git-ignored.** The combined
-   PDF is a `manuscript-pdfs-v1` release asset, not tracked source, but the
-   locked stable-output inventory admits only enabled deliverables Git would
-   ship. A project-specific ignore would hide the PDF from stage 04, so the
-   path stays out of `.gitignore` and out of the index; `scripts/fetch_release_assets.sh`
-   restores it and `./run.sh manuscript` refuses a tracked copy.
+6. **Keep the combined PDF untracked.** The locked stable-output inventory
+   admits enabled deliverables Git would ship, so the PDF path stays visible
+   to Git and outside the index. `./run.sh manuscript` rejects a tracked copy.
+   Render the current PDF for this checkout. The immutable
+   `manuscript-pdfs-v1` release and `scripts/fetch_release_assets.sh` restore
+   the archived PDF for its recorded source revision.
 
 ## DOI readiness and deposit metadata
 
