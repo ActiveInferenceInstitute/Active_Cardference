@@ -33,7 +33,7 @@
 
 # Graphical abstract of two audited Kuhn decisions
 
-![Two audited openings from the same Kuhn model. Each private card updates the latent outlook. For each legal move, the forecast gives the probability of losing chips, gaining chips, or seeing little or no change, conditional on its encoded cue. The score adds expected log preference and state information gain in nats before rounding. With equal legal-policy priors, the higher score selects pass with the queen and bet with the king in these opening cases.](../figures/inference_atlas.png){#fig:inference-atlas}
+![Two audited openings from the same Kuhn model. Each private card updates the latent outlook. For each legal move, the forecast gives the probability of losing chips, gaining chips, or seeing little or no change, conditional on its encoded cue. Score S adds expected log preference and state information gain in nats before rounding. The preference normalizer cancels in the difference between these moves. With equal legal-policy priors, the higher score selects pass with the queen and bet with the king in these opening cases.](../figures/inference_atlas.png){#fig:inference-atlas}
 
 ```{=latex}
 % template-paper-frontmatter-end:2
@@ -1185,10 +1185,13 @@ Under the conditional independence of observations given the state in
 is $\sum_m H(O_m)-H(O_{1:M})$. This follows by cancelling the conditional
 entropies in the two expressions. A predictive distribution with redundant
 cues can therefore give a larger sum than the joint information gain.
-The renderer omits the policy-independent
-normalization constant and exposes a score $S(\pi)$ with the sign of
-negative expected free energy. It increases with a better predicted
-outcome or a more informative observation.
+For a fixed horizon, modality set and preference vectors, the renderer
+omits the same log normalizer for every policy. Its score $S(\pi)$ equals
+the sum of negative expected free energies plus
+$\sum_{t,m}\log\sum_o \exp C_m(o)$. The offset cancels in pairwise
+differences and in the normalized policy posterior. It can change the
+sign of an individual score. Comparing policies with different horizons
+or different sets of modalities requires an explicit check of the offsets.
 
 $$
 Q(\pi) \propto E(\pi)\exp\{\gamma S(\pi)\},
@@ -3146,7 +3149,7 @@ not expose the stock order or a seed that would reveal it.
 Regenerate the trajectory audit into a fresh file and compare it with the
 committed record before rebuilding the figures.
 
-```sh
+```{.text data-language="sh"}
 uv run python scripts/manuscript/build_inference_audit.py --out /tmp/model_inference_audit.json
 cmp /tmp/model_inference_audit.json src/gnn_cards/validation/golden/model_inference_audit.json
 ```
@@ -3171,7 +3174,7 @@ the exact payoff-vector comparisons used in [@fig:gnn-learning-variation].
 Run it against the retained archive and compare the resulting bytes
 with `output/reports/archived_learning_diagnostics.json`.
 
-```sh
+```{.text data-language="sh"}
 uv run --locked python scripts/archived_learning_diagnostics.py --check
 ```
 
@@ -3191,7 +3194,7 @@ check verifies numeric substitutions against the digests declared in the
 manuscript. The locked Template producer renders the cover, the ordered visual
 front matter, and the body from the same source used for the web reader.
 
-```sh
+```{.text data-language="sh"}
 uv run --extra plot python scripts/manuscript/build_figures.py
 uv run python scripts/manuscript/hydrate.py --check
 uv run python scripts/manuscript/render.py --template-root /path/to/locked/template
@@ -3332,7 +3335,7 @@ It computes only the consequence terms
 that differ between the legal moves in this example. Both moves share
 the outlook term and have the same policy prior.
 
-```python
+```{.text data-language="python"}
 import numpy as np
 from gnn_cards.aif.decision_models import profile_codec
 from gnn_cards.api import Observation
@@ -3377,7 +3380,7 @@ works. The following code prints the runtime parser identity, model
 document digest, and transition matrix for a favorable bet cue in the
 row and column order reported by the inspector.
 
-```python
+```{.text data-language="python"}
 import numpy as np
 from gnn_cards.dashboard.model_inspection import (
     inspect_model,
@@ -3411,7 +3414,7 @@ The next example runs complete Kuhn hands. The fixed and adaptive agents
 start from the same model and deal. The fitted checkpoint is evaluated
 under a separate seed and checked for mutation.
 
-```python
+```{.text data-language="python"}
 from gnn_cards.aif import build_game_gnn_agent
 from gnn_cards.agents.trivial import FirstLegalAgent
 from gnn_cards.core.rng import SeedTree
@@ -3464,7 +3467,7 @@ propagation in analytical Kuhn and across synthetic cue sequences for the
 shipped play models [@heins2022pymdp; @pymdp2026software]. The following
 checkout commands exercise backend equivalence and upstream conformance.
 
-```sh
+```{.text data-language="sh"}
 uv sync --locked --extra dev --extra aif
 GATE_REQUIRE_PYMDP=1 ./run.sh test
 ./run.sh gnn

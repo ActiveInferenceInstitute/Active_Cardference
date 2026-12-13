@@ -166,14 +166,14 @@
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <0ef2dd99332d6b3130770c9d13bc6cd3> <0ef2dd99332d6b3130770c9d13bc6cd3> ]}
+\special{pdf:trailerid [ <fc743a9bd3e7b05a5a45b15f0f3de884> <fc743a9bd3e7b05a5a45b15f0f3de884> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <0ef2dd99332d6b3130770c9d13bc6cd3> <0ef2dd99332d6b3130770c9d13bc6cd3> ]}
+\pdftrailer{/ID [ <fc743a9bd3e7b05a5a45b15f0f3de884> <fc743a9bd3e7b05a5a45b15f0f3de884> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <0ef2dd99332d6b3130770c9d13bc6cd3> <0ef2dd99332d6b3130770c9d13bc6cd3> ]}
+\pdfvariable trailerid {[ <fc743a9bd3e7b05a5a45b15f0f3de884> <fc743a9bd3e7b05a5a45b15f0f3de884> ]}
 \fi
 
 \title{Active Inference at the Card Table}
@@ -276,14 +276,15 @@ decisions}\label{graphical-abstract-of-two-audited-kuhn-decisions}
 
 \begin{figure}[H]
 \centering
-\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Two audited openings from the same Kuhn model. Each private card updates the latent outlook. For each legal move, the forecast gives the probability of losing chips, gaining chips, or seeing little or no change, conditional on its encoded cue. The score adds expected log preference and state information gain in nats before rounding. With equal legal-policy priors, the higher score selects pass with the queen and bet with the king in these opening cases.}]{../figures/inference_atlas.png}}
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Two audited openings from the same Kuhn model. Each private card updates the latent outlook. For each legal move, the forecast gives the probability of losing chips, gaining chips, or seeing little or no change, conditional on its encoded cue. Score S adds expected log preference and state information gain in nats before rounding. The preference normalizer cancels in the difference between these moves. With equal legal-policy priors, the higher score selects pass with the queen and bet with the king in these opening cases.}]{../figures/inference_atlas.png}}
 \caption{Two audited openings from the same Kuhn model. Each private
 card updates the latent outlook. For each legal move, the forecast gives
 the probability of losing chips, gaining chips, or seeing little or no
-change, conditional on its encoded cue. The score adds expected log
-preference and state information gain in nats before rounding. With
-equal legal-policy priors, the higher score selects pass with the queen
-and bet with the king in these opening
+change, conditional on its encoded cue. Score S adds expected log
+preference and state information gain in nats before rounding. The
+preference normalizer cancels in the difference between these moves.
+With equal legal-policy priors, the higher score selects pass with the
+queen and bet with the king in these opening
 cases.}\label{fig:inference-atlas}
 \end{figure}
 
@@ -1605,10 +1606,14 @@ eq.~\ref{eq:aif-model}, the gap between summed marginal and joint
 information gain is \(\sum_m H(O_m)-H(O_{1:M})\). This follows by
 cancelling the conditional entropies in the two expressions. A
 predictive distribution with redundant cues can therefore give a larger
-sum than the joint information gain. The renderer omits the
-policy-independent normalization constant and exposes a score \(S(\pi)\)
-with the sign of negative expected free energy. It increases with a
-better predicted outcome or a more informative observation.
+sum than the joint information gain. For a fixed horizon, modality set
+and preference vectors, the renderer omits the same log normalizer for
+every policy. Its score \(S(\pi)\) equals the sum of negative expected
+free energies plus \(\sum_{t,m}\log\sum_o \exp C_m(o)\). The offset
+cancels in pairwise differences and in the normalized policy posterior.
+It can change the sign of an individual score. Comparing policies with
+different horizons or different sets of modalities requires an explicit
+check of the offsets.
 
 \begin{equation}\protect\phantomsection\label{eq:aif-policy-posterior}{
 Q(\pi) \propto E(\pi)\exp\{\gamma S(\pi)\},
@@ -4092,8 +4097,8 @@ the committed record before rebuilding the figures.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ExtensionTok{uv}\NormalTok{ run python scripts/manuscript/build\_inference\_audit.py }\AttributeTok{{-}{-}out}\NormalTok{ /tmp/model\_inference\_audit.json}
-\FunctionTok{cmp}\NormalTok{ /tmp/model\_inference\_audit.json src/gnn\_cards/validation/golden/model\_inference\_audit.json}
+\NormalTok{uv run python scripts/manuscript/build\_inference\_audit.py {-}{-}out /tmp/model\_inference\_audit.json}
+\NormalTok{cmp /tmp/model\_inference\_audit.json src/gnn\_cards/validation/golden/model\_inference\_audit.json}
 \end{Highlighting}
 \end{Shaded}
 
@@ -4123,7 +4128,7 @@ archive and compare the resulting bytes with
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ExtensionTok{uv}\NormalTok{ run }\AttributeTok{{-}{-}locked}\NormalTok{ python scripts/archived\_learning\_diagnostics.py }\AttributeTok{{-}{-}check}
+\NormalTok{uv run {-}{-}locked python scripts/archived\_learning\_diagnostics.py {-}{-}check}
 \end{Highlighting}
 \end{Shaded}
 
@@ -4145,10 +4150,10 @@ source used for the web reader.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ExtensionTok{uv}\NormalTok{ run }\AttributeTok{{-}{-}extra}\NormalTok{ plot python scripts/manuscript/build\_figures.py}
-\ExtensionTok{uv}\NormalTok{ run python scripts/manuscript/hydrate.py }\AttributeTok{{-}{-}check}
-\ExtensionTok{uv}\NormalTok{ run python scripts/manuscript/render.py }\AttributeTok{{-}{-}template{-}root}\NormalTok{ /path/to/locked/template}
-\ExtensionTok{uv}\NormalTok{ run python scripts/manuscript/render.py }\AttributeTok{{-}{-}require{-}current}
+\NormalTok{uv run {-}{-}extra plot python scripts/manuscript/build\_figures.py}
+\NormalTok{uv run python scripts/manuscript/hydrate.py {-}{-}check}
+\NormalTok{uv run python scripts/manuscript/render.py {-}{-}template{-}root /path/to/locked/template}
+\NormalTok{uv run python scripts/manuscript/render.py {-}{-}require{-}current}
 \end{Highlighting}
 \end{Shaded}
 
@@ -4304,34 +4309,34 @@ the same policy prior.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
-\ImportTok{from}\NormalTok{ gnn\_cards.aif.decision\_models }\ImportTok{import}\NormalTok{ profile\_codec}
-\ImportTok{from}\NormalTok{ gnn\_cards.api }\ImportTok{import}\NormalTok{ Observation}
-\ImportTok{from}\NormalTok{ gnn\_cards.dashboard.model\_inspection }\ImportTok{import}\NormalTok{ inspect\_tensor}
+\NormalTok{import numpy as np}
+\NormalTok{from gnn\_cards.aif.decision\_models import profile\_codec}
+\NormalTok{from gnn\_cards.api import Observation}
+\NormalTok{from gnn\_cards.dashboard.model\_inspection import inspect\_tensor}
 
-\NormalTok{model }\OperatorTok{=} \StringTok{"kuhn{-}play"}
-\NormalTok{likelihood }\OperatorTok{=}\NormalTok{ inspect\_tensor(model, }\StringTok{"A\_m0"}\NormalTok{)}
-\NormalTok{transition }\OperatorTok{=}\NormalTok{ inspect\_tensor(model, }\StringTok{"B\_f1"}\NormalTok{)}
-\NormalTok{prior }\OperatorTok{=}\NormalTok{ np.asarray(inspect\_tensor(model, }\StringTok{"D\_f0"}\NormalTok{)[}\StringTok{"values"}\NormalTok{])}
-\NormalTok{preference }\OperatorTok{=}\NormalTok{ np.asarray(inspect\_tensor(model, }\StringTok{"C\_m1"}\NormalTok{)[}\StringTok{"values"}\NormalTok{])}
-\NormalTok{rank\_labels }\OperatorTok{=}\NormalTok{ likelihood[}\StringTok{"axes"}\NormalTok{][}\DecValTok{0}\NormalTok{][}\StringTok{"labels"}\NormalTok{]}
-\NormalTok{rank\_table }\OperatorTok{=}\NormalTok{ np.asarray(likelihood[}\StringTok{"values"}\NormalTok{])}
-\NormalTok{forecast\_table }\OperatorTok{=}\NormalTok{ np.asarray(transition[}\StringTok{"values"}\NormalTok{])}
-\NormalTok{\_, encode\_action }\OperatorTok{=}\NormalTok{ profile\_codec(}\StringTok{"kuhn"}\NormalTok{)}
+\NormalTok{model = "kuhn{-}play"}
+\NormalTok{likelihood = inspect\_tensor(model, "A\_m0")}
+\NormalTok{transition = inspect\_tensor(model, "B\_f1")}
+\NormalTok{prior = np.asarray(inspect\_tensor(model, "D\_f0")["values"])}
+\NormalTok{preference = np.asarray(inspect\_tensor(model, "C\_m1")["values"])}
+\NormalTok{rank\_labels = likelihood["axes"][0]["labels"]}
+\NormalTok{rank\_table = np.asarray(likelihood["values"])}
+\NormalTok{forecast\_table = np.asarray(transition["values"])}
+\NormalTok{\_, encode\_action = profile\_codec("kuhn")}
 
-\ControlFlowTok{for}\NormalTok{ rank, expected }\KeywordTok{in}\NormalTok{ ((}\StringTok{"Queen"}\NormalTok{, }\StringTok{"pass"}\NormalTok{), (}\StringTok{"King"}\NormalTok{, }\StringTok{"bet"}\NormalTok{)):}
-\NormalTok{    rank\_index }\OperatorTok{=}\NormalTok{ rank\_labels.index(rank)}
-\NormalTok{    observation }\OperatorTok{=}\NormalTok{ Observation(player}\OperatorTok{=}\DecValTok{0}\NormalTok{, visible}\OperatorTok{=}\NormalTok{\{\}, private}\OperatorTok{=}\NormalTok{\{}\StringTok{"card\_index"}\NormalTok{: rank\_index\})}
-\NormalTok{    outlook }\OperatorTok{=}\NormalTok{ prior }\OperatorTok{*}\NormalTok{ rank\_table[rank\_index]}
-\NormalTok{    outlook }\OperatorTok{/=}\NormalTok{ outlook.}\BuiltInTok{sum}\NormalTok{()}
-\NormalTok{    scores }\OperatorTok{=}\NormalTok{ \{\}}
-    \ControlFlowTok{for}\NormalTok{ move }\KeywordTok{in}\NormalTok{ (}\StringTok{"pass"}\NormalTok{, }\StringTok{"bet"}\NormalTok{):}
-\NormalTok{        control }\OperatorTok{=}\NormalTok{ encode\_action(observation, move)[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{]}
-\NormalTok{        forecast }\OperatorTok{=}\NormalTok{ forecast\_table[:, :, control] }\OperatorTok{@}\NormalTok{ outlook}
-\NormalTok{        support }\OperatorTok{=}\NormalTok{ forecast }\OperatorTok{\textgreater{}} \DecValTok{0}
-\NormalTok{        entropy }\OperatorTok{=} \OperatorTok{{-}}\NormalTok{np.dot(forecast[support], np.log(forecast[support]))}
-\NormalTok{        scores[move] }\OperatorTok{=}\NormalTok{ np.dot(preference, forecast) }\OperatorTok{+}\NormalTok{ entropy}
-    \ControlFlowTok{assert} \BuiltInTok{max}\NormalTok{(scores, key}\OperatorTok{=}\NormalTok{scores.}\FunctionTok{\_\_getitem\_\_}\NormalTok{) }\OperatorTok{==}\NormalTok{ expected}
+\NormalTok{for rank, expected in (("Queen", "pass"), ("King", "bet")):}
+\NormalTok{    rank\_index = rank\_labels.index(rank)}
+\NormalTok{    observation = Observation(player=0, visible=\{\}, private=\{"card\_index": rank\_index\})}
+\NormalTok{    outlook = prior * rank\_table[rank\_index]}
+\NormalTok{    outlook /= outlook.sum()}
+\NormalTok{    scores = \{\}}
+\NormalTok{    for move in ("pass", "bet"):}
+\NormalTok{        control = encode\_action(observation, move)[{-}1]}
+\NormalTok{        forecast = forecast\_table[:, :, control] @ outlook}
+\NormalTok{        support = forecast \textgreater{} 0}
+\NormalTok{        entropy = {-}np.dot(forecast[support], np.log(forecast[support]))}
+\NormalTok{        scores[move] = np.dot(preference, forecast) + entropy}
+\NormalTok{    assert max(scores, key=scores.\_\_getitem\_\_) == expected}
 \end{Highlighting}
 \end{Shaded}
 
@@ -4352,22 +4357,22 @@ favorable bet cue in the row and column order reported by the inspector.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ImportTok{import}\NormalTok{ numpy }\ImportTok{as}\NormalTok{ np}
-\ImportTok{from}\NormalTok{ gnn\_cards.dashboard.model\_inspection }\ImportTok{import}\NormalTok{ (}
+\NormalTok{import numpy as np}
+\NormalTok{from gnn\_cards.dashboard.model\_inspection import (}
 \NormalTok{    inspect\_model,}
 \NormalTok{    inspect\_tensor,}
 \NormalTok{)}
 
-\NormalTok{info }\OperatorTok{=}\NormalTok{ inspect\_model(}\StringTok{"kuhn{-}play"}\NormalTok{)}
-\NormalTok{tensor }\OperatorTok{=}\NormalTok{ inspect\_tensor(}\StringTok{"kuhn{-}play"}\NormalTok{, }\StringTok{"B\_f1"}\NormalTok{)}
-\NormalTok{rows, columns, controls }\OperatorTok{=}\NormalTok{ tensor[}\StringTok{"axes"}\NormalTok{]}
-\NormalTok{choice }\OperatorTok{=}\NormalTok{ controls[}\StringTok{"labels"}\NormalTok{].index(}\StringTok{"bet / favorable cue"}\NormalTok{)}
-\NormalTok{matrix }\OperatorTok{=}\NormalTok{ np.asarray(tensor[}\StringTok{"values"}\NormalTok{])[..., choice]}
-\ControlFlowTok{assert}\NormalTok{ np.allclose(matrix.}\BuiltInTok{sum}\NormalTok{(axis}\OperatorTok{=}\DecValTok{0}\NormalTok{), }\DecValTok{1}\NormalTok{)}
-\BuiltInTok{print}\NormalTok{(info[}\StringTok{"runtime\_parser"}\NormalTok{])}
-\BuiltInTok{print}\NormalTok{(info[}\StringTok{"document"}\NormalTok{][}\StringTok{"sha256"}\NormalTok{])}
-\BuiltInTok{print}\NormalTok{(rows[}\StringTok{"labels"}\NormalTok{], columns[}\StringTok{"labels"}\NormalTok{])}
-\BuiltInTok{print}\NormalTok{(matrix)}
+\NormalTok{info = inspect\_model("kuhn{-}play")}
+\NormalTok{tensor = inspect\_tensor("kuhn{-}play", "B\_f1")}
+\NormalTok{rows, columns, controls = tensor["axes"]}
+\NormalTok{choice = controls["labels"].index("bet / favorable cue")}
+\NormalTok{matrix = np.asarray(tensor["values"])[..., choice]}
+\NormalTok{assert np.allclose(matrix.sum(axis=0), 1)}
+\NormalTok{print(info["runtime\_parser"])}
+\NormalTok{print(info["document"]["sha256"])}
+\NormalTok{print(rows["labels"], columns["labels"])}
+\NormalTok{print(matrix)}
 \end{Highlighting}
 \end{Shaded}
 
@@ -4389,28 +4394,28 @@ under a separate seed and checked for mutation.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ImportTok{from}\NormalTok{ gnn\_cards.aif }\ImportTok{import}\NormalTok{ build\_game\_gnn\_agent}
-\ImportTok{from}\NormalTok{ gnn\_cards.agents.trivial }\ImportTok{import}\NormalTok{ FirstLegalAgent}
-\ImportTok{from}\NormalTok{ gnn\_cards.core.rng }\ImportTok{import}\NormalTok{ SeedTree}
-\ImportTok{from}\NormalTok{ gnn\_cards.engine.orchestrator }\ImportTok{import}\NormalTok{ Orchestrator}
-\ImportTok{from}\NormalTok{ gnn\_cards.games }\ImportTok{import}\NormalTok{ load\_game}
+\NormalTok{from gnn\_cards.aif import build\_game\_gnn\_agent}
+\NormalTok{from gnn\_cards.agents.trivial import FirstLegalAgent}
+\NormalTok{from gnn\_cards.core.rng import SeedTree}
+\NormalTok{from gnn\_cards.engine.orchestrator import Orchestrator}
+\NormalTok{from gnn\_cards.games import load\_game}
 
-\NormalTok{game }\OperatorTok{=}\NormalTok{ load\_game(}\StringTok{"kuhn"}\NormalTok{)}
-\NormalTok{fixed }\OperatorTok{=}\NormalTok{ build\_game\_gnn\_agent(}\StringTok{"kuhn"}\NormalTok{, seat}\OperatorTok{=}\DecValTok{0}\NormalTok{)}
-\NormalTok{adaptive }\OperatorTok{=}\NormalTok{ build\_game\_gnn\_agent(}\StringTok{"kuhn"}\NormalTok{, seat}\OperatorTok{=}\DecValTok{0}\NormalTok{, learning}\OperatorTok{=}\StringTok{"ab"}\NormalTok{)}
+\NormalTok{game = load\_game("kuhn")}
+\NormalTok{fixed = build\_game\_gnn\_agent("kuhn", seat=0)}
+\NormalTok{adaptive = build\_game\_gnn\_agent("kuhn", seat=0, learning="ab")}
 
-\KeywordTok{def}\NormalTok{ run\_hand(agent, seed):}
-\NormalTok{    peers }\OperatorTok{=}\NormalTok{ [agent, FirstLegalAgent()]}
-    \ControlFlowTok{return}\NormalTok{ Orchestrator(game, peers, SeedTree(seed)).play\_episode(}\DecValTok{0}\NormalTok{)}
+\NormalTok{def run\_hand(agent, seed):}
+\NormalTok{    peers = [agent, FirstLegalAgent()]}
+\NormalTok{    return Orchestrator(game, peers, SeedTree(seed)).play\_episode(0)}
 
-\NormalTok{run\_hand(fixed, seed}\OperatorTok{=}\DecValTok{7}\NormalTok{)}
-\NormalTok{run\_hand(adaptive, seed}\OperatorTok{=}\DecValTok{7}\NormalTok{)}
-\NormalTok{checkpoint }\OperatorTok{=}\NormalTok{ adaptive.learning\_checkpoint()}
-\ControlFlowTok{assert}\NormalTok{ checkpoint }\KeywordTok{is} \KeywordTok{not} \VariableTok{None} \KeywordTok{and}\NormalTok{ checkpoint[}\StringTok{"episodes"}\NormalTok{] }\OperatorTok{==} \DecValTok{1}
-\NormalTok{frozen }\OperatorTok{=}\NormalTok{ build\_game\_gnn\_agent(}\StringTok{"kuhn"}\NormalTok{, seat}\OperatorTok{=}\DecValTok{0}\NormalTok{, checkpoint}\OperatorTok{=}\NormalTok{checkpoint)}
-\NormalTok{run\_hand(frozen, seed}\OperatorTok{=}\DecValTok{8}\NormalTok{)}
-\ControlFlowTok{assert}\NormalTok{ frozen.learning\_checkpoint() }\OperatorTok{==}\NormalTok{ checkpoint}
-\BuiltInTok{print}\NormalTok{(checkpoint[}\StringTok{"updates"}\NormalTok{])}
+\NormalTok{run\_hand(fixed, seed=7)}
+\NormalTok{run\_hand(adaptive, seed=7)}
+\NormalTok{checkpoint = adaptive.learning\_checkpoint()}
+\NormalTok{assert checkpoint is not None and checkpoint["episodes"] == 1}
+\NormalTok{frozen = build\_game\_gnn\_agent("kuhn", seat=0, checkpoint=checkpoint)}
+\NormalTok{run\_hand(frozen, seed=8)}
+\NormalTok{assert frozen.learning\_checkpoint() == checkpoint}
+\NormalTok{print(checkpoint["updates"])}
 \end{Highlighting}
 \end{Shaded}
 
@@ -4452,9 +4457,9 @@ commands exercise backend equivalence and upstream conformance.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\ExtensionTok{uv}\NormalTok{ sync }\AttributeTok{{-}{-}locked} \AttributeTok{{-}{-}extra}\NormalTok{ dev }\AttributeTok{{-}{-}extra}\NormalTok{ aif}
-\VariableTok{GATE\_REQUIRE\_PYMDP}\OperatorTok{=}\NormalTok{1 }\ExtensionTok{./run.sh}\NormalTok{ test}
-\ExtensionTok{./run.sh}\NormalTok{ gnn}
+\NormalTok{uv sync {-}{-}locked {-}{-}extra dev {-}{-}extra aif}
+\NormalTok{GATE\_REQUIRE\_PYMDP=1 ./run.sh test}
+\NormalTok{./run.sh gnn}
 \end{Highlighting}
 \end{Shaded}
 
