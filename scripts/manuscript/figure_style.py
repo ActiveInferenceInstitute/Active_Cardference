@@ -9,19 +9,21 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
 PAPER = "#ffffff"
-INK = "#181715"
-GRAPHITE = "#3f3a35"
-MUTED = "#5e5a54"
-NEUTRAL = "#a8a19a"
-LINE = "#c6bfb5"
-GRID = "#eae5df"
-STRIPE = "#f5f2ee"
-FELT = "#215c48"
-BURGUNDY = "#842f42"
-BRASS = "#8a6026"
-SAGE = "#bfd5c8"
-BLUSH = "#ebc9cc"
-SAND = "#e9d9bb"
+INK = "#101010"
+GRAPHITE = "#383838"
+MUTED = "#505050"
+NEUTRAL = "#929292"
+LINE = "#bdbdbd"
+GRID = "#e5e5e5"
+STRIPE = "#f5f5f5"
+# Preserve the plot builders' shared role names across editions. The current
+# print scheme uses red for the focal series and neutral inks for contrasts.
+FELT = "#aa1313"
+BURGUNDY = "#151515"
+BRASS = "#606060"
+SAGE = "#fbadad"
+BLUSH = "#b3b3b3"
+SAND = "#dedede"
 HEADING_FONT = "DejaVu Serif"
 DATA_LABEL_SIZE = 11.6
 FIRST_RESULT_GAMES: Final = frozenset({"baccarat", "blackjack", "draw5", "hanabi"})

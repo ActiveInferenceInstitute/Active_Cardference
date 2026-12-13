@@ -9,6 +9,8 @@ explicitly so a skip cannot masquerade as numerical-equivalence evidence.
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
@@ -88,6 +90,18 @@ def test_neg_efe_is_information_gain_plus_utility() -> None:
         information_gain, utility = renderer.step_terms(posterior, index)
         assert float(scores[index]) == pytest.approx(information_gain + utility)
     assert renderer.model.n_policies() == scores.shape[0]
+
+    # Eq. (aif-policy-posterior) uses unnormalized log preference scores.
+    # On this fixed horizon normalization can reverse the sign but preserves
+    # every score difference and the posterior over policies.
+    log_z = tuple(np.logaddexp.reduce(c) for c in model.C)
+    normalized = tuple(c - z for c, z in zip(model.C, log_z, strict=True))
+    alternative = NumPyRenderer(replace(model, C=normalized))
+    q_pi, _ = renderer.infer_policies(posterior)
+    q_normalized, negative_g = alternative.infer_policies(posterior)
+    assert np.allclose(scores - negative_g, KUHN["policy_len"] * sum(log_z))
+    assert np.any((scores > 0) & (negative_g < 0))
+    assert np.allclose(q_pi, q_normalized)
 
 
 def test_expected_states_is_the_empirical_prior() -> None:
