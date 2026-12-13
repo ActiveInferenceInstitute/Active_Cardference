@@ -205,18 +205,18 @@ def cover_art(opening: OpeningDecision, benchmark: dict[str, Any]) -> Figure:
     fig = plt.figure(figsize=(7.9, 8.8), facecolor=PAPER)
     ax = fig.add_axes((0, 0, 1, 1), xlim=(0, 1), ylim=(0, 1))
     ax.set_axis_off()
-    ax.add_patch(Rectangle((0, .756), 1, .244, facecolor="#144536", edgecolor="none"))
+    ax.add_patch(Rectangle((0, .756), 1, .244, facecolor=INK, edgecolor="none"))
     ax.hlines(.756, 0, 1, color=BRASS, lw=2)
-    _label(ax, .065, .955, "KUHN POKER  /  AUDITED OPENING", size=12, color="#ead4a6")
+    _label(ax, .065, .955, "KUHN POKER  /  AUDITED OPENING", size=12, color="#ff8686")
     ax.text(.064, .912, "From private evidence\nto measured play", fontsize=32,
             family=HEADING_FONT, color=PAPER, va="top", linespacing=1.05)
-    ax.text(.065, .789, "A worked decision and an archived payoff comparison",
-            va="center", size=12.2, color="#e6f0e9")
+    ax.text(.065, .789, "Belief update, policy ranking and a paired comparison of outcomes",
+            va="center", size=12.2, color=PAPER)
 
     stages = (
         (.711, "What the acting seat sees"),
         (.552, "Belief and forecast from the declared model"),
-        (.411, "Legal policy scores"),
+        (.411, "Legal policy scores in nats"),
         (.246, "Payoff across matched deals"),
     )
     ax.vlines(.080, stages[-1][0], stages[0][0], color=LINE, lw=1)
@@ -249,8 +249,8 @@ def cover_art(opening: OpeningDecision, benchmark: dict[str, Any]) -> Figure:
         _label(ax, x + .014, .341, name, size=12.4, color=color)
         ax.text(x + .352, .341, f"{move.score:+.3f}", ha="right", va="center",
                 size=15, weight="bold", color=color)
-    _label(ax, .133, .284, "Scores are negative expected free energy, in nats.", size=11,
-           color=MUTED)
+    _label(ax, .133, .284, "Higher S wins here. All moves share the same preference offset.",
+           size=11, color=MUTED)
 
     _label(ax, .133, .204,
            f"{comparison['blocks']} archived deal blocks · both seats per deal",
@@ -325,14 +325,14 @@ def inference_atlas(decisions: list[OpeningDecision]) -> Figure:
             _probability_strip(ax, x + .145, y - .034, .282, move.consequence)
 
         headings = ((.013, "Move", "left"), (.174, "Log pref.", "center"),
-                    (.285, "Info. gain", "center"), (.419, "\N{MINUS SIGN}G", "right"))
+                    (.285, "Info. gain", "center"), (.419, "Score S", "right"))
         for offset, label, alignment in headings:
             ax.text(x + offset, .269, label, ha=alignment, va="center",
                     size=11.3, weight="bold", color=MUTED)
         for y, move in zip((.229, .179), case.moves, strict=True):
             chosen = move.name == case.selected
             _box(ax, x, y - .019, .430, .038,
-                 face="#edf5ef" if chosen else PAPER, edge=FELT if chosen else GRID)
+                 face="#ffeaea" if chosen else PAPER, edge=FELT if chosen else GRID)
             values = (move.name.title(), f"{move.preference:+.3f}",
                       f"{move.information:.3f}", f"{move.score:+.3f}")
             for (offset, _, alignment), value in zip(headings, values, strict=True):
@@ -342,7 +342,7 @@ def inference_atlas(decisions: list[OpeningDecision]) -> Figure:
 
     ax.hlines(.092, .05, .95, color=LINE, lw=.8)
     _note(ax, .05, .073,
-          "\N{MINUS SIGN}G = expected log preference + state information gain (nats).",
+          "S = expected log preference + state information gain (nats).",
           size=11.2)
     _note(ax, .05, .043,
           "With equal legal-policy priors, the higher score selects the move in these cases.",

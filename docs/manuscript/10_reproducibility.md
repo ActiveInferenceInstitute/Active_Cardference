@@ -124,7 +124,7 @@ not expose the stock order or a seed that would reveal it.
 Regenerate the trajectory audit into a fresh file and compare it with the
 committed record before rebuilding the figures.
 
-```sh
+```{.text data-language="sh"}
 uv run python scripts/manuscript/build_inference_audit.py --out /tmp/model_inference_audit.json
 cmp /tmp/model_inference_audit.json src/gnn_cards/validation/golden/model_inference_audit.json
 ```
@@ -149,7 +149,7 @@ the exact payoff-vector comparisons used in [@fig:gnn-learning-variation].
 Run it against the retained archive and compare the resulting bytes
 with `output/reports/archived_learning_diagnostics.json`.
 
-```sh
+```{.text data-language="sh"}
 uv run --locked python scripts/archived_learning_diagnostics.py --check
 ```
 
@@ -169,7 +169,7 @@ check verifies numeric substitutions against the digests declared in the
 manuscript. The locked Template producer renders the cover, the ordered visual
 front matter, and the body from the same source used for the web reader.
 
-```sh
+```{.text data-language="sh"}
 uv run --extra plot python scripts/manuscript/build_figures.py
 uv run python scripts/manuscript/hydrate.py --check
 uv run python scripts/manuscript/render.py --template-root /path/to/locked/template

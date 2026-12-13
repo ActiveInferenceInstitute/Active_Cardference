@@ -4,6 +4,11 @@
 
 The [cover](../../output/figures/graphical_abstract.png) connects an audited Kuhn decision to an independently measured payoff contrast. The four opening pages separate the underlying questions.
 
+Read the policy score as an ordering of legal moves under common
+preferences. The [score derivation](05_active_inference.md) shows why
+the normalizing constant cancels in the difference. A score in nats
+and an observed payoff in chips answer separate questions.
+
 | PDF page | Question | Supporting analysis |
 | --- | --- | --- |
 | 2 | [What can a seat observe?](front_engine.md) | [Engine and replay](04_engine.md) |
