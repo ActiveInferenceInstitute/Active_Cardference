@@ -645,12 +645,12 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="15" id="sec:gnn-supplement"><span
-class="header-section-number">15</span> How tensor declarations support
+<h1 data-number="17" id="sec:gnn-supplement"><span
+class="header-section-number">17</span> How tensor declarations support
 numerical verification</h1>
-<h2 data-number="15.1"
+<h2 data-number="17.1"
 id="shipped-model-files-and-what-they-specify"><span
-class="header-section-number">15.1</span> Shipped model files and what
+class="header-section-number">17.1</span> Shipped model files and what
 they specify</h2>
 <p>Cardference uses Generalized Notation Notation (GNN) to describe
 discrete generative models. The shipped play documents declare
@@ -733,7 +733,7 @@ using that score and the policy prior. The <a
 href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/output/%66igures/kuhn_play_tensors.json">full-precision
 tensor data for this edition</a> and the recorded inference example show
 the same declared model fig. <a href="index.html#fig:inference-atlas">2</a>,
-sec. <a href="index.html#sec:active-inference">8</a>.</p>
+sec. <a href="index.html#sec:active-inference">10</a>.</p>
 <figure id="fig:kuhn-model-reference">
 <a class="figure-full-size-link" href="../figures/kuhn_model_reference.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 33, Which arrays determine the audited Kuhn move?"><img src="../figures/kuhn_model_reference.png"
 alt="Every declared Kuhn play array, including two likelihoods, the uncontrolled outlook transition, all twelve move-and-cue consequence transitions, signed log preferences, initial priors, and the policy prior before legality filtering. The accompanying JSON gives the full-precision values and named axes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
@@ -746,8 +746,8 @@ preferences, state priors, and the policy prior for the declared
 executable model. The linked tensor export supplies full precision.
 These arrays define a seat-relative ordinal forecast.</figcaption>
 </figure>
-<h2 data-number="15.2" id="recompute-the-opening-score-ordering"><span
-class="header-section-number">15.2</span> Recompute the opening scores
+<h2 data-number="17.2" id="recompute-the-opening-score-ordering"><span
+class="header-section-number">17.2</span> Recompute the opening scores
 for pass and bet</h2>
 <p>The following calculation selects axes by their declared labels and
 uses the same tensor operations as the <a href="index.html#kuhn-worked-opening">worked opening</a>. It computes only the
@@ -786,9 +786,9 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a hr
 as the inspected model. The card-aware response calculation eq. <a href="index.html#eq:aif-kuhn-posterior">25</a> instead conditions on a
 rank-specific betting likelihood. Its input is an opponent strategy, so
 the full tensor reference for the opening forecast cannot supply it.</p>
-<h2 data-number="15.3"
+<h2 data-number="17.3"
 id="inspect-a-slice-and-run-a-fixed-or-adaptive-agent"><span
-class="header-section-number">15.3</span> Inspect a slice and run a
+class="header-section-number">17.3</span> Inspect a slice and run a
 fixed or adaptive agent</h2>
 <p>In the checkout, start Python with
 <code>uv run --locked python</code> using the project’s pinned
@@ -823,7 +823,7 @@ settlement. The fit preserves structural zeros, deterministic columns,
 and the declared preferences and priors. Checkpoints bind the fitted
 arrays and their Dirichlet concentrations to the source document digest.
 Import freezes updates by default, while
-<code>adapt_checkpoint=True</code> resumes adaptation secs. <a href="index.html#sec:active-inference">8</a>, <a href="index.html#sec:benchmark-methods">10</a>.</p>
+<code>adapt_checkpoint=True</code> resumes adaptation secs. <a href="index.html#sec:active-inference">10</a>, <a href="index.html#sec:benchmark-methods">12</a>.</p>
 <p>The next example runs complete Kuhn hands. The fixed and adaptive
 agents start from the same model and deal. The fitted checkpoint is
 evaluated under a separate seed and checked for mutation.</p>
@@ -850,8 +850,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a hr
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>run_hand(frozen, seed<span class="op">=</span><span class="dv">8</span>)</span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> frozen.learning_checkpoint() <span class="op">==</span> checkpoint</span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(checkpoint[<span class="st">&quot;updates&quot;</span>])</span></code></pre></div>
-<h2 data-number="15.4" id="analytical-probes-and-verification"><span
-class="header-section-number">15.4</span> Analytical probes for checking
+<h2 data-number="17.4" id="analytical-probes-and-verification"><span
+class="header-section-number">17.4</span> Analytical probes for checking
 the declared arrays</h2>
 <p>The analytical documents declare model structure and derivation
 settings. Entries such as
@@ -869,14 +869,14 @@ assumptions. The <a
 href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/src/gnn_cards/gnn/templates/baccarat_aif_p1.gnn.md">Baccarat
 probe</a> enumerates coup outcome probabilities under the specified
 finite shoe and maps outcomes to wager settlement. These models provide
-distinct analytic checks and examples for inspection tbl. <a href="index.html#tbl:gnn-models">3</a>, fig. <a href="index.html#fig:model-tensor-atlas">9</a>.</p>
+distinct analytic checks and examples for inspection tbl. <a href="index.html#tbl:gnn-models">3</a>, fig. <a href="index.html#fig:model-tensor-atlas">11</a>.</p>
 <p>The installed application verifies the shipped document bytes and
 parses them with the pinned upstream GNN package. Cardference binds the
 results and runs NumPy state and policy inference during play.
 <code>./run.sh gnn</code> compares this upstream binding with
 Cardference’s local reference on the same bytes, including tensor and
 policy-table agreement and numerical agreement on synthetic observations
-fig. <a href="index.html#fig:gnn-execution-paths">12</a>. The optional
+fig. <a href="index.html#fig:gnn-execution-paths">14</a>. The optional
 <code>aif</code> extra supplies the pymdp backend for fixed models. Its
 equivalence fixtures compare posteriors, policy scores, and policy
 probabilities for analytical Kuhn and Blackjack. They also check prior
@@ -901,7 +901,7 @@ training checkpoints, and ordered payoffs. The archived experiments used
 the local reader and NumPy. These checks establish the calculations on
 their specified inputs. Classical game records and matched policy
 comparisons supply additional evidence about the game rules and policy
-outcomes fig. <a href="index.html#fig:model-inference-audit">7</a>, sec. <a href="index.html#sec:classical-results">11</a>.</p>
+outcomes fig. <a href="index.html#fig:model-inference-audit">9</a>, sec. <a href="index.html#sec:classical-results">13</a>.</p>
 <hr />
 </main>
 </body>

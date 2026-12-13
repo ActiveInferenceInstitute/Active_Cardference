@@ -741,7 +741,7 @@ and Matched-Deal Experiments</p>
 <p class="orcid"><a href="https://orcid.org/0000-0001-6232-9096">ORCID 0000-0001-6232-9096</a></p>
 <p class="edition">Preprint v1</p>
 <p class="doi"><a href="https://doi.org/10.5281/zenodo.24837982">DOI 10.5281/zenodo.24837982</a></p>
-<p class="date"><time datetime="2026-12-12">2026-12-12</time></p>
+<p class="date"><time datetime="2026-12-03">2026-12-03</time></p>
 </div>
 </header>
 
@@ -784,6 +784,35 @@ selects pass with the queen and bet with the king in these opening
 cases.</figcaption>
 </figure>
 </div>
+<div id="paper-frontmatter-3" class="paper-frontmatter-page">
+<h1 data-number="3" id="how-does-a-policy-change-payoff"><span
+class="header-section-number">3</span> How does a policy change
+payoff?</h1>
+<figure id="fig:strategy-focal-abstract">
+<a class="figure-full-size-link" href="../figures/strategy_focal_abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Each row compares candidate policies with deterministic rules on matched deals."><img src="../figures/strategy_focal_abstract.png"
+alt="A diagram shows matched deals, seat rotation, and fixed peers. The table gives candidate-minus-deterministic-rule mean payoff in each listed unit. Dots mark within-configuration Holm decisions. A footer counts all signs by candidate." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 3: Each row compares candidate
+policies with deterministic rules on matched deals. The focal policy
+rotates through seats while the other policies stay fixed. A dot marks a
+difference passing the within-row Holm adjustment. Payoff units vary by
+game, so compare signs across rows and magnitudes within a
+row.</figcaption>
+</figure>
+</div>
+<div id="paper-frontmatter-4" class="paper-frontmatter-page">
+<h1 data-number="4" id="which-opponent-changes-the-result"><span
+class="header-section-number">4</span> Which opponent changes the
+result?</h1>
+<figure id="fig:strategy-matchup-abstract">
+<a class="figure-full-size-link" href="../figures/strategy_matchup_abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Each cell shows the first policy’s share of points against the second, with a pointwise…"><img src="../figures/strategy_matchup_abstract.png"
+alt="Game columns show the first policy&#x27;s score share against the second on seat-swapped deals. Dots mark estimates and lines give pointwise deal-block intervals. A highlighted GNN versus neural RL row varies across games. Five-card Draw arrows trace an observed cycle among GNN, neural RL, and rules." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
+<figcaption>Figure 4: Each cell shows the first
+policy’s share of points against the second, with a pointwise interval
+resampled by deal. A draw earns half credit. The arrows trace an
+observed Five-card Draw cycle. Pair-specific scores cannot establish a
+universal ranking.</figcaption>
+</figure>
+</div>
 </div>
 <nav id="TOC" role="doc-toc">
 <ul>
@@ -795,356 +824,364 @@ do</a></li>
 id="toc-graphical-abstract-of-two-audited-kuhn-decisions"><span
 class="toc-section-number">2</span> Graphical abstract of two audited
 Kuhn decisions</a></li>
+<li><a href="#how-does-a-policy-change-payoff"
+id="toc-how-does-a-policy-change-payoff"><span
+class="toc-section-number">3</span> How does a policy change
+payoff?</a></li>
+<li><a href="#which-opponent-changes-the-result"
+id="toc-which-opponent-changes-the-result"><span
+class="toc-section-number">4</span> Which opponent changes the
+result?</a></li>
 <li><a href="#abstract" id="toc-abstract"><span
-class="toc-section-number">3</span> Abstract</a></li>
+class="toc-section-number">5</span> Abstract</a></li>
 <li><a href="#introduction" id="toc-introduction"><span
-class="toc-section-number">4</span> Why card play tests inference from
+class="toc-section-number">6</span> Why card play tests inference from
 private observations</a>
 <ul>
 <li><a href="#one-bet-two-views-of-the-table"
 id="toc-one-bet-two-views-of-the-table"><span
-class="toc-section-number">4.1</span> One opening bet and two
+class="toc-section-number">6.1</span> One opening bet and two
 seat-specific views</a></li>
 <li><a href="#from-a-private-rank-to-a-legal-move"
 id="toc-from-a-private-rank-to-a-legal-move"><span
-class="toc-section-number">4.2</span> How a private rank and public
+class="toc-section-number">6.2</span> How a private rank and public
 history shape a legal move</a></li>
 <li><a href="#poker-solving-and-the-purpose-of-a-play-model"
 id="toc-poker-solving-and-the-purpose-of-a-play-model"><span
-class="toc-section-number">4.3</span> Poker solving and the purpose of a
+class="toc-section-number">6.3</span> Poker solving and the purpose of a
 play model</a></li>
 <li><a href="#what-the-evidence-supports"
 id="toc-what-the-evidence-supports"><span
-class="toc-section-number">4.4</span> What replay, inference audits, and
+class="toc-section-number">6.4</span> What replay, inference audits, and
 matched deals establish</a></li>
 </ul></li>
 <li><a href="#sec:validation-snapshot"
 id="toc-sec:validation-snapshot"><span
-class="toc-section-number">5</span> What the validation establishes
+class="toc-section-number">7</span> What the validation establishes
 about rules and model calculations</a></li>
 <li><a href="#sec:game-model" id="toc-sec:game-model"><span
-class="toc-section-number">6</span> Extensive games, private cards, and
+class="toc-section-number">8</span> Extensive games, private cards, and
 seat information</a>
 <ul>
 <li><a
 href="#card-types-physical-instances-and-the-histories-that-place-them"
 id="toc-card-types-physical-instances-and-the-histories-that-place-them"><span
-class="toc-section-number">6.1</span> Card types, physical instances,
+class="toc-section-number">8.1</span> Card types, physical instances,
 and the histories that place them</a></li>
 <li><a
 href="#a-modular-catalog-joins-deck-recipes-to-the-games-that-consume-them"
 id="toc-a-modular-catalog-joins-deck-recipes-to-the-games-that-consume-them"><span
-class="toc-section-number">6.2</span> A modular catalog joins deck
+class="toc-section-number">8.2</span> A modular catalog joins deck
 recipes to the games that consume them</a></li>
 <li><a
 href="#information-sets-define-what-a-legal-decision-can-depend-on"
 id="toc-information-sets-define-what-a-legal-decision-can-depend-on"><span
-class="toc-section-number">6.3</span> Information sets define what a
+class="toc-section-number">8.3</span> Information sets define what a
 legal decision can depend on</a></li>
 <li><a
 href="#exact-sampling-distributions-after-visible-cards-are-removed"
 id="toc-exact-sampling-distributions-after-visible-cards-are-removed"><span
-class="toc-section-number">6.4</span> Exact sampling distributions after
+class="toc-section-number">8.4</span> Exact sampling distributions after
 visible cards are removed</a></li>
 <li><a
 href="#showdown-equity-conditional-on-fixed-holdings-and-a-known-board"
 id="toc-showdown-equity-conditional-on-fixed-holdings-and-a-known-board"><span
-class="toc-section-number">6.5</span> Showdown equity conditional on
+class="toc-section-number">8.5</span> Showdown equity conditional on
 fixed holdings and a known board</a></li>
 </ul></li>
 <li><a href="#sec:engine" id="toc-sec:engine"><span
-class="toc-section-number">7</span> From game rules and legal moves to
+class="toc-section-number">9</span> From game rules and legal moves to
 replayable play</a>
 <ul>
 <li><a
 href="#how-rule-transitions-produce-events-that-reconstruct-an-episode"
 id="toc-how-rule-transitions-produce-events-that-reconstruct-an-episode"><span
-class="toc-section-number">7.1</span> How rule transitions produce
+class="toc-section-number">9.1</span> How rule transitions produce
 events that reconstruct an episode</a></li>
 <li><a
 href="#what-the-acting-seat-and-opponent-learn-during-a-private-draw"
 id="toc-what-the-acting-seat-and-opponent-learn-during-a-private-draw"><span
-class="toc-section-number">7.2</span> What the acting seat and opponent
+class="toc-section-number">9.2</span> What the acting seat and opponent
 learn during a private draw</a></li>
 <li><a
 href="#private-replacement-and-public-revelation-in-the-two-full-deck-poker-variants"
 id="toc-private-replacement-and-public-revelation-in-the-two-full-deck-poker-variants"><span
-class="toc-section-number">7.3</span> Private replacement and public
+class="toc-section-number">9.3</span> Private replacement and public
 revelation in the two full-deck poker variants</a></li>
 <li><a
 href="#how-the-dashboard-takes-a-human-decision-through-the-episode-runner"
 id="toc-how-the-dashboard-takes-a-human-decision-through-the-episode-runner"><span
-class="toc-section-number">7.4</span> How the dashboard takes a human
+class="toc-section-number">9.4</span> How the dashboard takes a human
 decision through the episode runner</a></li>
 <li><a
 href="#separate-chance-and-agent-streams-for-replay-and-coupled-comparisons"
 id="toc-separate-chance-and-agent-streams-for-replay-and-coupled-comparisons"><span
-class="toc-section-number">7.5</span> Separate chance and agent streams
+class="toc-section-number">9.5</span> Separate chance and agent streams
 for replay and coupled comparisons</a></li>
 </ul></li>
 <li><a href="#sec:active-inference" id="toc-sec:active-inference"><span
-class="toc-section-number">8</span> How beliefs and preferences shape
+class="toc-section-number">10</span> How beliefs and preferences shape
 legal move choices</a>
 <ul>
 <li><a
 href="#from-declared-categorical-factors-to-the-posterior-belief-at-a-decision"
 id="toc-from-declared-categorical-factors-to-the-posterior-belief-at-a-decision"><span
-class="toc-section-number">8.1</span> From declared categorical factors
+class="toc-section-number">10.1</span> From declared categorical factors
 to the posterior belief at a decision</a></li>
 <li><a
 href="#base-priors-conditioned-initialization-and-exact-marginal-checks"
 id="toc-base-priors-conditioned-initialization-and-exact-marginal-checks"><span
-class="toc-section-number">8.2</span> Base priors, conditioned
+class="toc-section-number">10.2</span> Base priors, conditioned
 initialization, and exact marginal checks</a></li>
 <li><a
 href="#how-preferences-and-information-gain-contribute-to-policy-scores"
 id="toc-how-preferences-and-information-gain-contribute-to-policy-scores"><span
-class="toc-section-number">8.3</span> How preferences and information
+class="toc-section-number">10.3</span> How preferences and information
 gain contribute to policy scores</a></li>
 <li><a
 href="#the-executable-kuhn-forecast-from-a-private-rank-to-a-legal-move"
 id="toc-the-executable-kuhn-forecast-from-a-private-rank-to-a-legal-move"><span
-class="toc-section-number">8.4</span> The executable Kuhn forecast from
+class="toc-section-number">10.4</span> The executable Kuhn forecast from
 a private rank to a legal move</a></li>
 <li><a href="#what-a-bet-reveals-under-an-explicit-opponent-model"
 id="toc-what-a-bet-reveals-under-an-explicit-opponent-model"><span
-class="toc-section-number">8.5</span> How an opponent’s bet changes the
+class="toc-section-number">10.5</span> How an opponent’s bet changes the
 reference belief</a></li>
 <li><a
 href="#where-legal-masks-planning-horizons-and-parameter-learning-enter"
 id="toc-where-legal-masks-planning-horizons-and-parameter-learning-enter"><span
-class="toc-section-number">8.6</span> Where legal masks, planning
+class="toc-section-number">10.6</span> Where legal masks, planning
 horizons, and parameter learning enter</a></li>
 <li><a
 href="#learning-likelihoods-and-transitions-in-the-factorized-gnn-play-models"
 id="toc-learning-likelihoods-and-transitions-in-the-factorized-gnn-play-models"><span
-class="toc-section-number">8.7</span> Learning likelihoods and
+class="toc-section-number">10.7</span> Learning likelihoods and
 transitions in the factorized GNN play models</a></li>
 </ul></li>
 <li><a href="#sec:gnn-binding" id="toc-sec:gnn-binding"><span
-class="toc-section-number">9</span> Executable GNN models for forecasts
+class="toc-section-number">11</span> Executable GNN models for forecasts
 and legal decisions</a>
 <ul>
 <li><a
 href="#what-a-gnn-declaration-fixes-about-variables-factors-and-action-semantics"
 id="toc-what-a-gnn-declaration-fixes-about-variables-factors-and-action-semantics"><span
-class="toc-section-number">9.1</span> What a GNN declaration fixes about
-variables, factors, and action semantics</a></li>
+class="toc-section-number">11.1</span> What a GNN declaration fixes
+about variables, factors, and action semantics</a></li>
 <li><a
 href="#how-shipped-model-documents-specialize-the-full-game-interface"
 id="toc-how-shipped-model-documents-specialize-the-full-game-interface"><span
-class="toc-section-number">9.2</span> How shipped model documents
+class="toc-section-number">11.2</span> How shipped model documents
 specialize the full game interface</a></li>
 <li><a href="#reading-a-runtime-tensor-and-its-base-prior-predictions"
 id="toc-reading-a-runtime-tensor-and-its-base-prior-predictions"><span
-class="toc-section-number">9.3</span> Reading bound tensors and
+class="toc-section-number">11.3</span> Reading bound tensors and
 predictions before observing a hand</a></li>
 <li><a
 href="#how-pinned-parsing-and-backend-checks-establish-structural-and-numerical-agreement"
 id="toc-how-pinned-parsing-and-backend-checks-establish-structural-and-numerical-agreement"><span
-class="toc-section-number">9.4</span> How pinned parsing and backend
+class="toc-section-number">11.4</span> How pinned parsing and backend
 checks establish structural and numerical agreement</a></li>
 </ul></li>
 <li><a href="#sec:benchmark-methods"
 id="toc-sec:benchmark-methods"><span
-class="toc-section-number">10</span> How matched deals and seat rotation
+class="toc-section-number">12</span> How matched deals and seat rotation
 support policy comparisons</a>
 <ul>
 <li><a
 href="#define-the-game-policies-and-payoff-contrast-before-sampling"
 id="toc-define-the-game-policies-and-payoff-contrast-before-sampling"><span
-class="toc-section-number">10.1</span> Define the game, policies, and
+class="toc-section-number">12.1</span> Define the game, policies, and
 payoff contrast before sampling</a></li>
 <li><a href="#compare-policy-families-with-a-matched-focal-tournament"
 id="toc-compare-policy-families-with-a-matched-focal-tournament"><span
-class="toc-section-number">10.2</span> Compare policy families with a
+class="toc-section-number">12.2</span> Compare policy families with a
 matched focal tournament</a></li>
 <li><a href="#separate-head-to-head-expected-score-from-native-payoff"
 id="toc-separate-head-to-head-expected-score-from-native-payoff"><span
-class="toc-section-number">10.3</span> Separate head-to-head expected
+class="toc-section-number">12.3</span> Separate head-to-head expected
 score from native payoff</a></li>
 <li><a
 href="#separate-training-replication-held-out-deals-and-peer-sensitivity"
 id="toc-separate-training-replication-held-out-deals-and-peer-sensitivity"><span
-class="toc-section-number">10.4</span> Separate training replication,
+class="toc-section-number">12.4</span> Separate training replication,
 held-out deals, and peer sensitivity</a>
 <ul>
 <li><a
 href="#count-trainable-scalars-for-the-tested-policy-configuration"
 id="toc-count-trainable-scalars-for-the-tested-policy-configuration"><span
-class="toc-section-number">10.4.1</span> What counts as a trainable
+class="toc-section-number">12.4.1</span> What counts as a trainable
 parameter in each tested policy</a></li>
 </ul></li>
 <li><a
 href="#compare-a-and-b-learning-at-matched-training-budgets-on-held-out-deals"
 id="toc-compare-a-and-b-learning-at-matched-training-budgets-on-held-out-deals"><span
-class="toc-section-number">10.5</span> Compare likelihood and transition
+class="toc-section-number">12.5</span> Compare likelihood and transition
 learning on held-out deals</a></li>
 <li><a
 href="#compare-policy-cost-under-a-common-visible-decision-workload"
 id="toc-compare-policy-cost-under-a-common-visible-decision-workload"><span
-class="toc-section-number">10.6</span> Compare policy cost under a
+class="toc-section-number">12.6</span> Compare policy cost under a
 common visible decision workload</a></li>
 <li><a
 href="#reuse-deck-orders-across-policies-and-rotate-seats-within-each-deal"
 id="toc-reuse-deck-orders-across-policies-and-rotate-seats-within-each-deal"><span
-class="toc-section-number">10.7</span> Reuse deck orders across policies
+class="toc-section-number">12.7</span> Reuse deck orders across policies
 and rotate seats within each deal</a></li>
 <li><a
 href="#measure-uncertainty-at-the-deal-level-and-record-the-experiment-budget"
 id="toc-measure-uncertainty-at-the-deal-level-and-record-the-experiment-budget"><span
-class="toc-section-number">10.8</span> Measure uncertainty at the deal
+class="toc-section-number">12.8</span> Measure uncertainty at the deal
 level and record the experiment budget</a></li>
 </ul></li>
 <li><a href="#sec:classical-results"
 id="toc-sec:classical-results"><span
-class="toc-section-number">11</span> Rule checks, matched-deal policy
+class="toc-section-number">13</span> Rule checks, matched-deal policy
 comparisons, and held-out learning</a>
 <ul>
 <li><a
 href="#matched-policy-returns-across-every-declared-decision-game-configuration"
 id="toc-matched-policy-returns-across-every-declared-decision-game-configuration"><span
-class="toc-section-number">11.1</span> Matched policy returns across
+class="toc-section-number">13.1</span> Matched policy returns across
 every declared decision-game configuration</a></li>
 <li><a
 href="#head-to-head-expected-score-ratings-within-the-eligible-games"
 id="toc-head-to-head-expected-score-ratings-within-the-eligible-games"><span
-class="toc-section-number">11.2</span> Head-to-head expected-score
+class="toc-section-number">13.2</span> Head-to-head expected-score
 ratings within the eligible games</a></li>
 <li><a
 href="#robustness-across-independent-checkpoints-held-out-deals-and-peer-rosters"
 id="toc-robustness-across-independent-checkpoints-held-out-deals-and-peer-rosters"><span
-class="toc-section-number">11.3</span> Robustness across independent
+class="toc-section-number">13.3</span> Robustness across independent
 checkpoints, held-out deals, and peer rosters</a></li>
 <li><a
 href="#head-to-head-rating-sensitivity-at-measured-trainable-parameter-counts"
 id="toc-head-to-head-rating-sensitivity-at-measured-trainable-parameter-counts"><span
-class="toc-section-number">11.4</span> Head-to-head rating sensitivity
+class="toc-section-number">13.4</span> Head-to-head rating sensitivity
 at measured trainable parameter counts</a></li>
 <li><a
 href="#held-out-learning-curves-and-the-size-of-the-adaptive-model-families"
 id="toc-held-out-learning-curves-and-the-size-of-the-adaptive-model-families"><span
-class="toc-section-number">11.5</span> Held-out learning curves and the
+class="toc-section-number">13.5</span> Held-out learning curves and the
 size of the adaptive model families</a>
 <ul>
 <li><a href="#recorded-payoffs-within-training-seeds-and-deals"
 id="toc-recorded-payoffs-within-training-seeds-and-deals"><span
-class="toc-section-number">11.5.1</span> Archived payoffs by training
+class="toc-section-number">13.5.1</span> Archived payoffs by training
 seed and deal block</a></li>
 </ul></li>
 <li><a
 href="#decision-latency-and-model-size-on-matched-visible-workloads"
 id="toc-decision-latency-and-model-size-on-matched-visible-workloads"><span
-class="toc-section-number">11.6</span> Decision latency and model size
+class="toc-section-number">13.6</span> Decision latency and model size
 on matched visible workloads</a></li>
 <li><a
 href="#dealer-rules-shoe-composition-and-expected-returns-in-blackjack-and-baccarat"
 id="toc-dealer-rules-shoe-composition-and-expected-returns-in-blackjack-and-baccarat"><span
-class="toc-section-number">11.7</span> Dealer rules, shoe composition,
+class="toc-section-number">13.7</span> Dealer rules, shoe composition,
 and expected returns in Blackjack and Baccarat</a></li>
 <li><a
 href="#small-game-strategic-oracles-and-exact-poker-hand-class-frequencies"
 id="toc-small-game-strategic-oracles-and-exact-poker-hand-class-frequencies"><span
-class="toc-section-number">11.8</span> Small-game strategic oracles and
+class="toc-section-number">13.8</span> Small-game strategic oracles and
 exact poker hand-class frequencies</a></li>
 <li><a
 href="#war-stopping-behavior-and-empirical-diagnostics-for-deck-shuffles"
 id="toc-war-stopping-behavior-and-empirical-diagnostics-for-deck-shuffles"><span
-class="toc-section-number">11.9</span> War stopping behavior and
+class="toc-section-number">13.9</span> War stopping behavior and
 empirical diagnostics for deck shuffles</a></li>
 </ul></li>
 <li><a href="#sec:limitations" id="toc-sec:limitations"><span
-class="toc-section-number">12</span> Where the measured comparisons
+class="toc-section-number">14</span> Where the measured comparisons
 depend on games and opponents</a>
 <ul>
 <li><a href="#what-a-matched-policy-substitution-can-attribute"
 id="toc-what-a-matched-policy-substitution-can-attribute"><span
-class="toc-section-number">12.1</span> What a matched policy
+class="toc-section-number">14.1</span> What a matched policy
 substitution can attribute</a></li>
 <li><a href="#what-the-learned-transition-forecast-can-identify"
 id="toc-what-the-learned-transition-forecast-can-identify"><span
-class="toc-section-number">12.2</span> What the learned transition
+class="toc-section-number">14.2</span> What the learned transition
 forecast can identify</a></li>
 <li><a
 href="#how-partner-conventions-and-opponents-shape-relative-performance"
 id="toc-how-partner-conventions-and-opponents-shape-relative-performance"><span
-class="toc-section-number">12.3</span> How partner conventions and
+class="toc-section-number">14.3</span> How partner conventions and
 opponents shape relative performance</a></li>
 <li><a href="#what-deal-training-and-session-replication-can-establish"
 id="toc-what-deal-training-and-session-replication-can-establish"><span
-class="toc-section-number">12.4</span> What deal, training and session
+class="toc-section-number">14.4</span> What deal, training and session
 replication can establish</a></li>
 <li><a href="#turning-interactive-play-into-a-controlled-human-study"
 id="toc-turning-interactive-play-into-a-controlled-human-study"><span
-class="toc-section-number">12.5</span> Turning interactive play into a
+class="toc-section-number">14.5</span> Turning interactive play into a
 controlled human study</a></li>
 <li><a
 href="#which-parts-of-the-cost-comparison-travel-to-other-workloads"
 id="toc-which-parts-of-the-cost-comparison-travel-to-other-workloads"><span
-class="toc-section-number">12.6</span> Where the measured decision costs
+class="toc-section-number">14.6</span> Where the measured decision costs
 apply</a></li>
 </ul></li>
 <li><a href="#reproducibility-and-research-artifacts"
 id="toc-reproducibility-and-research-artifacts"><span
-class="toc-section-number">13</span> Reproducing results and tracing
+class="toc-section-number">15</span> Reproducing results and tracing
 their evidence to the archived artifacts</a>
 <ul>
 <li><a
 href="#which-source-artifacts-support-each-kind-of-manuscript-claim"
 id="toc-which-source-artifacts-support-each-kind-of-manuscript-claim"><span
-class="toc-section-number">13.1</span> Which source artifacts support
+class="toc-section-number">15.1</span> Which source artifacts support
 each kind of manuscript claim</a></li>
 <li><a
 href="#reproduce-a-result-from-its-rules-randomness-and-recorded-command"
 id="toc-reproduce-a-result-from-its-rules-randomness-and-recorded-command"><span
-class="toc-section-number">13.2</span> Reproduce a result from its
+class="toc-section-number">15.2</span> Reproduce a result from its
 rules, randomness, and recorded command</a></li>
 <li><a
 href="#recheck-comparative-outcomes-and-repeat-timing-under-the-declared-workload"
 id="toc-recheck-comparative-outcomes-and-repeat-timing-under-the-declared-workload"><span
-class="toc-section-number">13.3</span> Recheck comparative outcomes and
+class="toc-section-number">15.3</span> Recheck comparative outcomes and
 repeat timing under the declared workload</a></li>
 <li><a href="#inspecting-a-hand-through-the-same-seat-interface"
 id="toc-inspecting-a-hand-through-the-same-seat-interface"><span
-class="toc-section-number">13.4</span> Inspecting a hand through the
+class="toc-section-number">15.4</span> Inspecting a hand through the
 same seat interface</a></li>
 <li><a
 href="#regenerate-source-bound-figures-and-the-locked-manuscript-release"
 id="toc-regenerate-source-bound-figures-and-the-locked-manuscript-release"><span
-class="toc-section-number">13.5</span> Regenerate source-bound figures
+class="toc-section-number">15.5</span> Regenerate source-bound figures
 and the locked manuscript release</a></li>
 </ul></li>
 <li><a href="#conclusion" id="toc-conclusion"><span
-class="toc-section-number">14</span> Findings and open questions for
+class="toc-section-number">16</span> Findings and open questions for
 card-game inference</a></li>
 <li><a href="#sec:gnn-supplement" id="toc-sec:gnn-supplement"><span
-class="toc-section-number">15</span> How tensor declarations support
+class="toc-section-number">17</span> How tensor declarations support
 numerical verification</a>
 <ul>
 <li><a href="#shipped-model-files-and-what-they-specify"
 id="toc-shipped-model-files-and-what-they-specify"><span
-class="toc-section-number">15.1</span> Shipped model files and what they
+class="toc-section-number">17.1</span> Shipped model files and what they
 specify</a></li>
 <li><a href="#recompute-the-opening-score-ordering"
 id="toc-recompute-the-opening-score-ordering"><span
-class="toc-section-number">15.2</span> Recompute the opening scores for
+class="toc-section-number">17.2</span> Recompute the opening scores for
 pass and bet</a></li>
 <li><a href="#inspect-a-slice-and-run-a-fixed-or-adaptive-agent"
 id="toc-inspect-a-slice-and-run-a-fixed-or-adaptive-agent"><span
-class="toc-section-number">15.3</span> Inspect a slice and run a fixed
+class="toc-section-number">17.3</span> Inspect a slice and run a fixed
 or adaptive agent</a></li>
 <li><a href="#analytical-probes-and-verification"
 id="toc-analytical-probes-and-verification"><span
-class="toc-section-number">15.4</span> Analytical probes for checking
+class="toc-section-number">17.4</span> Analytical probes for checking
 the declared arrays</a></li>
 </ul></li>
 <li><a href="#references" id="toc-references"><span
-class="toc-section-number">16</span> References</a></li>
+class="toc-section-number">18</span> References</a></li>
 </ul>
 </nav>
 <div id="paper-body" class="paper-body">
-<h1 data-number="3" id="abstract"><span
-class="header-section-number">3</span> Abstract</h1>
+<h1 data-number="5" id="abstract"><span
+class="header-section-number">5</span> Abstract</h1>
 <p>In a card game, a move changes what a player can earn, learn, and
 show to other seats. Cardference is a Python framework for tracing those
 changes from a recorded deal to an agent’s legal choice. Its engine
@@ -1184,11 +1221,11 @@ class="uri">https://doi.org/10.5281/zenodo.24837982</a></p>
 href="https://github.com/ActiveInferenceInstitute/Active_Cardference"
 class="uri">https://github.com/ActiveInferenceInstitute/Active_Cardference</a></p>
 <hr />
-<h1 data-number="4" id="introduction"><span
-class="header-section-number">4</span> Why card play tests inference
+<h1 data-number="6" id="introduction"><span
+class="header-section-number">6</span> Why card play tests inference
 from private observations</h1>
-<h2 data-number="4.1" id="one-bet-two-views-of-the-table"><span
-class="header-section-number">4.1</span> One opening bet and two
+<h2 data-number="6.1" id="one-bet-two-views-of-the-table"><span
+class="header-section-number">6.1</span> One opening bet and two
 seat-specific views</h2>
 <p>In the audited king case in fig. <a
 href="#fig:inference-atlas">2</a>, the opening player holds a king and
@@ -1244,8 +1281,8 @@ public. The model specifies what that rank or bet implies. The
 evaluation supplies a third design choice: what happens when a
 particular agent, with that model, plays a particular roster on a
 recorded set of deals.</p>
-<h2 data-number="4.2" id="from-a-private-rank-to-a-legal-move"><span
-class="header-section-number">4.2</span> How a private rank and public
+<h2 data-number="6.2" id="from-a-private-rank-to-a-legal-move"><span
+class="header-section-number">6.2</span> How a private rank and public
 history shape a legal move</h2>
 <p>A partially observable Markov decision process organizes one seat’s
 decision around a belief over hidden states. Given peer policies and a
@@ -1264,7 +1301,7 @@ href="#ref-kaelbling1998planning" role="doc-biblioref">Kaelbling et al.
 et al. 2004</a>; <a href="#ref-gmytrasiewicz2005interactive"
 role="doc-biblioref">Gmytrasiewicz and Doshi 2005</a>)</span>. The
 modeling assumptions for both are given in sec. <a
-href="#sec:gnn-binding">9</a>.</p>
+href="#sec:gnn-binding">11</a>.</p>
 <p>Analytical studies can make the dependence of behavior on model
 design explicit. Demekas, Heins, and Klein study pairs of active
 inference agents that track joint choices in the Iterated Prisoner’s
@@ -1290,7 +1327,7 @@ data-cites="smekal2023gnn friedman2026gnn">(<a href="#ref-smekal2023gnn"
 role="doc-biblioref">Smékal and Friedman 2023</a>; <a
 href="#ref-friedman2026gnn" role="doc-biblioref">Friedman
 2026</a>)</span>. The binding and conformance paths are described in
-sec. <a href="#sec:gnn-binding">9</a>.</p>
+sec. <a href="#sec:gnn-binding">11</a>.</p>
 <p>At a decision, the runtime encodes the acting seat’s view and maps
 each legal move to a modeled control. It updates the belief from the
 encoded observation and propagates it to the next decision using the
@@ -1305,7 +1342,7 @@ al. 2022</a>)</span>. In the king example, the pass and bet forecasts
 can be reconstructed from the corresponding transition slices in fig. <a
 href="#fig:kuhn-model-reference">33</a>. The calculation and a worked
 queen decision are given in sec. <a
-href="#sec:active-inference">8</a>.</p>
+href="#sec:active-inference">10</a>.</p>
 <p>Expected information gain measures how much a predicted observation
 would resolve uncertainty about the states in the model. Classical
 information-value analysis asks how much an observation improves the
@@ -1327,10 +1364,10 @@ learning variants retain the play model’s states and objective and fit
 its observation likelihoods, transitions, or both from seat-visible play
 and settlement. Frozen evaluations hold the fitted parameters fixed
 while beliefs continue to update within each deal sec. <a
-href="#sec:benchmark-methods">10</a>.</p>
-<h2 data-number="4.3"
+href="#sec:benchmark-methods">12</a>.</p>
+<h2 data-number="6.3"
 id="poker-solving-and-the-purpose-of-a-play-model"><span
-class="header-section-number">4.3</span> Poker solving and the purpose
+class="header-section-number">6.3</span> Poker solving and the purpose
 of a play model</h2>
 <p>Poker research offers several ways to make the concealed state
 computationally tractable. Sequence-form methods encode a strategy
@@ -1387,9 +1424,9 @@ class="nocase">Lanctot et al.</span> 2019</a>; <a
 href="#ref-zha2020rlcardijcai" role="doc-biblioref">Zha et al. 2020</a>;
 <a href="#ref-terry2021pettingzoo" role="doc-biblioref">Terry et al.
 2021</a>)</span>. The oracle and benchmark results are reported in
-sec. <a href="#sec:classical-results">11</a>.</p>
-<h2 data-number="4.4" id="what-the-evidence-supports"><span
-class="header-section-number">4.4</span> What replay, inference audits,
+sec. <a href="#sec:classical-results">13</a>.</p>
+<h2 data-number="6.4" id="what-the-evidence-supports"><span
+class="header-section-number">6.4</span> What replay, inference audits,
 and matched deals establish</h2>
 <p>Cardference separates the claims in tbl. <a
 href="#tbl:cardference-evidence-map">1</a> so that each can be checked
@@ -1402,9 +1439,9 @@ recomputes the prediction and policy arithmetic. That comparison tests
 numerical agreement for the encoded inputs. Testing forecasts against
 realized game outcomes, or testing what the information term contributes
 to play, requires separate comparisons figs. <a
-href="#fig:validation-atlas">3</a>, <a
-href="#fig:model-inference-audit">7</a>, sec. <a
-href="#sec:limitations">12</a>.</p>
+href="#fig:validation-atlas">5</a>, <a
+href="#fig:model-inference-audit">9</a>, sec. <a
+href="#sec:limitations">14</a>.</p>
 <p>The policy comparisons ask what happens when an agent is substituted
 into a named table or plays directly against a named opponent. In the
 focal design, candidates face the same deal orders and rotate through
@@ -1413,8 +1450,8 @@ outcomes together when estimating uncertainty. The direct-matchup design
 preserves opponent-specific scores that can be lost in a fitted rating.
 The focal and matchup figures summarize these different outcomes
 alongside their results figs. <a
-href="#fig:strategy-focal-abstract">14</a>, <a
-href="#fig:strategy-matchup-abstract">17</a>. Peer and checkpoint
+href="#fig:strategy-focal-abstract">3</a>, <a
+href="#fig:strategy-matchup-abstract">4</a>. Peer and checkpoint
 comparisons further define the conditions under which a result travels.
 A Hanabi partner can interpret identical moves under a different
 convention, and competitive opponents may favor different strategies in
@@ -1445,8 +1482,8 @@ addresses a different question.</caption>
 <td style="text-align: left;">What can a seat observe, and can a hand be
 reconstructed?</td>
 <td style="text-align: left;">Paired seat projections and replay of
-complete event traces secs. <a href="#sec:game-model">6</a>, <a
-href="#sec:engine">7</a></td>
+complete event traces secs. <a href="#sec:game-model">8</a>, <a
+href="#sec:engine">9</a></td>
 <td style="text-align: left;">The observation and replay contracts for
 the specified rules</td>
 </tr>
@@ -1455,8 +1492,8 @@ the specified rules</td>
 beliefs and scores?</td>
 <td style="text-align: left;">Tensor inspection and independent
 arithmetic on recorded decisions secs. <a
-href="#sec:active-inference">8</a>, <a
-href="#sec:gnn-binding">9</a></td>
+href="#sec:active-inference">10</a>, <a
+href="#sec:gnn-binding">11</a></td>
 <td style="text-align: left;">Agreement for the supplied model and
 inputs</td>
 </tr>
@@ -1464,8 +1501,8 @@ inputs</td>
 <td style="text-align: left;">What changes when a policy plays these
 deals?</td>
 <td style="text-align: left;">Matched focal and head-to-head designs
-secs. <a href="#sec:benchmark-methods">10</a>, <a
-href="#sec:classical-results">11</a></td>
+secs. <a href="#sec:benchmark-methods">12</a>, <a
+href="#sec:classical-results">13</a></td>
 <td style="text-align: left;">The outcome contrast under the tested
 rules, policies, and peers</td>
 </tr>
@@ -1486,8 +1523,8 @@ readers inspect the tensors or follow a decision at the table. The
 reproducibility materials connect those views and the figures to the
 declarations, commands, and receipts that support them.</p>
 <hr />
-<h1 data-number="5" id="sec:validation-snapshot"><span
-class="header-section-number">5</span> What the validation establishes
+<h1 data-number="7" id="sec:validation-snapshot"><span
+class="header-section-number">7</span> What the validation establishes
 about rules and model calculations</h1>
 <p>The validation suite asks whether known consequences of a particular
 game or deck can be recovered before a policy comparison is interpreted.
@@ -1497,7 +1534,7 @@ implementation can reproduce the payoffs of a reference strategy. A
 fixed-seed simulation checks a sampled quantity against a declared
 acceptance rule. The routes have different error sources, so the
 acceptance check and any sampling uncertainty are reported separately.
-The validation atlas fig. <a href="#fig:validation-atlas">3</a> brings
+The validation atlas fig. <a href="#fig:validation-atlas">5</a> brings
 together examples from these routes.</p>
 <p>The blackjack record uses a 6-deck shoe, a dealer who stands on all
 seventeens, a natural payout of 1.5 to one, and the committed
@@ -1537,9 +1574,9 @@ shuffle diagnostics exercise repeated positions, multiplicities, and
 seed addressing. The results chapter describes the scope of these
 classical validation records.</p>
 <figure id="fig:validation-atlas">
-<a class="figure-full-size-link" href="../figures/validation_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 3, Examples of three validation designs."><img src="../figures/validation_atlas.png"
+<a class="figure-full-size-link" href="../figures/validation_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Examples of three validation designs."><img src="../figures/validation_atlas.png"
 alt="The Blackjack mean from seeded rounds lies inside its shaded acceptance band. Its normal interval and the literature reference are also shown. Baccarat bars give enumerated house edges. Labels report the independent analyzer discrepancy and the number of seeded deals where engine and rules agree. Shuffle dots plot each deck&#x27;s largest position statistic divided by its own calibrated cutoff." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 3: Examples of three validation
+<figcaption>Figure 5: Examples of three validation
 designs. The Blackjack panel shows player return per unit initially
 staked for 1,000,000 independently shuffled rounds. Its interval
 describes sampling uncertainty, the shaded band is the acceptance range
@@ -1565,14 +1602,14 @@ criterion for accepting the sampled mean. In a deterministic enumeration
 or inference calculation, a discrepancy threshold instead bounds
 numerical agreement for a stated input. The inference audit uses that
 last kind of check and compares model calculations on recorded decisions
-fig. <a href="#fig:model-inference-audit">7</a>.</p>
+fig. <a href="#fig:model-inference-audit">9</a>.</p>
 <hr />
-<h1 data-number="6" id="sec:game-model"><span
-class="header-section-number">6</span> Extensive games, private cards,
+<h1 data-number="8" id="sec:game-model"><span
+class="header-section-number">8</span> Extensive games, private cards,
 and seat information</h1>
-<h2 data-number="6.1"
+<h2 data-number="8.1"
 id="card-types-physical-instances-and-the-histories-that-place-them"><span
-class="header-section-number">6.1</span> Card types, physical instances,
+class="header-section-number">8.1</span> Card types, physical instances,
 and the histories that place them</h2>
 <p>An extensive-form description separates the game history, the next
 actor, and the information available when that actor chooses. This is
@@ -1655,9 +1692,9 @@ house-banked game can give the seated players an aggregate nonzero
 payoff because a bank outside the seat vector receives the other side of
 the transfer. The payoff convention belongs in the game declaration
 before policies are compared.</p>
-<h2 data-number="6.2"
+<h2 data-number="8.2"
 id="a-modular-catalog-joins-deck-recipes-to-the-games-that-consume-them"><span
-class="header-section-number">6.2</span> A modular catalog joins deck
+class="header-section-number">8.2</span> A modular catalog joins deck
 recipes to the games that consume them</h2>
 <p>The deck registry describes what can exist at the table. The game
 registry describes what those cards can do. A recipe can list cards
@@ -1689,7 +1726,7 @@ availability are separate properties.</p>
 </div>
 <p><a href="#def:catalog-binding">Definition 3</a> separates the
 relation from the rules that execute a game. The catalog in fig. <a
-href="#fig:deck-game-map">4</a> includes packaged recipes and inline
+href="#fig:deck-game-map">6</a> includes packaged recipes and inline
 expressions referenced by games. Blackjack and Baccarat choose different
 repetitions of the French deck, and the Piquet and Euchre recipes filter
 it without an associated game module. Kuhn and Leduc enumerate smaller
@@ -1699,9 +1736,9 @@ include colored action cards and the separate wild types. The recipe
 provides stock composition. The selected game defines which cards are
 visible, which moves they permit, and how they affect payoff.</p>
 <figure id="fig:deck-game-map">
-<a class="figure-full-size-link" href="../figures/deck_game_map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Deck recipes and their game bindings."><img src="../figures/deck_game_map.png"
+<a class="figure-full-size-link" href="../figures/deck_game_map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Deck recipes and their game bindings."><img src="../figures/deck_game_map.png"
 alt="The deck catalog includes packaged recipes and the inline repeat recipes used for Blackjack and Baccarat. Rows report each composition operation, named parent recipe, distinct card types, physical cards, and the identifiers of consuming games." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: Deck recipes and their game
+<figcaption>Figure 6: Deck recipes and their game
 bindings. The catalog groups packaged and inline recipes named in game
 declarations above the other packaged decks. Each row identifies the
 composition operation and any named inputs, resolved counts of distinct
@@ -1709,7 +1746,7 @@ card types and physical instances, and the consuming game identifiers.
 Repeated decks preserve the type count and increase the number of
 instances.</figcaption>
 </figure>
-<p>The game view in fig. <a href="#fig:game-capabilities">5</a>
+<p>The game view in fig. <a href="#fig:game-capabilities">7</a>
 separates supported seat counts and executable rules from shipped GNN
 documents and the scope of the committed evidence. Hanabi and UNO have
 declared seat ranges, while Hearts uses a fixed competitive table and
@@ -1717,9 +1754,9 @@ Klondike a solo configuration. These counts describe the implemented
 variants. A broader rule set can change the state space or legal
 decisions even when it uses the same deck.</p>
 <figure id="fig:game-capabilities">
-<a class="figure-full-size-link" href="../figures/game_capabilities.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Engine support, GNN play declarations, and validation coverage by registered game."><img src="../figures/game_capabilities.png"
+<a class="figure-full-size-link" href="../figures/game_capabilities.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Engine support, GNN play declarations, and validation coverage by registered game."><img src="../figures/game_capabilities.png"
 alt="For each registered game the table gives supported seats and engine status. A circle marks a shipped GNN play model and a diamond a committed game-specific classical record. The audit column counts focal decisions from the fixed trajectories recorded for that game. Dashes mark absent records." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 5: Engine support, GNN play
+<figcaption>Figure 7: Engine support, GNN play
 declarations, and validation coverage by registered game. Rows give
 supported seat counts and engine status. Circles mark shipped GNN play
 models and diamonds mark game-specific classical records. The audit
@@ -1727,9 +1764,9 @@ column counts focal decisions from the fixed trajectories across the
 recorded seat configurations for each game. Shared hand-ranking and
 shuffle checks are documented in the results.</figcaption>
 </figure>
-<h2 data-number="6.3"
+<h2 data-number="8.3"
 id="information-sets-define-what-a-legal-decision-can-depend-on"><span
-class="header-section-number">6.3</span> Information sets define what a
+class="header-section-number">8.3</span> Information sets define what a
 legal decision can depend on</h2>
 <p>For seat <span class="math inline">\(i\)</span>, let <span
 class="math inline">\(q_i(h)\)</span> contain its rule-permitted
@@ -1813,9 +1850,9 @@ data-cites="kaelbling1998planning hansen2004dynamic">(<a
 href="#ref-kaelbling1998planning" role="doc-biblioref">Kaelbling et al.
 1998</a>; <a href="#ref-hansen2004dynamic" role="doc-biblioref">Hansen
 et al. 2004</a>)</span>.</p>
-<h2 data-number="6.4"
+<h2 data-number="8.4"
 id="exact-sampling-distributions-after-visible-cards-are-removed"><span
-class="header-section-number">6.4</span> Exact sampling distributions
+class="header-section-number">8.4</span> Exact sampling distributions
 after visible cards are removed</h2>
 <p>Use <span class="math inline">\(c_t\)</span> for the residual
 multiplicity of type <span class="math inline">\(t\)</span> after
@@ -1864,9 +1901,9 @@ if draws are modeled as repeated independent samples from the opening
 type proportions. The ordered law supports action-dependent consumption
 of a stock. The unordered law supports tasks such as showdown equity
 when order leaves the hand score unchanged.</p>
-<h2 data-number="6.5"
+<h2 data-number="8.5"
 id="showdown-equity-conditional-on-fixed-holdings-and-a-known-board"><span
-class="header-section-number">6.5</span> Showdown equity conditional on
+class="header-section-number">8.5</span> Showdown equity conditional on
 fixed holdings and a known board</h2>
 <p>The Hold’em evaluator provides a finite enumeration example. Fix
 distinct hole cards <span class="math inline">\(h_A,h_B\)</span> and a
@@ -1895,12 +1932,12 @@ opponent range would require weighting over opponent hands as well as
 legal board completions. Play against a betting policy would further
 require a model of its decisions and pot contributions.</p>
 <hr />
-<h1 data-number="7" id="sec:engine"><span
-class="header-section-number">7</span> From game rules and legal moves
+<h1 data-number="9" id="sec:engine"><span
+class="header-section-number">9</span> From game rules and legal moves
 to replayable play</h1>
-<h2 data-number="7.1"
+<h2 data-number="9.1"
 id="how-rule-transitions-produce-events-that-reconstruct-an-episode"><span
-class="header-section-number">7.1</span> How rule transitions produce
+class="header-section-number">9.1</span> How rule transitions produce
 events that reconstruct an episode</h2>
 <p>The engine separates declared game metadata, rule hooks, and reusable
 card operations (fig. <a href="#fig:engine-atlas">1</a>). A flat game
@@ -1991,10 +2028,10 @@ while a rerun uses the current transition code and agent implementations
 to generate new events. Policy comparisons therefore retain the rule,
 policy, and chance-stream identities needed to regenerate outcomes,
 alongside the ordered payoff evidence needed to recompute the reported
-statistics sec. <a href="#sec:benchmark-methods">10</a>.</p>
-<h2 data-number="7.2"
+statistics sec. <a href="#sec:benchmark-methods">12</a>.</p>
+<h2 data-number="9.2"
 id="what-the-acting-seat-and-opponent-learn-during-a-private-draw"><span
-class="header-section-number">7.2</span> What the acting seat and
+class="header-section-number">9.2</span> What the acting seat and
 opponent learn during a private draw</h2>
 <p>The core projection distinguishes access to a zone’s size, its top
 card, and all its cards. An owner grant gives the owner the contents and
@@ -2030,12 +2067,12 @@ reveals both remaining hands and uses the shared five-card evaluator.
 The tests in <code>tests/games/test_draw_five_game.py</code> exercise
 these branches, check conservation, and compare the opponent’s decision
 history with the hidden hand and muck.</p>
-<h2 data-number="7.3"
+<h2 data-number="9.3"
 id="private-replacement-and-public-revelation-in-the-two-full-deck-poker-variants"><span
-class="header-section-number">7.3</span> Private replacement and public
+class="header-section-number">9.3</span> Private replacement and public
 revelation in the two full-deck poker variants</h2>
 <p>The same French deck supports two different patterns of information
-acquisition fig. <a href="#fig:poker-rounds">6</a>. In heads-up
+acquisition fig. <a href="#fig:poker-rounds">8</a>. In heads-up
 Five-card Draw, each seat antes and receives a private hand. After the
 opening betting round, the seat chooses a subset of cards to discard,
 including the empty subset to stand pat. Its replacements go into its
@@ -2072,9 +2109,9 @@ href="#ref-southey2005bayes" role="doc-biblioref">Southey et al.
 2005</a>; <a href="#ref-brown2020rebel" role="doc-biblioref">Brown et
 al. 2020</a>)</span>.</p>
 <figure id="fig:poker-rounds">
-<a class="figure-full-size-link" href="../figures/poker_rounds.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, When information becomes available in heads-up fixed-limit poker."><img src="../figures/poker_rounds.png"
+<a class="figure-full-size-link" href="../figures/poker_rounds.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, When information becomes available in heads-up fixed-limit poker."><img src="../figures/poker_rounds.png"
 alt="Two ordered phase paths highlight private replacement and the public draw count in Five-card Draw. Texas Hold&#x27;em progressively reveals three, four, then five cards on the shared board, with the nonbutton seat opening after preflop. Either game can end by folding. Diamonds mark phases when cards can be dealt or revealed." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 6: When information becomes
+<figcaption>Figure 8: When information becomes
 available in heads-up fixed-limit poker. The declared phases run left to
 right, with diamonds marking opportunities to deal or reveal cards. In
 Five-card Draw, replacements are private and the draw count is public.
@@ -2082,9 +2119,9 @@ In Texas Hold’em, the successive board counts are public, hole cards
 stay private until showdown, and the nonbutton seat opens the postflop
 betting rounds. A fold can settle either game early.</figcaption>
 </figure>
-<h2 data-number="7.4"
+<h2 data-number="9.4"
 id="how-the-dashboard-takes-a-human-decision-through-the-episode-runner"><span
-class="header-section-number">7.4</span> How the dashboard takes a human
+class="header-section-number">9.4</span> How the dashboard takes a human
 decision through the episode runner</h2>
 <p>The dashboard opens a registered game at a supported seat count and
 pauses the episode runner at a human decision. It renders rule-projected
@@ -2134,9 +2171,9 @@ and whether the visible evidence follows the rule declaration. Automated
 seats run selectable policies where the game permits them. Interactive
 sessions are demonstrations. The committed validation records come from
 their own enumerators, simulators, and engine checks.</p>
-<h2 data-number="7.5"
+<h2 data-number="9.5"
 id="separate-chance-and-agent-streams-for-replay-and-coupled-comparisons"><span
-class="header-section-number">7.5</span> Separate chance and agent
+class="header-section-number">9.5</span> Separate chance and agent
 streams for replay and coupled comparisons</h2>
 <p><code>core/rng.py</code> implements the in-place-swap form of
 Fisher–Yates on a copy of the input sequence, following Durstenfeld’s
@@ -2204,12 +2241,12 @@ data-cites="glasserman1992guidelines">(<a
 href="#ref-glasserman1992guidelines" role="doc-biblioref">Glasserman and
 Yao 1992</a>)</span>.</p>
 <hr />
-<h1 data-number="8" id="sec:active-inference"><span
-class="header-section-number">8</span> How beliefs and preferences shape
-legal move choices</h1>
-<h2 data-number="8.1"
+<h1 data-number="10" id="sec:active-inference"><span
+class="header-section-number">10</span> How beliefs and preferences
+shape legal move choices</h1>
+<h2 data-number="10.1"
 id="from-declared-categorical-factors-to-the-posterior-belief-at-a-decision"><span
-class="header-section-number">8.1</span> From declared categorical
+class="header-section-number">10.1</span> From declared categorical
 factors to the posterior belief at a decision</h2>
 <p>The game engine defines which information reaches a seat. The agent
 then encodes that projection as observations of a partially observable
@@ -2232,7 +2269,7 @@ class="math inline">\(\mathcal B_f\)</span> of the preceding state. The
 play and learning experiments execute these calculations in
 Cardference’s NumPy backend. The backend receives bound arrays and the
 encoded observation from the agent sec. <a
-href="#sec:gnn-binding">9</a>.</p>
+href="#sec:gnn-binding">11</a>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Notation at the game and inference boundaries. The seat record \(q_i(h)\) describes information delivered by…"><table id="tbl:cardference-notation" data-responsive-table="true">
 <caption>Table 2: Notation at the game and inference boundaries. The
 seat record <span class="math inline">\(q_i(h)\)</span> describes
@@ -2384,9 +2421,9 @@ prior measures the current update under that prior <span
 class="citation" data-cites="wainwright2008variational">(<a
 href="#ref-wainwright2008variational" role="doc-biblioref">Wainwright
 and Jordan 2008</a>)</span>.</p>
-<h2 data-number="8.2"
+<h2 data-number="10.2"
 id="base-priors-conditioned-initialization-and-exact-marginal-checks"><span
-class="header-section-number">8.2</span> Base priors, conditioned
+class="header-section-number">10.2</span> Base priors, conditioned
 initialization, and exact marginal checks</h2>
 <p>The static <span class="math inline">\(D\)</span> arrays hold base
 factor marginals. At a first decision the renderer uses an explicit
@@ -2465,9 +2502,9 @@ These comparisons establish arithmetic agreement for the fixed
 trajectories. Calibration against physical hidden state or performance
 against other policies requires a separate experiment.</p>
 <figure id="fig:model-inference-audit">
-<a class="figure-full-size-link" href="../figures/model_inference_audit.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Arithmetic checks on fixed focal decisions."><img src="../figures/model_inference_audit.png"
+<a class="figure-full-size-link" href="../figures/model_inference_audit.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Arithmetic checks on fixed focal decisions."><img src="../figures/model_inference_audit.png"
 alt="Stacked bars count initial and later focal decisions by game. A table compares runtime and reference arithmetic through the maximum prior, posterior, score, and policy-probability discrepancies at the recorded precision. The reference uses previous runtime beliefs for propagation and current ones for rescoring." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 7: Arithmetic checks on fixed
+<figcaption>Figure 9: Arithmetic checks on fixed
 focal decisions. The bars count initial and later decisions in each
 game. The reference computes the propagated prior from the previous
 runtime belief and its executed control, then enumerates the declared
@@ -2479,9 +2516,9 @@ probability at the receipt’s recorded precision. These are fixed-case
 discrepancies.</figcaption>
 </figure>
 <figure id="fig:model-belief-trajectories">
-<a class="figure-full-size-link" href="../figures/model_belief_trajectories.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Forecast updates on the first fixed trajectory with a later focal decision in each named game."><img src="../figures/model_belief_trajectories.png"
+<a class="figure-full-size-link" href="../figures/model_belief_trajectories.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Forecast updates on the first fixed trajectory with a later focal decision in each named game."><img src="../figures/model_belief_trajectories.png"
 alt="Runtime posterior lines and hollow joint-reference markers show forecast probabilities for Hanabi, Hearts, Klondike, and UNO. Ticks identify the model initializer or the preceding move class and cue used to propagate the prior." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 8: Forecast updates on the first
+<figcaption>Figure 10: Forecast updates on the first
 fixed trajectory with a later focal decision in each named game. Lines
 give runtime posterior percentages by declared forecast category. Hollow
 markers give the independently enumerated marginals at the same
@@ -2491,15 +2528,15 @@ the transition tensor. These are conditional paths on the recorded
 deals.</figcaption>
 </figure>
 <p>The coverage summary in fig. <a
-href="#fig:model-inference-audit">7</a> and the example paths in fig. <a
-href="#fig:model-belief-trajectories">8</a> come from
+href="#fig:model-inference-audit">9</a> and the example paths in fig. <a
+href="#fig:model-belief-trajectories">10</a> come from
 <code>src/gnn_cards/validation/golden/model_inference_audit.json</code>.
 The receipt records the model and rule digests, game, seat count, phase,
 concrete move, and reference and runtime marginals for each case.</p>
-<h2 data-number="8.3"
+<h2 data-number="10.3"
 id="how-preferences-and-information-gain-contribute-to-policy-scores"><span
-class="header-section-number">8.3</span> How preferences and information
-gain contribute to policy scores</h2>
+class="header-section-number">10.3</span> How preferences and
+information gain contribute to policy scores</h2>
 <p>Under a given policy, let <span class="math inline">\(q(s)\)</span>
 be the predictive state distribution for a future step and let <span
 class="math inline">\(q_m(o)=\sum_s q(s)A_m(o\mid s^{\mathcal
@@ -2640,9 +2677,9 @@ as its objective. The separate single-factor
 from eq. <a href="#eq:aif-efe">18</a>, leaving the risk term and its
 predictive entropy. These variants implement distinct objectives and are
 identified separately in comparisons.</p>
-<h2 data-number="8.4"
+<h2 data-number="10.4"
 id="the-executable-kuhn-forecast-from-a-private-rank-to-a-legal-move"><span
-class="header-section-number">8.4</span> The executable Kuhn forecast
+class="header-section-number">10.4</span> The executable Kuhn forecast
 from a private rank to a legal move</h2>
 <p>The graphical abstract fig. <a href="#fig:inference-atlas">2</a>
 shows the route from observation to choice. The executable arrays are
@@ -2707,11 +2744,11 @@ href="#fig:inference-atlas">2</a>.</p>
 model categories for losing chips, small or no change, and gaining
 chips. They are predictive outputs of the declaration. Realized payoffs
 come from the betting sequence and the game’s settlement rule secs. <a
-href="#sec:gnn-binding">9</a>, <a
-href="#sec:classical-results">11</a>.</p>
-<h2 data-number="8.5"
+href="#sec:gnn-binding">11</a>, <a
+href="#sec:classical-results">13</a>.</p>
+<h2 data-number="10.5"
 id="what-a-bet-reveals-under-an-explicit-opponent-model"><span
-class="header-section-number">8.5</span> How an opponent’s bet changes
+class="header-section-number">10.5</span> How an opponent’s bet changes
 the reference belief</h2>
 <p>Suppose the focal player holds a queen. The remaining two ranks, jack
 and king, are initially equiprobable for the opponent because the deal
@@ -2759,9 +2796,9 @@ opening</a> uses the ordinal outlook distribution and the legal-move
 forecast. The analytical threshold applies to a subsequent decision
 facing a bet, with an opponent strategy and payoff rule stated
 explicitly.</p>
-<h2 data-number="8.6"
+<h2 data-number="10.6"
 id="where-legal-masks-planning-horizons-and-parameter-learning-enter"><span
-class="header-section-number">8.6</span> Where legal masks, planning
+class="header-section-number">10.6</span> Where legal masks, planning
 horizons, and parameter learning enter</h2>
 <p>The GNN agent ranks fixed-horizon policies and chooses the first
 whose initial control decodes to an enabled game action. The chosen
@@ -2820,9 +2857,9 @@ actions, with no backward smoothing over later observations or hidden
 card labels from the engine. Episode reset restores the belief prior and
 retains learned counts. Learning comparisons therefore depend on
 exposure order and episode boundaries as well as the model.</p>
-<h2 data-number="8.7"
+<h2 data-number="10.7"
 id="learning-likelihoods-and-transitions-in-the-factorized-gnn-play-models"><span
-class="header-section-number">8.7</span> Learning likelihoods and
+class="header-section-number">10.7</span> Learning likelihoods and
 transitions in the factorized GNN play models</h2>
 <p>The fixed and learning agents use the same GNN declaration,
 observation encoder, control map, and NumPy inference. The learning
@@ -2908,12 +2945,12 @@ its concentration mean. An imported checkpoint is frozen unless
 adaptation is requested explicitly, and an abandoned episode contributes
 no counts.</p>
 <hr />
-<h1 data-number="9" id="sec:gnn-binding"><span
-class="header-section-number">9</span> Executable GNN models for
+<h1 data-number="11" id="sec:gnn-binding"><span
+class="header-section-number">11</span> Executable GNN models for
 forecasts and legal decisions</h1>
-<h2 data-number="9.1"
+<h2 data-number="11.1"
 id="what-a-gnn-declaration-fixes-about-variables-factors-and-action-semantics"><span
-class="header-section-number">9.1</span> What a GNN declaration fixes
+class="header-section-number">11.1</span> What a GNN declaration fixes
 about variables, factors, and action semantics</h2>
 <p>Generalized Notation Notation represents a generative model as a
 structured text document. The original proposal connects linguistic,
@@ -2925,7 +2962,7 @@ implementation, the document declares a model name, state space,
 connections, parameterization, time, and ontology annotations. The
 <code>Equations</code> section describes the model for readers. The
 renderer implements the inference algorithm in sec. <a
-href="#sec:active-inference">8</a>. The Cardference-specific extension,
+href="#sec:active-inference">10</a>. The Cardference-specific extension,
 <code>CardGameBinding</code>, uses the <code>cards:</code> namespace to
 record the game, deck description, focal seat, and declared sources of
 the likelihood, transition, and preference arrays. The engine still owns
@@ -2975,10 +3012,10 @@ for factors with no declared control. Reporting this table makes the
 entries of <span class="math inline">\(E\)</span> interpretable
 independently of engine action IDs. Engine legality is applied at the
 actual decision as described in sec. <a
-href="#sec:active-inference">8</a>.</p>
-<h2 data-number="9.2"
+href="#sec:active-inference">10</a>.</p>
+<h2 data-number="11.2"
 id="how-shipped-model-documents-specialize-the-full-game-interface"><span
-class="header-section-number">9.2</span> How shipped model documents
+class="header-section-number">11.2</span> How shipped model documents
 specialize the full game interface</h2>
 <p>Every registered game with player decisions has a shipped play
 profile. Each GNN document declares its complete <span
@@ -3018,7 +3055,7 @@ policy prior <span class="math inline">\(E\)</span> follows the control
 order in the transition slices. Together these arrays support the
 opening queen calculation in eq. <a
 href="#eq:aif-kuhn-play-forecast">23</a>. sec. <a
-href="#sec:gnn-supplement">15</a> links the executable declaration and
+href="#sec:gnn-supplement">17</a> links the executable declaration and
 demonstrates how to read a named transition slice, reproduce the score
 ordering of the two openings, and use the fixed and adaptive
 profiles.</p>
@@ -3094,11 +3131,11 @@ to the separate single-factor path. The binding receipt retains both the
 declaration and the effective derivation metadata, including the
 opponent policy name when present. Model Lab labels these probes
 separately from the play profiles. The trajectory audit follows the
-profiles used during play. fig. <a href="#fig:game-capabilities">5</a>
+profiles used during play. fig. <a href="#fig:game-capabilities">7</a>
 relates that coverage to the game catalog and classical evidence.</p>
-<h2 data-number="9.3"
+<h2 data-number="11.3"
 id="reading-a-runtime-tensor-and-its-base-prior-predictions"><span
-class="header-section-number">9.3</span> Reading bound tensors and
+class="header-section-number">11.3</span> Reading bound tensors and
 predictions before observing a hand</h2>
 <p>Model Lab selects the shipped documents by expected byte digest,
 parses the verified snapshot, and invokes the same game-specific binding
@@ -3137,9 +3174,9 @@ semantics also requires the independently reported shape, axis labels,
 and binding provenance. The tensor digest and the document digest
 identify different byte sequences.</p>
 <figure id="fig:model-tensor-atlas">
-<a class="figure-full-size-link" href="../figures/model_tensor_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Conditional distributions in the analytical GNN probes."><img src="../figures/model_tensor_atlas.png"
+<a class="figure-full-size-link" href="../figures/model_tensor_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Conditional distributions in the analytical GNN probes."><img src="../figures/model_tensor_atlas.png"
 alt="Four conditional tables from analytical GNN probes use a shared probability scale. Kuhn and Baccarat show outcome likelihoods at fixed states. Blackjack outlines hard sixteen in a hit transition matrix and labels its bust probability. Leduc shows the identity likelihood from the modeled board rank to its observation." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 9: Conditional distributions in
+<figcaption>Figure 11: Conditional distributions in
 the analytical GNN probes. The rows give observations or next states,
 and the columns give the conditioning state. Kuhn conditions on the
 public betting node with focal queen and opponent jack fixed. Blackjack
@@ -3149,7 +3186,7 @@ category to its observation. Baccarat gives settlement by wager for a
 resolved tie. Color encodes probability on the same scale across these
 deterministic runtime tensor slices.</figcaption>
 </figure>
-<p>The slices in fig. <a href="#fig:model-tensor-atlas">9</a> retain
+<p>The slices in fig. <a href="#fig:model-tensor-atlas">11</a> retain
 each model’s variable order. A selected view exposes the pattern of an
 actual runtime column or matrix, while the export permits checking the
 unshown slices. In the blackjack hand transition, for example, the
@@ -3157,9 +3194,9 @@ previous hand, round phase, and hit-or-stand control have separate axes.
 The hand labels distinguish hard and soft totals that share a numerical
 value.</p>
 <figure id="fig:play-transition-atlas">
-<a class="figure-full-size-link" href="../figures/play_transition_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Declared forecasts in the playable GNN models."><img src="../figures/play_transition_atlas.png"
+<a class="figure-full-size-link" href="../figures/play_transition_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Declared forecasts in the playable GNN models."><img src="../figures/play_transition_atlas.png"
 alt="One three-by-three forecast transition slice per playable GNN model. Columns show adverse, balanced, and favorable latent outlook. Rows name the game&#x27;s next forecast categories. Each panel fixes the first listed move class and neutral cue. The printed probabilities are rounded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 10: Declared forecasts in the
+<figcaption>Figure 12: Declared forecasts in the
 playable GNN models. Each panel fixes the first listed move class under
 the neutral cue. Read down a column for the distribution over successor
 consequence categories conditional on the current latent outlook. Cell
@@ -3168,7 +3205,7 @@ Lab, and the text rounds them for comparison. Each column belongs to a
 deterministic model tensor, with categories for ordinal decision
 value.</figcaption>
 </figure>
-<p>In fig. <a href="#fig:play-transition-atlas">10</a>, each column is
+<p>In fig. <a href="#fig:play-transition-atlas">12</a>, each column is
 the forecast distribution after a specified control and cue, conditional
 on the latent outlook. The consequence modality reads this factor
 through an identity likelihood. A uniform weight vector represents
@@ -3203,9 +3240,9 @@ model’s initial observation distribution is. It is a different quantity
 from the mutual information in the policy score and from the posterior
 uncertainty of an opponent’s card at a specific decision.</p>
 <figure id="fig:base-prior-predictive">
-<a class="figure-full-size-link" href="../figures/base_prior_predictive.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Predicted observations under the analytical probes’ base factor priors."><img src="../figures/base_prior_predictive.png"
+<a class="figure-full-size-link" href="../figures/base_prior_predictive.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, Predicted observations under the analytical probes’ base factor priors."><img src="../figures/base_prior_predictive.png"
 alt="The diagram weights likelihood A by base latent priors D and sums over latent states. For each modality, a strip shows the resulting observation probabilities, a dot shows entropy in bits, and a separate column gives the positive category count over the total. The Leduc board prior is concentrated on no card yet." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 11: Predicted observations under
+<figcaption>Figure 13: Predicted observations under
 the analytical probes’ base factor priors. Each strip shows one modality
 in tensor order. Gray marks positions outside its category list, and
 white marks categories with zero probability. The points give Shannon
@@ -3215,15 +3252,15 @@ the category for no board card yet. These predictions marginalize the
 likelihood before conditioning on a hand or applying a
 policy.</figcaption>
 </figure>
-<p>In fig. <a href="#fig:base-prior-predictive">11</a>, modalities with
+<p>In fig. <a href="#fig:base-prior-predictive">13</a>, modalities with
 a deterministic initial readout contrast with modalities whose initial
 prediction spreads probability over categories. The same model may yield
 a concentrated posterior after the focal player’s hand is observed. That
 update uses the conditioned inference path in sec. <a
-href="#sec:active-inference">8</a>.</p>
-<h2 data-number="9.4"
+href="#sec:active-inference">10</a>.</p>
+<h2 data-number="11.4"
 id="how-pinned-parsing-and-backend-checks-establish-structural-and-numerical-agreement"><span
-class="header-section-number">9.4</span> How pinned parsing and backend
+class="header-section-number">11.4</span> How pinned parsing and backend
 checks establish structural and numerical agreement</h2>
 <p>The application verifies each shipped GNN document’s byte digest and
 parses it with the pinned upstream
@@ -3251,12 +3288,12 @@ free energy, and propagated priors. For the analytical examples, the
 binding derives arrays under the specified game assumptions. The
 seat-level audit separately checks decisions using live game
 observations and legal moves figs. <a
-href="#fig:model-inference-audit">7</a>, <a
-href="#fig:gnn-execution-paths">12</a>.</p>
+href="#fig:model-inference-audit">9</a>, <a
+href="#fig:gnn-execution-paths">14</a>.</p>
 <figure id="fig:gnn-execution-paths">
-<a class="figure-full-size-link" href="../figures/gnn_execution_paths.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, How Cardference runs and checks a GNN declaration."><img src="../figures/gnn_execution_paths.png"
+<a class="figure-full-size-link" href="../figures/gnn_execution_paths.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, How Cardference runs and checks a GNN declaration."><img src="../figures/gnn_execution_paths.png"
 alt="The default path parses shipped GNN bytes with the pinned upstream reader, then binds the card-game model for NumPy and Model Lab. The conformance gate compares with a local reference reader and tests both bindings on synthetic observations. Separate fixed-play and analytical fixtures compare the optional pymdp backend with NumPy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 12: How Cardference runs and
+<figcaption>Figure 14: How Cardference runs and
 checks a GNN declaration. The application reads verified document bytes
 with the pinned upstream parser. Cardference binds the parsed structure
 and parameters with the card-game metadata, and NumPy updates beliefs
@@ -3319,12 +3356,12 @@ reference for the state update and independent prior propagation and
 policy-score calculations. Payoff comparisons and equilibrium claims
 require game-level evidence under the declared rules and matchup.</p>
 <hr />
-<h1 data-number="10" id="sec:benchmark-methods"><span
-class="header-section-number">10</span> How matched deals and seat
+<h1 data-number="12" id="sec:benchmark-methods"><span
+class="header-section-number">12</span> How matched deals and seat
 rotation support policy comparisons</h1>
-<h2 data-number="10.1"
+<h2 data-number="12.1"
 id="define-the-game-policies-and-payoff-contrast-before-sampling"><span
-class="header-section-number">10.1</span> Define the game, policies, and
+class="header-section-number">12.1</span> Define the game, policies, and
 payoff contrast before sampling</h2>
 <p>A benchmark starts from a named game declaration, a roster that fills
 its seats, fixed agent and model settings, a root seed, a deal count,
@@ -3341,7 +3378,7 @@ revisions. The current package uses the pinned upstream GNN parser. The
 conformance gate compares the models produced by both readers and
 repeats the inference calculation on controlled inputs. The benchmark
 estimates describe their recorded execution environments and workloads
-sec. <a href="#sec:gnn-binding">9</a>, tbl. <a
+sec. <a href="#sec:gnn-binding">11</a>, tbl. <a
 href="#tbl:reproduction-artifacts">7</a>.</p>
 <p>The comparison conditions on a game, an ordered roster, a model
 source, and an observation and action interface. For strategic
@@ -3381,9 +3418,9 @@ rule path for replay and throughput checks. It has no decision at which
 an agent policy can affect settlement. These distinctions follow from
 the rule contracts, independently of how many games the engine or
 dashboard can open.</p>
-<h2 data-number="10.2"
+<h2 data-number="12.2"
 id="compare-policy-families-with-a-matched-focal-tournament"><span
-class="header-section-number">10.2</span> Compare policy families with a
+class="header-section-number">12.2</span> Compare policy families with a
 matched focal tournament</h2>
 <p>The focal tournament fixes the clockwise peer roster relative to the
 candidate. For every independent deal block, it substitutes each
@@ -3483,14 +3520,14 @@ href="#ref-henderson2018rl" role="doc-biblioref">Henderson et al.
 2018</a>; <a href="#ref-agarwal2021rl" role="doc-biblioref">Agarwal et
 al. 2021</a>)</span>.</p>
 <p>The opening focal summary fig. <a
-href="#fig:strategy-focal-abstract">14</a> displays the sign of the
+href="#fig:strategy-focal-abstract">3</a> displays the sign of the
 sample mean in eq. <a href="#eq:focal-block-contrast">33</a> and the
 decision from the recorded Holm procedure. Each game and seat
 configuration defines its own test family. The symbol for zero denotes a
 zero observed contrast. A contrast that does not pass the threshold
 remains unresolved by that test. This view preserves direction across
 outcomes with different meanings and units. The native-unit figure
-fig. <a href="#fig:study-paired-payoffs">15</a> retains the effect
+fig. <a href="#fig:study-paired-payoffs">16</a> retains the effect
 estimates and pointwise intervals for those same contrasts.</p>
 <p>The fixed peer roster defines the environment for the focal estimate.
 A comparison for a population of possible peers would average these
@@ -3501,9 +3538,9 @@ Here each peer roster serves as an experimental condition, with the
 evaluation deals drawn under that condition <span class="citation"
 data-cites="lanctot2017unified">(<a href="#ref-lanctot2017unified"
 role="doc-biblioref">Lanctot et al. 2017</a>)</span>.</p>
-<h2 data-number="10.3"
+<h2 data-number="12.3"
 id="separate-head-to-head-expected-score-from-native-payoff"><span
-class="header-section-number">10.3</span> Separate head-to-head expected
+class="header-section-number">12.3</span> Separate head-to-head expected
 score from native payoff</h2>
 <p>The study uses a distinct all-pairs round robin in two-seat Kuhn,
 Leduc, Five-card Draw, Texas Hold’em, and UNO. Every sampled game deal
@@ -3558,7 +3595,7 @@ cyclic advantages. Cooperative team score, solitaire completion,
 automatic rules and house-bank outcomes retain their native estimands.
 Multiplayer configurations retain the focal substitution design.</p>
 <p>The direct matchup matrix fig. <a
-href="#fig:strategy-matchup-abstract">17</a> shows <span
+href="#fig:strategy-matchup-abstract">4</a> shows <span
 class="math inline">\(\widehat S_{ab}=W_{ab}/L_{ab}\)</span> directly,
 with policies <span class="math inline">\(a\)</span> and <span
 class="math inline">\(b\)</span> named in each row and one game per
@@ -3579,9 +3616,9 @@ directed contrasts together. Selecting a cycle after examining the
 matrix calls for an independent set of deals or a procedure that
 accounts for the search over cycles. The displayed cycle reports the
 observed pair scores.</p>
-<h2 data-number="10.4"
+<h2 data-number="12.4"
 id="separate-training-replication-held-out-deals-and-peer-sensitivity"><span
-class="header-section-number">10.4</span> Separate training replication,
+class="header-section-number">12.4</span> Separate training replication,
 held-out deals, and peer sensitivity</h2>
 <p>The robustness extension repeats the REINFORCE procedure from
 independently initialized weights and training streams. It keeps the
@@ -3641,9 +3678,9 @@ policy because each fit is relative to its roster. Conditional rating
 intervals resample duplicate deals within a fit. A plotted range across
 the fitted point estimates describes the observed variation across those
 rosters.</p>
-<h3 data-number="10.4.1"
+<h3 data-number="12.4.1"
 id="count-trainable-scalars-for-the-tested-policy-configuration"><span
-class="header-section-number">10.4.1</span> What counts as a trainable
+class="header-section-number">12.4.1</span> What counts as a trainable
 parameter in each tested policy</h3>
 <p>For a neural checkpoint, the capacity count includes the
 input-to-hidden weights, hidden biases, and hidden-to-output weights
@@ -3655,9 +3692,9 @@ count in this comparison, while their algorithms and encoded features
 still determine behavior. Each rating point is drawn at its exact
 trainable count. A shared coordinate means that multiple policies use
 the same number of trainable scalars.</p>
-<h2 data-number="10.5"
+<h2 data-number="12.5"
 id="compare-a-and-b-learning-at-matched-training-budgets-on-held-out-deals"><span
-class="header-section-number">10.5</span> Compare likelihood and
+class="header-section-number">12.5</span> Compare likelihood and
 transition learning on held-out deals</h2>
 <p>For each game and seat configuration, the learning study trains
 independent replicates of the likelihood-only, transition-only, and
@@ -3694,9 +3731,9 @@ points therefore use correlated observations. A contrast of improvement
 between two budgets would use their difference within each training-run
 and deal pair, preserving those pairs in resampling. Separately plotted
 pointwise intervals quantify uncertainty at each budget.</p>
-<h2 data-number="10.6"
+<h2 data-number="12.6"
 id="compare-policy-cost-under-a-common-visible-decision-workload"><span
-class="header-section-number">10.6</span> Compare policy cost under a
+class="header-section-number">12.6</span> Compare policy cost under a
 common visible decision workload</h2>
 <p>A separate timing experiment uses an eager deal and a seeded
 stochastic rule policy to generate each trajectory. Every candidate
@@ -3743,14 +3780,14 @@ construction, fixed-point state inference and legal action handling add
 separate terms. The cost receipt exposes these workload dimensions and
 reports the game-specific feature work. Parameter storage, measured
 latency and payoff answer separate questions.</p>
-<h2 data-number="10.7"
+<h2 data-number="12.7"
 id="reuse-deck-orders-across-policies-and-rotate-seats-within-each-deal"><span
-class="header-section-number">10.7</span> Reuse deck orders across
+class="header-section-number">12.7</span> Reuse deck orders across
 policies and rotate seats within each deal</h2>
 <figure id="fig:duplicate-design">
-<a class="figure-full-size-link" href="../figures/duplicate_design.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, What changes when the same deal is played with seats exchanged?"><img src="../figures/duplicate_design.png"
+<a class="figure-full-size-link" href="../figures/duplicate_design.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, What changes when the same deal is played with seats exchanged?"><img src="../figures/duplicate_design.png"
 alt="A heads-up example uses one fixed deck order twice and swaps the policies between seats. The difference between their average payoffs is one contrast per deal block. Bootstrap resampling keeps both seatings together." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 13: What changes when the same
+<figcaption>Figure 15: What changes when the same
 deal is played with seats exchanged? The design diagram follows one
 shuffled deck into both seat assignments. Later draws can differ when
 policies take different actions. Payoffs are averaged over the assigned
@@ -3869,9 +3906,9 @@ data-cites="glasserman1992guidelines hu2020otherplay">(<a
 href="#ref-glasserman1992guidelines" role="doc-biblioref">Glasserman and
 Yao 1992</a>; <a href="#ref-hu2020otherplay" role="doc-biblioref">Hu et
 al. 2020</a>)</span>.</p>
-<h2 data-number="10.8"
+<h2 data-number="12.8"
 id="measure-uncertainty-at-the-deal-level-and-record-the-experiment-budget"><span
-class="header-section-number">10.8</span> Measure uncertainty at the
+class="header-section-number">12.8</span> Measure uncertainty at the
 deal level and record the experiment budget</h2>
 <p>The harness reports episode-level payoff dispersion and computes each
 agent’s mean-payoff standard error from deal-block averages. For a
@@ -3953,8 +3990,8 @@ replay of the same configuration to be checked at the level of outcome
 data. Timing, model contents, and the complete source tree require their
 own provenance. The receipt substantiates the recorded matchup.</p>
 <hr />
-<h1 data-number="11" id="sec:classical-results"><span
-class="header-section-number">11</span> Rule checks, matched-deal policy
+<h1 data-number="13" id="sec:classical-results"><span
+class="header-section-number">13</span> Rule checks, matched-deal policy
 comparisons, and held-out learning</h1>
 <p>These results come from the committed golden records. They exercise
 card valuation, chance, settlement, and information-set accounting
@@ -3975,9 +4012,9 @@ JSON, the SHA-256 digest of the bytes read, and the recorded generating
 command, root seed, and random-number generator. The digest identifies
 the displayed artifact. The view reads those records without rerunning
 their commands. The comparative payoff protocol in sec. <a
-href="#sec:benchmark-methods">10</a> produces a separate match receipt
+href="#sec:benchmark-methods">12</a> produces a separate match receipt
 for a specified roster.</p>
-<p>The capability matrix fig. <a href="#fig:game-capabilities">5</a>
+<p>The capability matrix fig. <a href="#fig:game-capabilities">7</a>
 indexes game-specific records separately from shared card and shuffle
 checks. Poker class frequencies, for example, characterize the French
 deck and hand evaluator, with no payoff or opponent strategy in the
@@ -3995,9 +4032,9 @@ calculations alongside exact GNN document and neural checkpoint
 identities. These comparisons condition on the recorded peer roster,
 checkpoints, and deal blocks. A general strategy ranking would require a
 larger design that varies those conditions.</p>
-<h2 data-number="11.1"
+<h2 data-number="13.1"
 id="matched-policy-returns-across-every-declared-decision-game-configuration"><span
-class="header-section-number">11.1</span> Matched policy returns across
+class="header-section-number">13.1</span> Matched policy returns across
 every declared decision-game configuration</h2>
 <p>The comparative study evaluates 5 policy families across 15 declared
 decision-game configurations. Its focal experiment uses 64 independent
@@ -4007,10 +4044,10 @@ declared clockwise peers occupying the others. The receipt records seat
 means, absolute outcomes, candidate-minus-reference contrasts and their
 marginal intervals. The integration run above checks breadth and
 reproducibility with a smaller workload.</p>
-<p>The focal matrix fig. <a href="#fig:strategy-focal-abstract">14</a>
+<p>The focal matrix fig. <a href="#fig:strategy-focal-abstract">3</a>
 shows where the candidate-minus-rule comparisons change direction. The
-native-unit plates figs. <a href="#fig:study-paired-payoffs">15</a>, <a
-href="#fig:study-paired-payoffs-continued">16</a> retain the scale for
+native-unit plates figs. <a href="#fig:study-paired-payoffs">16</a>, <a
+href="#fig:study-paired-payoffs-continued">17</a> retain the scale for
 each configuration. The contrast measures a change in team score for
 Hanabi, a difference in completion rate for Klondike, and a difference
 in native settlement elsewhere. Read each cell together with its
@@ -4032,24 +4069,14 @@ interval for rule-stochastic minus rule-informed payoff lies below zero
 while the adjusted test stays above its threshold. The focal matrix
 marks the adjusted decision and the native-unit plates show the
 pointwise intervals.</p>
-<figure id="fig:strategy-focal-abstract">
-<a class="figure-full-size-link" href="../figures/strategy_focal_abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Where does substituting a policy change the mean payoff relative to deterministic rules?"><img src="../figures/strategy_focal_abstract.png"
-alt="A diagram shows matched deals, seat rotation, and fixed peers. The table gives candidate-minus-deterministic-rule mean payoff in each listed unit. Dots mark within-configuration Holm decisions. A footer counts all signs by candidate." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 14: Where does substituting a
-policy change the mean payoff relative to deterministic rules? Each cell
-is a candidate-minus-rule difference averaged over every focal seat in
-64 matched deal blocks for that configuration. Nonfocal seats use
-stochastic rules, with matched solo layouts for Klondike. Payoffs use
-the listed native units, including percentage points for completion. A
-dot marks a contrast that meets the within-configuration Holm threshold.
-The footer counts mean differences by sign across configurations with
-different outcomes. Pointwise intervals appear in the accompanying
-native-unit plates.</figcaption>
-</figure>
+<p>For each configuration the opening matrix averages over all focal
+seats in 64 matched deal blocks. Klondike uses paired solo layouts. The
+sign counts in the footer summarize the direction of differences across
+configurations. See the native-unit plots for pointwise intervals.</p>
 <figure id="fig:study-paired-payoffs">
-<a class="figure-full-size-link" href="../figures/study_paired_payoffs.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Focal payoff differences from Baccarat through Hanabi."><img src="../figures/study_paired_payoffs.png"
+<a class="figure-full-size-link" href="../figures/study_paired_payoffs.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Focal payoff differences from Baccarat through Hanabi."><img src="../figures/study_paired_payoffs.png"
 alt="Panels for Baccarat through Hanabi show candidate payoff means minus deterministic rules in each game&#x27;s units. Confidence intervals resample whole deals with all seat assignments. The dashed line marks zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 15: Focal payoff differences from
+<figcaption>Figure 16: Focal payoff differences from
 Baccarat through Hanabi. Each point averages the candidate’s payoff
 minus deterministic rules across matched seats and 64 deal blocks. Rows
 identify policies and each horizontal axis uses the named game’s native
@@ -4058,9 +4085,9 @@ Other seats use stochastic rules. The continuation gives Hearts through
 UNO under the same comparison.</figcaption>
 </figure>
 <figure id="fig:study-paired-payoffs-continued">
-<a class="figure-full-size-link" href="../figures/study_paired_payoffs_continued.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Focal payoff differences from Hearts through UNO."><img src="../figures/study_paired_payoffs_continued.png"
+<a class="figure-full-size-link" href="../figures/study_paired_payoffs_continued.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Focal payoff differences from Hearts through UNO."><img src="../figures/study_paired_payoffs_continued.png"
 alt="Panels for Hearts through UNO show candidate payoff means minus deterministic rules in each game&#x27;s units. Confidence intervals resample whole deals with all seat assignments. The dashed line marks zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 16: Focal payoff differences from
+<figcaption>Figure 17: Focal payoff differences from
 Hearts through UNO. Each point averages the candidate’s payoff minus
 deterministic rules across matched seats and 64 deal blocks. Rows
 identify policies and horizontal axes use native units, including
@@ -4069,9 +4096,9 @@ intervals resampling complete deals. Other seats use stochastic rules,
 with matched solo layouts in Klondike. Compare directions within the
 named configuration and roster.</figcaption>
 </figure>
-<h2 data-number="11.2"
+<h2 data-number="13.2"
 id="head-to-head-expected-score-ratings-within-the-eligible-games"><span
-class="header-section-number">11.2</span> Head-to-head expected-score
+class="header-section-number">13.2</span> Head-to-head expected-score
 ratings within the eligible games</h2>
 <p>The head-to-head study uses 64 matched deals per pair in each of 5
 eligible configurations, recording 6,400 episodes. Both seat assignments
@@ -4080,7 +4107,7 @@ intervals fig. <a href="#fig:study-head-to-head">18</a> are specific to
 each game’s roster and win, tie and loss scoring. The underlying pair
 outcomes allow readers to inspect ties and check where a fitted common
 ordering compresses the observed matchup differences. The direct matchup
-matrix fig. <a href="#fig:strategy-matchup-abstract">17</a> shows those
+matrix fig. <a href="#fig:strategy-matchup-abstract">4</a> shows those
 direct scores before fitting. In Five-card Draw the GNN earned 64.1% of
 available score against the neural policy. The 95% pointwise deal-block
 interval is 55.8% to 71.5%, using 64 deals. The pool fit gives it 44.0%
@@ -4095,19 +4122,10 @@ procedure.</p>
 lost 4 against the neural policy. The focal UNO experiment instead
 compares each policy while keeping the stochastic peer fixed. The two
 results answer different questions.</p>
-<figure id="fig:strategy-matchup-abstract">
-<a class="figure-full-size-link" href="../figures/strategy_matchup_abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, How much score did each policy earn against a particular opponent?"><img src="../figures/strategy_matchup_abstract.png"
-alt="Game columns show the first policy&#x27;s score share against the second on seat-swapped deals. Dots mark estimates and lines give pointwise deal-block intervals. A highlighted GNN versus neural RL row varies across games. Five-card Draw arrows trace an observed cycle among GNN, neural RL, and rules." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 17: How much score did each policy
-earn against a particular opponent? Rows identify the policy pair and
-columns the game. Dots give the first policy’s observed share of points
-and lines give pointwise confidence intervals resampled by deal. A win
-earns full credit and a draw half. Both seat assignments from each of 64
-matched deals remain in the same block. The highlighted GNN versus
-neural row changes across games. The arrows trace the directions of the
-observed Five-card Draw cycle. The displayed intervals describe
-individual pairings.</figcaption>
-</figure>
+<p>Each pairing keeps both seat assignments from each of 64 matched
+deals in the same resampling block. In the opening matrix, follow the
+highlighted GNN versus neural row across games before reading the fitted
+scores.</p>
 <figure id="fig:study-head-to-head">
 <a class="figure-full-size-link" href="../figures/study_head_to_head.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, Head-to-head results from the committed benchmark study."><img src="../figures/study_head_to_head.png"
 alt="Separate panels show Elo-scale policy ratings and pointwise intervals from resampling duplicate deals. A separately labeled percentage axis shows three direct Five-card Draw intervals against fifty percent even score." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
@@ -4120,9 +4138,9 @@ both seat assignments and all pairs. The dashed line marks the
 within-game rating center. Each fit summarizes its own
 roster.</figcaption>
 </figure>
-<h2 data-number="11.3"
+<h2 data-number="13.3"
 id="robustness-across-independent-checkpoints-held-out-deals-and-peer-rosters"><span
-class="header-section-number">11.3</span> Robustness across independent
+class="header-section-number">13.3</span> Robustness across independent
 checkpoints, held-out deals, and peer rosters</h2>
 <p>The extension compares 4 independently trained neural checkpoints per
 game. Each checkpoint used 96 training episodes. The focal evaluation
@@ -4196,9 +4214,9 @@ comparator, and segment widths show their shares. Means use each game’s
 native payoff. Counts describe the tested checkpoints, and blank cells
 denote untested conditions.</figcaption>
 </figure>
-<h2 data-number="11.4"
+<h2 data-number="13.4"
 id="head-to-head-rating-sensitivity-at-measured-trainable-parameter-counts"><span
-class="header-section-number">11.4</span> Head-to-head rating
+class="header-section-number">13.4</span> Head-to-head rating
 sensitivity at measured trainable parameter counts</h2>
 <p>The expanded head-to-head study simulated 28,160 distinct
 seat-swapped episodes across 5 eligible two-seat games. fig. <a
@@ -4220,9 +4238,9 @@ Points can coincide. Segments show the observed minimum and maximum
 ratings across fits, and dashed lines mark the rating centers. The GNN’s
 fixed tensor cell count appears separately.</figcaption>
 </figure>
-<h2 data-number="11.5"
+<h2 data-number="13.5"
 id="held-out-learning-curves-and-the-size-of-the-adaptive-model-families"><span
-class="header-section-number">11.5</span> Held-out learning curves and
+class="header-section-number">13.5</span> Held-out learning curves and
 the size of the adaptive model families</h2>
 <p>The study evaluates 10 decision games and 15 game and seat
 configurations. Each trainable arm uses 3 independent training runs per
@@ -4327,9 +4345,9 @@ runs and 32 shared held-out deals per configuration. Peers use
 stochastic rules, with matched solo layouts for Klondike. The intervals
 apply to individual checkpoints on this shared schedule.</figcaption>
 </figure>
-<h3 data-number="11.5.1"
+<h3 data-number="13.5.1"
 id="recorded-payoffs-within-training-seeds-and-deals"><span
-class="header-section-number">11.5.1</span> Archived payoffs by training
+class="header-section-number">13.5.1</span> Archived payoffs by training
 seed and deal block</h3>
 <p>The archived learning diagnostic compares every recorded seat payoff
 with the payoff of fixed GNN for the same configuration, seed, deal, and
@@ -4419,9 +4437,9 @@ learnable coordinates after column normalization. Each neural weight and
 bias is both a stored scalar and an independent parameter. Fixed GNN
 stores the same tensor cells as joint A/B and fits none.</figcaption>
 </figure>
-<h2 data-number="11.6"
+<h2 data-number="13.6"
 id="decision-latency-and-model-size-on-matched-visible-workloads"><span
-class="header-section-number">11.6</span> Decision latency and model
+class="header-section-number">13.6</span> Decision latency and model
 size on matched visible workloads</h2>
 <p>The cost receipt profiles 5 policies over 15 configurations and
 records 50,260 policy decisions. Candidates within a configuration
@@ -4448,9 +4466,9 @@ count is shared across the studied seat counts of its game. The latency
 percentiles describe the warmed workload on the recorded
 machine.</figcaption>
 </figure>
-<h2 data-number="11.7"
+<h2 data-number="13.7"
 id="dealer-rules-shoe-composition-and-expected-returns-in-blackjack-and-baccarat"><span
-class="header-section-number">11.7</span> Dealer rules, shoe
+class="header-section-number">13.7</span> Dealer rules, shoe
 composition, and expected returns in Blackjack and Baccarat</h2>
 <p>Blackjack has two evidence paths. The dealer calculation enumerates
 draws with the stand-on-soft-seventeen rule. Its finite-shoe calculation
@@ -4531,9 +4549,9 @@ mark draw and stand. The rule specifies the action upon reaching each
 cell. Expected wager returns also depend on the probability of reaching
 that cell and on terminal payouts.</figcaption>
 </figure>
-<h2 data-number="11.8"
+<h2 data-number="13.8"
 id="small-game-strategic-oracles-and-exact-poker-hand-class-frequencies"><span
-class="header-section-number">11.8</span> Small-game strategic oracles
+class="header-section-number">13.8</span> Small-game strategic oracles
 and exact poker hand-class frequencies</h2>
 <p>Kuhn poker has an analytic value of <span
 class="math inline">\(-1/18\)</span> for the first seat under the
@@ -4626,9 +4644,9 @@ the denominators below give the enumerated set totals. Equity at
 specified holdings requires its own conditioning and
 enumeration.</figcaption>
 </figure>
-<h2 data-number="11.9"
+<h2 data-number="13.9"
 id="war-stopping-behavior-and-empirical-diagnostics-for-deck-shuffles"><span
-class="header-section-number">11.9</span> War stopping behavior and
+class="header-section-number">13.9</span> War stopping behavior and
 empirical diagnostics for deck shuffles</h2>
 <p>The War simulator detects cycles by tracking repeated complete
 pre-battle positions under its deterministic pickup rule. In the
@@ -4655,7 +4673,7 @@ counts at each position to the deck’s declared multiplicities. It
 reports the ratio of the largest per-position discrepancy statistic to
 the recorded threshold. The largest ratio across decks is 0.74486, for
 Tarot, below the threshold in the validation atlas fig. <a
-href="#fig:validation-atlas">3</a>. The check also verifies repeated-key
+href="#fig:validation-atlas">5</a>. The check also verifies repeated-key
 reproducibility and the unchanged deck stream when seat-stream requests
 are reordered. Position counts can miss dependence among cards within a
 shuffle. Small-deck permutation tests and exact preservation checks
@@ -4665,8 +4683,8 @@ implementation limit described in the engine chapter concerns the
 sampling mechanism and applies independently of whether the recorded
 position statistics meet their threshold.</p>
 <hr />
-<h1 data-number="12" id="sec:limitations"><span
-class="header-section-number">12</span> Where the measured comparisons
+<h1 data-number="14" id="sec:limitations"><span
+class="header-section-number">14</span> Where the measured comparisons
 depend on games and opponents</h1>
 <p>Read the estimates at the level of the question they address. A
 replay check concerns the recovery of a recorded state. An arithmetic
@@ -4676,9 +4694,9 @@ A forecast-quality claim requires observed targets on which to score the
 predictions. These distinctions matter when a learner changes its arrays
 but leaves recorded payoffs unchanged, or when a direct matchup and a
 roster-fitted rating favor different agents.</p>
-<h2 data-number="12.1"
+<h2 data-number="14.1"
 id="what-a-matched-policy-substitution-can-attribute"><span
-class="header-section-number">12.1</span> What a matched policy
+class="header-section-number">14.1</span> What a matched policy
 substitution can attribute</h2>
 <p>The focal contrast estimates the effect of substituting one whole
 policy for another in the declared simulator. It includes any changes in
@@ -4715,9 +4733,9 @@ profiles use forecasts of abstract consequences. A change in resolution
 could be tested by holding the game’s legal histories, peer policies,
 and chance schedule fixed and evaluating both encodings in that
 game.</p>
-<h2 data-number="12.2"
+<h2 data-number="14.2"
 id="what-the-learned-transition-forecast-can-identify"><span
-class="header-section-number">12.2</span> What the learned transition
+class="header-section-number">14.2</span> What the learned transition
 forecast can identify</h2>
 <p>The learning variants adapt a small declared representation to their
 own visible trajectories. Supported outcomes are set by the declaration.
@@ -4768,9 +4786,9 @@ fixes that category and its timing <span class="citation"
 data-cites="gneiting2007strictly">(<a href="#ref-gneiting2007strictly"
 role="doc-biblioref">Gneiting and Raftery 2007</a>)</span>.</p>
 </div>
-<h2 data-number="12.3"
+<h2 data-number="14.3"
 id="how-partner-conventions-and-opponents-shape-relative-performance"><span
-class="header-section-number">12.3</span> How partner conventions and
+class="header-section-number">14.3</span> How partner conventions and
 opponents shape relative performance</h2>
 <p>The same matrix symbol can summarize a higher poker settlement, a
 higher Hanabi team score, or a higher Klondike completion rate. Its
@@ -4821,9 +4839,9 @@ evaluates frozen policies in its declared fixed-limit Hold’em
 environment and specified peer rosters. A comparison of such results
 needs to identify the legal actions, settlement units, opponent
 sampling, and within-match adaptation allowed in each experiment.</p>
-<h2 data-number="12.4"
+<h2 data-number="14.4"
 id="what-deal-training-and-session-replication-can-establish"><span
-class="header-section-number">12.4</span> What deal, training and
+class="header-section-number">14.4</span> What deal, training and
 session replication can establish</h2>
 <p>Conditional payoff and rating intervals quantify variation over deal
 blocks. Resampling all seat assignments within a deal preserves the
@@ -4857,9 +4875,9 @@ shoes, sessions or training runs at the level where histories are
 shared. In such a study the number of hands measures exposure. The
 number of independent histories determines the replication available for
 population inference.</p>
-<h2 data-number="12.5"
+<h2 data-number="14.5"
 id="turning-interactive-play-into-a-controlled-human-study"><span
-class="header-section-number">12.5</span> Turning interactive play into
+class="header-section-number">14.5</span> Turning interactive play into
 a controlled human study</h2>
 <p>Interactive play helps check whether an observation projection makes
 sense to a person. Studying human choices would require a separate
@@ -4878,9 +4896,9 @@ predictions only after the report’s information set and timing are
 fixed. The session is the natural replication unit when the same person
 encounters several hands. Neither the dashboard demonstrations nor the
 current golden records contain a human-participant dataset.</p>
-<h2 data-number="12.6"
+<h2 data-number="14.6"
 id="which-parts-of-the-cost-comparison-travel-to-other-workloads"><span
-class="header-section-number">12.6</span> Where the measured decision
+class="header-section-number">14.6</span> Where the measured decision
 costs apply</h2>
 <p>The cost profiles describe warmed decision calls on the recorded
 machine and workload. Training, initialization, browser interaction,
@@ -4898,12 +4916,12 @@ trainable capacity while holding the feature map, training budget, peer
 schedule, and evaluation design comparable. A separate experiment would
 vary the size or learning rule of the GNN model.</p>
 <hr />
-<h1 data-number="13" id="reproducibility-and-research-artifacts"><span
-class="header-section-number">13</span> Reproducing results and tracing
+<h1 data-number="15" id="reproducibility-and-research-artifacts"><span
+class="header-section-number">15</span> Reproducing results and tracing
 their evidence to the archived artifacts</h1>
-<h2 data-number="13.1"
+<h2 data-number="15.1"
 id="which-source-artifacts-support-each-kind-of-manuscript-claim"><span
-class="header-section-number">13.1</span> Which source artifacts support
+class="header-section-number">15.1</span> Which source artifacts support
 each kind of manuscript claim</h2>
 <p>A ruleset determines what an estimate means. A seed makes a stream
 addressable. A receipt identifies the configuration and records a
@@ -5026,9 +5044,9 @@ style="text-align: left;"><code>output/reports/render_binding.json</code></td>
 </tr>
 </tbody>
 </table></div>
-<h2 data-number="13.2"
+<h2 data-number="15.2"
 id="reproduce-a-result-from-its-rules-randomness-and-recorded-command"><span
-class="header-section-number">13.2</span> Reproduce a result from its
+class="header-section-number">15.2</span> Reproduce a result from its
 rules, randomness, and recorded command</h2>
 <p>Begin with an identified repository revision and its locked
 dependencies. Select a golden record, read its rule options and
@@ -5054,7 +5072,7 @@ benchmark, recover its recorded source revision and environment first.
 Agreement between parser bindings supports the current model
 interpretation. Reproducing a latency, training, or payoff result calls
 for the recorded workload and its matching execution conditions sec. <a
-href="#sec:gnn-binding">9</a>, <span class="citation"
+href="#sec:gnn-binding">11</a>, <span class="citation"
 data-cites="morris2019simulations">(<a href="#ref-morris2019simulations"
 role="doc-biblioref">Morris et al. 2019</a>)</span>.</p>
 <p>For a new comparative run, specify the agent configuration, opponent,
@@ -5063,9 +5081,9 @@ before looking at outcomes. Keep training and evaluation streams
 distinguishable. Store the machine-readable receipt with the text or
 graphic that interprets it, and record any failures or skipped
 comparisons.</p>
-<h2 data-number="13.3"
+<h2 data-number="15.3"
 id="recheck-comparative-outcomes-and-repeat-timing-under-the-declared-workload"><span
-class="header-section-number">13.3</span> Recheck comparative outcomes
+class="header-section-number">15.3</span> Recheck comparative outcomes
 and repeat timing under the declared workload</h2>
 <p>Run the study and cost commands recorded in their receipts from the
 identified source revision and locked environment. Save outputs to fresh
@@ -5087,9 +5105,9 @@ worker settings, warmup, thread configuration and runtime constant.
 Report the environment with each new timing sample. The figure and
 hydration receipts identify the recorded measurement used in the
 release.</p>
-<h2 data-number="13.4"
+<h2 data-number="15.4"
 id="inspecting-a-hand-through-the-same-seat-interface"><span
-class="header-section-number">13.4</span> Inspecting a hand through the
+class="header-section-number">15.4</span> Inspecting a hand through the
 same seat interface</h2>
 <p>Run <code>uv run --locked python -m gnn_cards.dashboard</code> and
 open the loopback URL printed by the server. Choose a game, then choose
@@ -5104,7 +5122,7 @@ including the full axis order, a heatmap and exact table for a selected
 slice, and a JSON export. The document digest identifies the declared
 model. The tensor digest identifies the numeric array in the byte
 encoding reported by the inspector. See sec. <a
-href="#sec:gnn-supplement">15</a> for the shipped model files and
+href="#sec:gnn-supplement">17</a> for the shipped model files and
 executable examples of tensor inspection and fitting an agent. In the
 Play view, the advisor displays the prior, posterior, and policy scores
 for the human seat. The next decision uses the control associated with
@@ -5122,9 +5140,9 @@ deterministically for a test, use the engine with the declared rules, an
 explicit deal key and agent streams, and the recorded action sequence.
 The browser’s interactive sessions are ephemeral demonstrations. They do
 not expose the stock order or a seed that would reveal it.</p>
-<h2 data-number="13.5"
+<h2 data-number="15.5"
 id="regenerate-source-bound-figures-and-the-locked-manuscript-release"><span
-class="header-section-number">13.5</span> Regenerate source-bound
+class="header-section-number">15.5</span> Regenerate source-bound
 figures and the locked manuscript release</h2>
 <p>Regenerate the trajectory audit into a fresh file and compare it with
 the committed record before rebuilding the figures.</p>
@@ -5176,8 +5194,8 @@ source used for the web reader.</p>
 artifacts. Verification of an estimate also requires inspecting its
 rules, experimental design, and underlying receipt.</p>
 <hr />
-<h1 data-number="14" id="conclusion"><span
-class="header-section-number">14</span> Findings and open questions for
+<h1 data-number="16" id="conclusion"><span
+class="header-section-number">16</span> Findings and open questions for
 card-game inference</h1>
 <p>Cardference makes a decision traceable from the rules and the acting
 seat’s observations through a forecast to a legal move. A complete trace
@@ -5207,12 +5225,12 @@ deal schedule. The declarations, figure inputs, event logs and archived
 outcomes give each experiment a way to state and check its own
 claim.</p>
 <hr />
-<h1 data-number="15" id="sec:gnn-supplement"><span
-class="header-section-number">15</span> How tensor declarations support
+<h1 data-number="17" id="sec:gnn-supplement"><span
+class="header-section-number">17</span> How tensor declarations support
 numerical verification</h1>
-<h2 data-number="15.1"
+<h2 data-number="17.1"
 id="shipped-model-files-and-what-they-specify"><span
-class="header-section-number">15.1</span> Shipped model files and what
+class="header-section-number">17.1</span> Shipped model files and what
 they specify</h2>
 <p>Cardference uses Generalized Notation Notation (GNN) to describe
 discrete generative models. The shipped play documents declare
@@ -5297,7 +5315,7 @@ using that score and the policy prior. The <a
 href="https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/paper-v1/output/%66igures/kuhn_play_tensors.json">full-precision
 tensor data for this edition</a> and the recorded inference example show
 the same declared model fig. <a href="#fig:inference-atlas">2</a>,
-sec. <a href="#sec:active-inference">8</a>.</p>
+sec. <a href="#sec:active-inference">10</a>.</p>
 <figure id="fig:kuhn-model-reference">
 <a class="figure-full-size-link" href="../figures/kuhn_model_reference.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 33, Which arrays determine the audited Kuhn move?"><img src="../figures/kuhn_model_reference.png"
 alt="Every declared Kuhn play array, including two likelihoods, the uncontrolled outlook transition, all twelve move-and-cue consequence transitions, signed log preferences, initial priors, and the policy prior before legality filtering. The accompanying JSON gives the full-precision values and named axes." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
@@ -5310,8 +5328,8 @@ preferences, state priors, and the policy prior for the declared
 executable model. The linked tensor export supplies full precision.
 These arrays define a seat-relative ordinal forecast.</figcaption>
 </figure>
-<h2 data-number="15.2" id="recompute-the-opening-score-ordering"><span
-class="header-section-number">15.2</span> Recompute the opening scores
+<h2 data-number="17.2" id="recompute-the-opening-score-ordering"><span
+class="header-section-number">17.2</span> Recompute the opening scores
 for pass and bet</h2>
 <p>The following calculation selects axes by their declared labels and
 uses the same tensor operations as the <a
@@ -5352,9 +5370,9 @@ as the inspected model. The card-aware response calculation eq. <a
 href="#eq:aif-kuhn-posterior">25</a> instead conditions on a
 rank-specific betting likelihood. Its input is an opponent strategy, so
 the full tensor reference for the opening forecast cannot supply it.</p>
-<h2 data-number="15.3"
+<h2 data-number="17.3"
 id="inspect-a-slice-and-run-a-fixed-or-adaptive-agent"><span
-class="header-section-number">15.3</span> Inspect a slice and run a
+class="header-section-number">17.3</span> Inspect a slice and run a
 fixed or adaptive agent</h2>
 <p>In the checkout, start Python with
 <code>uv run --locked python</code> using the project’s pinned
@@ -5390,8 +5408,8 @@ and the declared preferences and priors. Checkpoints bind the fitted
 arrays and their Dirichlet concentrations to the source document digest.
 Import freezes updates by default, while
 <code>adapt_checkpoint=True</code> resumes adaptation secs. <a
-href="#sec:active-inference">8</a>, <a
-href="#sec:benchmark-methods">10</a>.</p>
+href="#sec:active-inference">10</a>, <a
+href="#sec:benchmark-methods">12</a>.</p>
 <p>The next example runs complete Kuhn hands. The fixed and adaptive
 agents start from the same model and deal. The fitted checkpoint is
 evaluated under a separate seed and checked for mutation.</p>
@@ -5418,8 +5436,8 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a hr
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>run_hand(frozen, seed<span class="op">=</span><span class="dv">8</span>)</span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> frozen.learning_checkpoint() <span class="op">==</span> checkpoint</span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(checkpoint[<span class="st">&quot;updates&quot;</span>])</span></code></pre></div>
-<h2 data-number="15.4" id="analytical-probes-and-verification"><span
-class="header-section-number">15.4</span> Analytical probes for checking
+<h2 data-number="17.4" id="analytical-probes-and-verification"><span
+class="header-section-number">17.4</span> Analytical probes for checking
 the declared arrays</h2>
 <p>The analytical documents declare model structure and derivation
 settings. Entries such as
@@ -5439,14 +5457,14 @@ probe</a> enumerates coup outcome probabilities under the specified
 finite shoe and maps outcomes to wager settlement. These models provide
 distinct analytic checks and examples for inspection tbl. <a
 href="#tbl:gnn-models">3</a>, fig. <a
-href="#fig:model-tensor-atlas">9</a>.</p>
+href="#fig:model-tensor-atlas">11</a>.</p>
 <p>The installed application verifies the shipped document bytes and
 parses them with the pinned upstream GNN package. Cardference binds the
 results and runs NumPy state and policy inference during play.
 <code>./run.sh gnn</code> compares this upstream binding with
 Cardference’s local reference on the same bytes, including tensor and
 policy-table agreement and numerical agreement on synthetic observations
-fig. <a href="#fig:gnn-execution-paths">12</a>. The optional
+fig. <a href="#fig:gnn-execution-paths">14</a>. The optional
 <code>aif</code> extra supplies the pymdp backend for fixed models. Its
 equivalence fixtures compare posteriors, policy scores, and policy
 probabilities for analytical Kuhn and Blackjack. They also check prior
@@ -5472,11 +5490,11 @@ training checkpoints, and ordered payoffs. The archived experiments used
 the local reader and NumPy. These checks establish the calculations on
 their specified inputs. Classical game records and matched policy
 comparisons supply additional evidence about the game rules and policy
-outcomes fig. <a href="#fig:model-inference-audit">7</a>, sec. <a
-href="#sec:classical-results">11</a>.</p>
+outcomes fig. <a href="#fig:model-inference-audit">9</a>, sec. <a
+href="#sec:classical-results">13</a>.</p>
 <hr />
-<h1 data-number="16" id="references"><span
-class="header-section-number">16</span> References</h1>
+<h1 data-number="18" id="references"><span
+class="header-section-number">18</span> References</h1>
 <div id="refs" class="references csl-bib-body hanging-indent"
 role="list">
 <div id="ref-agarwal2021rl" class="csl-entry" role="listitem">

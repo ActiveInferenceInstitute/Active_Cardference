@@ -4,12 +4,12 @@
       "exists": true,
       "file_count": 2,
       "size_mb": "7.99",
-      "total_size_bytes": 8377337,
+      "total_size_bytes": 8379286,
       "largest_files": [
         {
           "name": "active_cardference_combined.pdf",
           "size_mb": "7.99",
-          "size_bytes": 8377165,
+          "size_bytes": 8379114,
           "path": "pdf/active_cardference_combined.pdf"
         },
         {
@@ -26,9 +26,9 @@
     },
     "web": {
       "exists": true,
-      "file_count": 273,
-      "size_mb": "23.90",
-      "total_size_bytes": 25065772,
+      "file_count": 275,
+      "size_mb": "23.93",
+      "total_size_bytes": 25090466,
       "largest_files": [
         {
           "name": "source-web-fonts.js",
@@ -60,7 +60,7 @@
         ".woff2": 105,
         ".png": 1,
         ".ico": 1,
-        ".html": 17
+        ".html": 19
       }
     },
     "slides": {
@@ -132,7 +132,7 @@
       "exists": true,
       "file_count": 4,
       "size_mb": "0.08",
-      "total_size_bytes": 81374,
+      "total_size_bytes": 81942,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -149,7 +149,7 @@
         {
           "name": "manuscript_composition.json",
           "size_mb": "0.00",
-          "size_bytes": 3720,
+          "size_bytes": 4106,
           "path": "reports/manuscript_composition.json"
         }
       ],
@@ -210,12 +210,12 @@
       "exists": true,
       "file_count": 1,
       "size_mb": "7.99",
-      "total_size_bytes": 8377165,
+      "total_size_bytes": 8379114,
       "largest_files": [
         {
           "name": "active_cardference_combined.pdf",
           "size_mb": "7.99",
-          "size_bytes": 8377165,
+          "size_bytes": 8379114,
           "path": "active_cardference_combined.pdf"
         }
       ],
@@ -224,20 +224,20 @@
       }
     }
   },
-  "total_files": 323,
-  "total_size_mb": 55.74387168884277,
+  "total_files": 325,
+  "total_size_mb": 55.77168083190918,
   "largest_files": [
     {
       "name": "active_cardference_combined.pdf",
       "size_mb": "7.99",
-      "size_bytes": 8377165,
+      "size_bytes": 8379114,
       "category": "root",
       "path": "active_cardference_combined.pdf"
     },
     {
       "name": "active_cardference_combined.pdf",
       "size_mb": "7.99",
-      "size_bytes": 8377165,
+      "size_bytes": 8379114,
       "category": "pdf",
       "path": "pdf/active_cardference_combined.pdf"
     },
@@ -300,13 +300,13 @@
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 7.989251136779785,
-    "web": 23.904582977294922,
+    "pdf": 7.991109848022461,
+    "web": 23.928133010864258,
     "figures": 8.374832153320312,
     "data": 0.004942893981933594,
-    "reports": 0.07760429382324219,
+    "reports": 0.07814598083496094,
     "benchmarks": 7.403571128845215,
-    "root": 7.989087104797363
+    "root": 7.990945816040039
   },
   "inventory_mode": "stable-local-output-v1",
   "inventory_scope": "stage5-delivery-mirror",
@@ -324,7 +324,7 @@
     ".woff2": 105,
     ".png": 35,
     ".ico": 1,
-    ".html": 17,
+    ".html": 19,
     ".gz": 1
   }
 }

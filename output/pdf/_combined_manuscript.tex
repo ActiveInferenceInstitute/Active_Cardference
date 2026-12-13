@@ -166,14 +166,14 @@
   pdfcreator={LaTeX via pandoc}}
 
 \ifXeTeX
-\special{pdf:trailerid [ <1531748a8d16e40eef96819034be2b25> <1531748a8d16e40eef96819034be2b25> ]}
+\special{pdf:trailerid [ <0ef2dd99332d6b3130770c9d13bc6cd3> <0ef2dd99332d6b3130770c9d13bc6cd3> ]}
 \fi
 \ifPDFTeX
 \pdftrailerid{}
-\pdftrailer{/ID [ <1531748a8d16e40eef96819034be2b25> <1531748a8d16e40eef96819034be2b25> ]}
+\pdftrailer{/ID [ <0ef2dd99332d6b3130770c9d13bc6cd3> <0ef2dd99332d6b3130770c9d13bc6cd3> ]}
 \fi
 \ifLuaTeX
-\pdfvariable trailerid {[ <1531748a8d16e40eef96819034be2b25> <1531748a8d16e40eef96819034be2b25> ]}
+\pdfvariable trailerid {[ <0ef2dd99332d6b3130770c9d13bc6cd3> <0ef2dd99332d6b3130770c9d13bc6cd3> ]}
 \fi
 
 \title{Active Inference at the Card Table}
@@ -285,6 +285,60 @@ preference and state information gain in nats before rounding. With
 equal legal-policy priors, the higher score selects pass with the queen
 and bet with the king in these opening
 cases.}\label{fig:inference-atlas}
+\end{figure}
+
+
+\end{minipage}
+\end{lrbox}
+\ifdim\dimexpr\ht\templatepaperfrontmatterbox+\dp\templatepaperfrontmatterbox\relax>\textheight
+\PackageError{paperfrontmatter}{paper.frontmatter page overflow}{Shorten the authored region; text is never shrunk}
+\fi
+\noindent\usebox{\templatepaperfrontmatterbox}
+\clearpage
+
+
+\clearpage
+\begin{lrbox}{\templatepaperfrontmatterbox}
+\begin{minipage}{\textwidth}
+
+\section{How does a policy change
+payoff?}\label{how-does-a-policy-change-payoff}
+
+\begin{figure}[H]
+\centering
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Each row compares candidate policies with deterministic rules on matched deals. The focal policy rotates through seats while the other policies stay fixed. A dot marks a difference passing the within-row Holm adjustment. Payoff units vary by game, so compare signs across rows and magnitudes within a row.}]{../figures/strategy_focal_abstract.png}}
+\caption{Each row compares candidate policies with deterministic rules
+on matched deals. The focal policy rotates through seats while the other
+policies stay fixed. A dot marks a difference passing the within-row
+Holm adjustment. Payoff units vary by game, so compare signs across rows
+and magnitudes within a row.}\label{fig:strategy-focal-abstract}
+\end{figure}
+
+
+\end{minipage}
+\end{lrbox}
+\ifdim\dimexpr\ht\templatepaperfrontmatterbox+\dp\templatepaperfrontmatterbox\relax>\textheight
+\PackageError{paperfrontmatter}{paper.frontmatter page overflow}{Shorten the authored region; text is never shrunk}
+\fi
+\noindent\usebox{\templatepaperfrontmatterbox}
+\clearpage
+
+
+\clearpage
+\begin{lrbox}{\templatepaperfrontmatterbox}
+\begin{minipage}{\textwidth}
+
+\section{Which opponent changes the
+result?}\label{which-opponent-changes-the-result}
+
+\begin{figure}[H]
+\centering
+\pandocbounded{\includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio,alt={Each cell shows the first policy's share of points against the second, with a pointwise interval resampled by deal. A draw earns half credit. The arrows trace an observed Five-card Draw cycle. Pair-specific scores cannot establish a universal ranking.}]{../figures/strategy_matchup_abstract.png}}
+\caption{Each cell shows the first policy's share of points against the
+second, with a pointwise interval resampled by deal. A draw earns half
+credit. The arrows trace an observed Five-card Draw cycle. Pair-specific
+scores cannot establish a universal
+ranking.}\label{fig:strategy-matchup-abstract}
 \end{figure}
 
 
@@ -2986,20 +3040,10 @@ while the adjusted test stays above its threshold. The focal matrix
 marks the adjusted decision and the native-unit plates show the
 pointwise intervals.
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={Where does substituting a policy change the mean payoff relative to deterministic rules? Each cell is a candidate-minus-rule difference averaged over every focal seat in 64 matched deal blocks for that configuration. Nonfocal seats use stochastic rules, with matched solo layouts for Klondike. Payoffs use the listed native units, including percentage points for completion. A dot marks a contrast that meets the within-configuration Holm threshold. The footer counts mean differences by sign across configurations with different outcomes. Pointwise intervals appear in the accompanying native-unit plates.}]{../figures/strategy_focal_abstract.png}}
-\caption{Where does substituting a policy change the mean payoff
-relative to deterministic rules? Each cell is a candidate-minus-rule
-difference averaged over every focal seat in 64 matched deal blocks for
-that configuration. Nonfocal seats use stochastic rules, with matched
-solo layouts for Klondike. Payoffs use the listed native units,
-including percentage points for completion. A dot marks a contrast that
-meets the within-configuration Holm threshold. The footer counts mean
-differences by sign across configurations with different outcomes.
-Pointwise intervals appear in the accompanying native-unit
-plates.}\label{fig:strategy-focal-abstract}
-\end{figure}
+For each configuration the opening matrix averages over all focal seats
+in 64 matched deal blocks. Klondike uses paired solo layouts. The sign
+counts in the footer summarize the direction of differences across
+configurations. See the native-unit plots for pointwise intervals.
 
 \begin{figure}
 \centering
@@ -3053,19 +3097,10 @@ In the heads-up UNO pool, the GNN won 124 seat-swapped episodes and lost
 each policy while keeping the stochastic peer fixed. The two results
 answer different questions.
 
-\begin{figure}
-\centering
-\pandocbounded{\includegraphics[keepaspectratio,alt={How much score did each policy earn against a particular opponent? Rows identify the policy pair and columns the game. Dots give the first policy's observed share of points and lines give pointwise confidence intervals resampled by deal. A win earns full credit and a draw half. Both seat assignments from each of 64 matched deals remain in the same block. The highlighted GNN versus neural row changes across games. The arrows trace the directions of the observed Five-card Draw cycle. The displayed intervals describe individual pairings.}]{../figures/strategy_matchup_abstract.png}}
-\caption{How much score did each policy earn against a particular
-opponent? Rows identify the policy pair and columns the game. Dots give
-the first policy's observed share of points and lines give pointwise
-confidence intervals resampled by deal. A win earns full credit and a
-draw half. Both seat assignments from each of 64 matched deals remain in
-the same block. The highlighted GNN versus neural row changes across
-games. The arrows trace the directions of the observed Five-card Draw
-cycle. The displayed intervals describe individual
-pairings.}\label{fig:strategy-matchup-abstract}
-\end{figure}
+Each pairing keeps both seat assignments from each of 64 matched deals
+in the same resampling block. In the opening matrix, follow the
+highlighted GNN versus neural row across games before reading the fitted
+scores.
 
 \begin{figure}
 \centering
