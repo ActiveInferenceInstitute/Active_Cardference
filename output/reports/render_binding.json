@@ -5,39 +5,39 @@
       "sha256": "eab9219d75c91feed19060a1cfc634dc0130050426a887c54456c638c7d32bf7"
     },
     "output/pdf/active_cardference_combined.pdf": {
-      "bytes": 8377165,
-      "sha256": "8fae77c8acd3c2f69088f1db9c36f1a7586f4e12dbe5bcf116d0bdd86d9b43e9"
+      "bytes": 8379114,
+      "sha256": "8e29bad00a93a8156256afe9d5613d702a35e39aa57814e02390368d669f77ec"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 67652,
-      "sha256": "3759809ac994c09cd29f0cee5fb05db61066f71f8a4b2380fc8feb7602f6ae7f"
+      "sha256": "ffa94ddfa6b5b9bb87750a3644ecc0887dc693947798e6601e8b8677f11779af"
     },
     "output/reports/rendered_provenance.json": {
-      "bytes": 6648,
-      "sha256": "f9dab87a88a6b475eb1ede19b9e18a4ac98b8de67d0e3afb48221cde3be08ea1"
+      "bytes": 7272,
+      "sha256": "2381f789509bd24054d6cd9838eef324f44fc91afc43422a2777cf578ab92ea9"
     },
     "output/web/index.html": {
-      "bytes": 345108,
-      "sha256": "96d0ac00fb8948538cfad5e59d6dd0e8c96b8291f3307a88e7d66153e6709169"
+      "bytes": 345864,
+      "sha256": "d89e19925b63ede18b6d1c9798427d7235a731f118464186fcc30f81035100aa"
     }
   },
-  "manuscript_date": "2026-12-12",
+  "manuscript_date": "2026-12-03",
   "movement_since_previous": {
     "commits": [],
     "commits_since": 0,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "6f82dfe5d7a9dd8d173ecd02dc02b04983717b4db407f813123af97dbe67cc68",
-    "previous_source_commit": "618eee931f70565c3979f02b8c17358977ebf2fe"
+    "previous_receipt_sha256": "c506175d9fe7bcbdc0f2e96bca02104b5a91b4a8da9587cc9524340fe65f9bb4",
+    "previous_source_commit": "baa7ba4666dce2836095d1ab191b664135018172"
   },
   "project": "working/active_cardference",
-  "receipt_sha256": "f9dab87a88a6b475eb1ede19b9e18a4ac98b8de67d0e3afb48221cde3be08ea1",
+  "receipt_sha256": "2381f789509bd24054d6cd9838eef324f44fc91afc43422a2777cf578ab92ea9",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "618eee931f70565c3979f02b8c17358977ebf2fe",
-  "source_commit_subject": "Pin the Cardference archive restore instructions",
-  "source_commit_time_utc": "2026-12-12T20:12:58Z",
-  "source_date_epoch": "1797106378",
-  "source_tree": "a2ba26730ebdf68f11f6213bac84a5a972b2dc6f",
+  "source_commit": "baa7ba4666dce2836095d1ab191b664135018172",
+  "source_commit_subject": "Separate decisions, matched payoffs and direct matchups across four graphical abstracts",
+  "source_commit_time_utc": "2026-12-13T02:26:27Z",
+  "source_date_epoch": "1797128787",
+  "source_tree": "98306b8f02ab97d51bb3a8661917caefa8ab2496",
   "stages": [
     "render",
     "validate",

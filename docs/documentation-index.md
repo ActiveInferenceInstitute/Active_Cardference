@@ -65,7 +65,8 @@ recorded measurements.
 Paper sources in reading order.
 
 - [Abstract](manuscript/00_abstract.md)
-- [Frontispieces for the engine](manuscript/front_engine.md) and [inference](manuscript/front_inference.md)
+- [Seat observations](manuscript/front_engine.md) and [policy scoring](manuscript/front_inference.md)
+- [Matched payoffs](manuscript/front_focal.md) and [head-to-head scores](manuscript/front_matchup.md)
 - [Introduction](manuscript/01_introduction.md)
 - [Validation snapshot](manuscript/02_validation_snapshot.md)
 - [Game model](manuscript/03_game_model.md)

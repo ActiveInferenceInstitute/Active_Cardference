@@ -580,11 +580,11 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="4" id="introduction"><span
-class="header-section-number">4</span> Why card play tests inference
+<h1 data-number="6" id="introduction"><span
+class="header-section-number">6</span> Why card play tests inference
 from private observations</h1>
-<h2 data-number="4.1" id="one-bet-two-views-of-the-table"><span
-class="header-section-number">4.1</span> One opening bet and two
+<h2 data-number="6.1" id="one-bet-two-views-of-the-table"><span
+class="header-section-number">6.1</span> One opening bet and two
 seat-specific views</h2>
 <p>In the audited king case in fig. <a href="index.html#fig:inference-atlas">2</a>, the opening player holds a king and
 can pass or bet. The king wins at showdown. The player still has to
@@ -633,8 +633,8 @@ public. The model specifies what that rank or bet implies. The
 evaluation supplies a third design choice: what happens when a
 particular agent, with that model, plays a particular roster on a
 recorded set of deals.</p>
-<h2 data-number="4.2" id="from-a-private-rank-to-a-legal-move"><span
-class="header-section-number">4.2</span> How a private rank and public
+<h2 data-number="6.2" id="from-a-private-rank-to-a-legal-move"><span
+class="header-section-number">6.2</span> How a private rank and public
 history shape a legal move</h2>
 <p>A partially observable Markov decision process organizes one seat’s
 decision around a belief over hidden states. Given peer policies and a
@@ -650,7 +650,7 @@ a specified opponent policy <span class="citation"
 data-cites="kaelbling1998planning hansen2004dynamic gmytrasiewicz2005interactive">(<a href="index.html#ref-kaelbling1998planning" role="doc-biblioref">Kaelbling et al.
 1998</a>; <a href="index.html#ref-hansen2004dynamic" role="doc-biblioref">Hansen
 et al. 2004</a>; <a href="index.html#ref-gmytrasiewicz2005interactive" role="doc-biblioref">Gmytrasiewicz and Doshi 2005</a>)</span>. The
-modeling assumptions for both are given in sec. <a href="index.html#sec:gnn-binding">9</a>.</p>
+modeling assumptions for both are given in sec. <a href="index.html#sec:gnn-binding">11</a>.</p>
 <p>Analytical studies can make the dependence of behavior on model
 design explicit. Demekas, Heins, and Klein study pairs of active
 inference agents that track joint choices in the Iterated Prisoner’s
@@ -673,7 +673,7 @@ conformance workflow compares this binding with the local reader used in
 the archived studies <span class="citation"
 data-cites="smekal2023gnn friedman2026gnn">(<a href="index.html#ref-smekal2023gnn" role="doc-biblioref">Smékal and Friedman 2023</a>; <a href="index.html#ref-friedman2026gnn" role="doc-biblioref">Friedman
 2026</a>)</span>. The binding and conformance paths are described in
-sec. <a href="index.html#sec:gnn-binding">9</a>.</p>
+sec. <a href="index.html#sec:gnn-binding">11</a>.</p>
 <p>At a decision, the runtime encodes the acting seat’s view and maps
 each legal move to a modeled control. It updates the belief from the
 encoded observation and propagates it to the next decision using the
@@ -685,7 +685,7 @@ data-cites="dacosta2020discrete smith2022tutorial">(<a href="index.html#ref-daco
 2020</a>; <a href="index.html#ref-smith2022tutorial" role="doc-biblioref">Smith et
 al. 2022</a>)</span>. In the king example, the pass and bet forecasts
 can be reconstructed from the corresponding transition slices in fig. <a href="index.html#fig:kuhn-model-reference">33</a>. The calculation and a worked
-queen decision are given in sec. <a href="index.html#sec:active-inference">8</a>.</p>
+queen decision are given in sec. <a href="index.html#sec:active-inference">10</a>.</p>
 <p>Expected information gain measures how much a predicted observation
 would resolve uncertainty about the states in the model. Classical
 information-value analysis asks how much an observation improves the
@@ -702,10 +702,10 @@ data-cites="lindley1956information howard1966information friston2015epistemic mi
 learning variants retain the play model’s states and objective and fit
 its observation likelihoods, transitions, or both from seat-visible play
 and settlement. Frozen evaluations hold the fitted parameters fixed
-while beliefs continue to update within each deal sec. <a href="index.html#sec:benchmark-methods">10</a>.</p>
-<h2 data-number="4.3"
+while beliefs continue to update within each deal sec. <a href="index.html#sec:benchmark-methods">12</a>.</p>
+<h2 data-number="6.3"
 id="poker-solving-and-the-purpose-of-a-play-model"><span
-class="header-section-number">4.3</span> Poker solving and the purpose
+class="header-section-number">6.3</span> Poker solving and the purpose
 of a play model</h2>
 <p>Poker research offers several ways to make the concealed state
 computationally tractable. Sequence-form methods encode a strategy
@@ -752,9 +752,9 @@ data-cites="lanctot2019openspiel zha2020rlcardijcai terry2021pettingzoo">(<a hre
 class="nocase">Lanctot et al.</span> 2019</a>; <a href="index.html#ref-zha2020rlcardijcai" role="doc-biblioref">Zha et al. 2020</a>;
 <a href="index.html#ref-terry2021pettingzoo" role="doc-biblioref">Terry et al.
 2021</a>)</span>. The oracle and benchmark results are reported in
-sec. <a href="index.html#sec:classical-results">11</a>.</p>
-<h2 data-number="4.4" id="what-the-evidence-supports"><span
-class="header-section-number">4.4</span> What replay, inference audits,
+sec. <a href="index.html#sec:classical-results">13</a>.</p>
+<h2 data-number="6.4" id="what-the-evidence-supports"><span
+class="header-section-number">6.4</span> What replay, inference audits,
 and matched deals establish</h2>
 <p>Cardference separates the claims in tbl. <a
 href="#tbl:cardference-evidence-map">1</a> so that each can be checked
@@ -766,7 +766,7 @@ joint states of the declared play model on recorded decisions and
 recomputes the prediction and policy arithmetic. That comparison tests
 numerical agreement for the encoded inputs. Testing forecasts against
 realized game outcomes, or testing what the information term contributes
-to play, requires separate comparisons figs. <a href="index.html#fig:validation-atlas">3</a>, <a href="index.html#fig:model-inference-audit">7</a>, sec. <a href="index.html#sec:limitations">12</a>.</p>
+to play, requires separate comparisons figs. <a href="index.html#fig:validation-atlas">5</a>, <a href="index.html#fig:model-inference-audit">9</a>, sec. <a href="index.html#sec:limitations">14</a>.</p>
 <p>The policy comparisons ask what happens when an agent is substituted
 into a named table or plays directly against a named opponent. In the
 focal design, candidates face the same deal orders and rotate through
@@ -774,7 +774,7 @@ the same seats against fixed peer policies. Deal blocks keep dependent
 outcomes together when estimating uncertainty. The direct-matchup design
 preserves opponent-specific scores that can be lost in a fitted rating.
 The focal and matchup figures summarize these different outcomes
-alongside their results figs. <a href="index.html#fig:strategy-focal-abstract">14</a>, <a href="index.html#fig:strategy-matchup-abstract">17</a>. Peer and checkpoint
+alongside their results figs. <a href="index.html#fig:strategy-focal-abstract">3</a>, <a href="index.html#fig:strategy-matchup-abstract">4</a>. Peer and checkpoint
 comparisons further define the conditions under which a result travels.
 A Hanabi partner can interpret identical moves under a different
 convention, and competitive opponents may favor different strategies in
@@ -803,7 +803,7 @@ addresses a different question.</caption>
 <td style="text-align: left;">What can a seat observe, and can a hand be
 reconstructed?</td>
 <td style="text-align: left;">Paired seat projections and replay of
-complete event traces secs. <a href="index.html#sec:game-model">6</a>, <a href="index.html#sec:engine">7</a></td>
+complete event traces secs. <a href="index.html#sec:game-model">8</a>, <a href="index.html#sec:engine">9</a></td>
 <td style="text-align: left;">The observation and replay contracts for
 the specified rules</td>
 </tr>
@@ -811,7 +811,7 @@ the specified rules</td>
 <td style="text-align: left;">Does the program calculate the declared
 beliefs and scores?</td>
 <td style="text-align: left;">Tensor inspection and independent
-arithmetic on recorded decisions secs. <a href="index.html#sec:active-inference">8</a>, <a href="index.html#sec:gnn-binding">9</a></td>
+arithmetic on recorded decisions secs. <a href="index.html#sec:active-inference">10</a>, <a href="index.html#sec:gnn-binding">11</a></td>
 <td style="text-align: left;">Agreement for the supplied model and
 inputs</td>
 </tr>
@@ -819,7 +819,7 @@ inputs</td>
 <td style="text-align: left;">What changes when a policy plays these
 deals?</td>
 <td style="text-align: left;">Matched focal and head-to-head designs
-secs. <a href="index.html#sec:benchmark-methods">10</a>, <a href="index.html#sec:classical-results">11</a></td>
+secs. <a href="index.html#sec:benchmark-methods">12</a>, <a href="index.html#sec:classical-results">13</a></td>
 <td style="text-align: left;">The outcome contrast under the tested
 rules, policies, and peers</td>
 </tr>
