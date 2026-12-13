@@ -53,6 +53,23 @@ recorded measurements.
   regenerate the evidence.
 - [`tournaments.md`](tournaments.md) — smaller matched tournaments.
 
+## Active Inference Skills
+
+- [Bundle guide](skills/README.md)
+- [Bundle maintenance](skills/AGENTS.md)
+- [aii-audit-game-decisions](skills/aii-audit-game-decisions/SKILL.md)
+  - [Cardference replay](skills/aii-audit-game-decisions/references/cardference.md)
+  - [Chessference decision](skills/aii-audit-game-decisions/references/chessference.md)
+- [aii-discrete-perception](skills/aii-discrete-perception/SKILL.md)
+  - [shaded disc](skills/aii-discrete-perception/references/shaded-disc.md)
+- [aii-reproduce-artifact](skills/aii-reproduce-artifact/SKILL.md)
+  - [Computeference artifact](skills/aii-reproduce-artifact/references/computeference.md)
+  - [FEP Evolution artifact](skills/aii-reproduce-artifact/references/fep-evolution.md)
+  - [Active Inference Power artifact](skills/aii-reproduce-artifact/references/power.md)
+  - [Reproduction steps](skills/aii-reproduce-artifact/references/step-by-step.md)
+- [aii-trace-research-claim](skills/aii-trace-research-claim/SKILL.md)
+  - [upstream receipts](skills/aii-trace-research-claim/references/upstream-receipts.md)
+
 ## Manuscript and publication
 
 - [`manuscript/README.md`](manuscript/README.md) — PDF, offline reader, and evidence links.
