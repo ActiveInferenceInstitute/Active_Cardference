@@ -233,10 +233,13 @@ Under the conditional independence of observations given the state in
 is $\sum_m H(O_m)-H(O_{1:M})$. This follows by cancelling the conditional
 entropies in the two expressions. A predictive distribution with redundant
 cues can therefore give a larger sum than the joint information gain.
-The renderer omits the policy-independent
-normalization constant and exposes a score $S(\pi)$ with the sign of
-negative expected free energy. It increases with a better predicted
-outcome or a more informative observation.
+For a fixed horizon, modality set and preference vectors, the renderer
+omits the same log normalizer for every policy. Its score $S(\pi)$ equals
+the sum of negative expected free energies plus
+$\sum_{t,m}\log\sum_o \exp C_m(o)$. The offset cancels in pairwise
+differences and in the normalized policy posterior. It can change the
+sign of an individual score. Comparing policies with different horizons
+or different sets of modalities requires an explicit check of the offsets.
 
 $$
 Q(\pi) \propto E(\pi)\exp\{\gamma S(\pi)\},
