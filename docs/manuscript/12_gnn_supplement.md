@@ -86,7 +86,7 @@ It computes only the consequence terms
 that differ between the legal moves in this example. Both moves share
 the outlook term and have the same policy prior.
 
-```python
+```{.text data-language="python"}
 import numpy as np
 from gnn_cards.aif.decision_models import profile_codec
 from gnn_cards.api import Observation
@@ -131,7 +131,7 @@ works. The following code prints the runtime parser identity, model
 document digest, and transition matrix for a favorable bet cue in the
 row and column order reported by the inspector.
 
-```python
+```{.text data-language="python"}
 import numpy as np
 from gnn_cards.dashboard.model_inspection import (
     inspect_model,
@@ -165,7 +165,7 @@ The next example runs complete Kuhn hands. The fixed and adaptive agents
 start from the same model and deal. The fitted checkpoint is evaluated
 under a separate seed and checked for mutation.
 
-```python
+```{.text data-language="python"}
 from gnn_cards.aif import build_game_gnn_agent
 from gnn_cards.agents.trivial import FirstLegalAgent
 from gnn_cards.core.rng import SeedTree
@@ -218,7 +218,7 @@ propagation in analytical Kuhn and across synthetic cue sequences for the
 shipped play models [@heins2022pymdp; @pymdp2026software]. The following
 checkout commands exercise backend equivalence and upstream conformance.
 
-```sh
+```{.text data-language="sh"}
 uv sync --locked --extra dev --extra aif
 GATE_REQUIRE_PYMDP=1 ./run.sh test
 ./run.sh gnn
