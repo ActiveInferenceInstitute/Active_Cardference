@@ -1,0 +1,40 @@
+{
+  "catalog_revision": "fe9ab9a87ed866fc9ce06a7bae1dba78f02b6249",
+  "direct_skills": [
+    "aii-audit-game-decisions",
+    "aii-reproduce-artifact"
+  ],
+  "prerequisite_skills": [
+    "aii-discrete-perception",
+    "aii-trace-research-claim"
+  ],
+  "repository": "ActiveInferenceInstitute/Active_Cardference",
+  "revision": "193612180aa939c694251c421fde23404876d015",
+  "routes": [
+    {
+      "qualification": "pass",
+      "revision": "193612180aa939c694251c421fde23404876d015",
+      "route_id": "cardference-kuhn-replay",
+      "run_ids": [
+        "card-replay"
+      ],
+      "runtime": "local",
+      "skills": [
+        "aii-audit-game-decisions"
+      ],
+      "url": "https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/193612180aa939c694251c421fde23404876d015/README.md"
+    },
+    {
+      "qualification": "reference",
+      "revision": "193612180aa939c694251c421fde23404876d015",
+      "route_id": "repo-1483750852",
+      "run_ids": [],
+      "runtime": null,
+      "skills": [
+        "aii-reproduce-artifact"
+      ],
+      "url": "https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/193612180aa939c694251c421fde23404876d015/docs/benchmarks/reproduction.md"
+    }
+  ],
+  "url": "https://github.com/ActiveInferenceInstitute/Active_Cardference/blob/193612180aa939c694251c421fde23404876d015/docs/benchmarks/reproduction.md"
+}
