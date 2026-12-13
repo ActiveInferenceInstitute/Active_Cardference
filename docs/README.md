@@ -14,3 +14,10 @@
 
 Use the [documentation index](documentation-index.md) for the complete
 inventory.
+
+## What did a seat know when it chose a move?
+
+Use the [game model](manuscript/03_game_model.md) to reconstruct a deal from one seat’s
+perspective. Trace only that seat’s observations into the
+[GNN binding](manuscript/06_gnn_binding.md). Check a selected action against the legal
+moves before interpreting the agent’s beliefs about hidden cards.
