@@ -1,5 +1,18 @@
 # Read and reproduce the Cardference paper
 
+## Read the illustrated source edition
+
+The [cover](../../output/figures/graphical_abstract.png) connects an audited Kuhn decision to an independently measured payoff contrast. The four opening pages separate the underlying questions.
+
+| PDF page | Question | Supporting analysis |
+| --- | --- | --- |
+| 2 | [What can a seat observe?](front_engine.md) | [Engine and replay](04_engine.md) |
+| 3 | [How does the agent choose?](front_inference.md) | [Beliefs and policy scores](05_active_inference.md) |
+| 4 | [What changes against fixed peers?](front_focal.md) | [Matched deal design](07_benchmark_methods.md) |
+| 5 | [What changes against a particular opponent?](front_matchup.md) | [Observed and fitted scores](08_results.md) |
+
+The [figure catalogue](guides/figure_catalogue.md) identifies the source of each plate. The [rendering guide](guides/rendering_pipeline.md) builds the source edition locally. The earlier deposits below retain their original pagination.
+
 ## Read Preprint v1
 
 - [Zenodo article and version DOI](https://doi.org/10.5281/zenodo.24837982)
