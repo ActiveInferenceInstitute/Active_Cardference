@@ -1684,10 +1684,10 @@
     }
   ],
   "declared_but_unused": [],
-  "generated_at_utc": "2026-12-13T02:26:27Z",
+  "generated_at_utc": "2026-12-13T06:48:23Z",
   "producer": "scripts/manuscript/hydrate.py",
   "schema_version": "manuscript-hydration-receipt-v1",
-  "source_date_epoch": "1797128787",
+  "source_date_epoch": "1797144503",
   "tokens_in_prose": {
     "ARCHIVED_HANABI_DEALS_PER_SEED": [
       "08_results.md",

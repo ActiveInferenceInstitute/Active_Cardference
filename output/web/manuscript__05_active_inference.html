@@ -967,11 +967,15 @@ marginal and joint information gain is <span
 class="math inline">\(\sum_m H(O_m)-H(O_{1:M})\)</span>. This follows by
 cancelling the conditional entropies in the two expressions. A
 predictive distribution with redundant cues can therefore give a larger
-sum than the joint information gain. The renderer omits the
-policy-independent normalization constant and exposes a score <span
-class="math inline">\(S(\pi)\)</span> with the sign of negative expected
-free energy. It increases with a better predicted outcome or a more
-informative observation.</p>
+sum than the joint information gain. For a fixed horizon, modality set
+and preference vectors, the renderer omits the same log normalizer for
+every policy. Its score <span class="math inline">\(S(\pi)\)</span>
+equals the sum of negative expected free energies plus <span
+class="math inline">\(\sum_{t,m}\log\sum_o \exp C_m(o)\)</span>. The
+offset cancels in pairwise differences and in the normalized policy
+posterior. It can change the sign of an individual score. Comparing
+policies with different horizons or different sets of modalities
+requires an explicit check of the offsets.</p>
 <p><span id="eq:aif-policy-posterior"><span class="math display">\[
 Q(\pi) \propto E(\pi)\exp\{\gamma S(\pi)\},
 \qquad

@@ -3,13 +3,13 @@
     "pdf": {
       "exists": true,
       "file_count": 2,
-      "size_mb": "7.99",
-      "total_size_bytes": 8379286,
+      "size_mb": "7.44",
+      "total_size_bytes": 7797296,
       "largest_files": [
         {
           "name": "active_cardference_combined.pdf",
-          "size_mb": "7.99",
-          "size_bytes": 8379114,
+          "size_mb": "7.44",
+          "size_bytes": 7797124,
           "path": "pdf/active_cardference_combined.pdf"
         },
         {
@@ -27,8 +27,8 @@
     "web": {
       "exists": true,
       "file_count": 275,
-      "size_mb": "23.93",
-      "total_size_bytes": 25090466,
+      "size_mb": "23.86",
+      "total_size_bytes": 25019835,
       "largest_files": [
         {
           "name": "source-web-fonts.js",
@@ -84,25 +84,25 @@
     "figures": {
       "exists": true,
       "file_count": 37,
-      "size_mb": "8.37",
-      "total_size_bytes": 8781648,
+      "size_mb": "6.74",
+      "total_size_bytes": 7071058,
       "largest_files": [
         {
           "name": "study_compute_cost.png",
-          "size_mb": "0.51",
-          "size_bytes": 530764,
+          "size_mb": "0.44",
+          "size_bytes": 462288,
           "path": "figures/study_compute_cost.png"
         },
         {
           "name": "kuhn_model_reference.png",
-          "size_mb": "0.50",
-          "size_bytes": 529301,
+          "size_mb": "0.43",
+          "size_bytes": 448514,
           "path": "figures/kuhn_model_reference.png"
         },
         {
           "name": "play_transition_atlas.png",
-          "size_mb": "0.38",
-          "size_bytes": 402100,
+          "size_mb": "0.32",
+          "size_bytes": 335652,
           "path": "figures/play_transition_atlas.png"
         }
       ],
@@ -132,7 +132,7 @@
       "exists": true,
       "file_count": 4,
       "size_mb": "0.08",
-      "total_size_bytes": 81942,
+      "total_size_bytes": 82391,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -209,13 +209,13 @@
     "root": {
       "exists": true,
       "file_count": 1,
-      "size_mb": "7.99",
-      "total_size_bytes": 8379114,
+      "size_mb": "7.44",
+      "total_size_bytes": 7797124,
       "largest_files": [
         {
           "name": "active_cardference_combined.pdf",
-          "size_mb": "7.99",
-          "size_bytes": 8379114,
+          "size_mb": "7.44",
+          "size_bytes": 7797124,
           "path": "active_cardference_combined.pdf"
         }
       ],
@@ -225,19 +225,19 @@
     }
   },
   "total_files": 325,
-  "total_size_mb": 55.77168083190918,
+  "total_size_mb": 52.96334648132324,
   "largest_files": [
     {
       "name": "active_cardference_combined.pdf",
-      "size_mb": "7.99",
-      "size_bytes": 8379114,
+      "size_mb": "7.44",
+      "size_bytes": 7797124,
       "category": "root",
       "path": "active_cardference_combined.pdf"
     },
     {
       "name": "active_cardference_combined.pdf",
-      "size_mb": "7.99",
-      "size_bytes": 8379114,
+      "size_mb": "7.44",
+      "size_bytes": 7797124,
       "category": "pdf",
       "path": "pdf/active_cardference_combined.pdf"
     },
@@ -300,13 +300,13 @@
   ],
   "missing_expected_files": [],
   "sizes_by_category": {
-    "pdf": 7.991109848022461,
-    "web": 23.928133010864258,
-    "figures": 8.374832153320312,
+    "pdf": 7.4360809326171875,
+    "web": 23.860774040222168,
+    "figures": 6.743486404418945,
     "data": 0.004942893981933594,
-    "reports": 0.07814598083496094,
+    "reports": 0.07857418060302734,
     "benchmarks": 7.403571128845215,
-    "root": 7.990945816040039
+    "root": 7.435916900634766
   },
   "inventory_mode": "stable-local-output-v1",
   "inventory_scope": "stage5-delivery-mirror",

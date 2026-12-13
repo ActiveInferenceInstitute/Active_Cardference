@@ -8,20 +8,20 @@ Inventory Scope: stage5-delivery-mirror
 Inventory Root: output/working/active_cardference
 
 Total Files: 325
-Total Size: 55.77 MB
+Total Size: 52.96 MB
 
 Files by Category:
-  • pdf: 2 files (7.99 MB)
-  • web: 275 files (23.93 MB)
-  • figures: 37 files (8.37 MB)
+  • pdf: 2 files (7.44 MB)
+  • web: 275 files (23.86 MB)
+  • figures: 37 files (6.74 MB)
   • data: 1 files (0.00 MB)
   • reports: 4 files (0.08 MB)
   • benchmarks: 5 files (7.40 MB)
-  • root: 1 files (7.99 MB)
+  • root: 1 files (7.44 MB)
 
 Largest Files:
-  • active_cardference_combined.pdf: 7.99 MB (root)
-  • active_cardference_combined.pdf: 7.99 MB (pdf)
+  • active_cardference_combined.pdf: 7.44 MB (root)
+  • active_cardference_combined.pdf: 7.44 MB (pdf)
   • learning-study-cee4b482.tar.gz: 3.72 MB (benchmarks)
   • source-web-fonts.js: 1.88 MB (web)
   • gnn_learning_study.json: 1.84 MB (benchmarks)
