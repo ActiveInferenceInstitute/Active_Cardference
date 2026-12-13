@@ -646,8 +646,8 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="11" id="sec:classical-results"><span
-class="header-section-number">11</span> Rule checks, matched-deal policy
+<h1 data-number="13" id="sec:classical-results"><span
+class="header-section-number">13</span> Rule checks, matched-deal policy
 comparisons, and held-out learning</h1>
 <p>These results come from the committed golden records. They exercise
 card valuation, chance, settlement, and information-set accounting
@@ -667,9 +667,9 @@ or shuffled-card position counts. Each report identifies the source
 JSON, the SHA-256 digest of the bytes read, and the recorded generating
 command, root seed, and random-number generator. The digest identifies
 the displayed artifact. The view reads those records without rerunning
-their commands. The comparative payoff protocol in sec. <a href="index.html#sec:benchmark-methods">10</a> produces a separate match receipt
+their commands. The comparative payoff protocol in sec. <a href="index.html#sec:benchmark-methods">12</a> produces a separate match receipt
 for a specified roster.</p>
-<p>The capability matrix fig. <a href="index.html#fig:game-capabilities">5</a>
+<p>The capability matrix fig. <a href="index.html#fig:game-capabilities">7</a>
 indexes game-specific records separately from shared card and shuffle
 checks. Poker class frequencies, for example, characterize the French
 deck and hand evaluator, with no payoff or opponent strategy in the
@@ -687,9 +687,9 @@ calculations alongside exact GNN document and neural checkpoint
 identities. These comparisons condition on the recorded peer roster,
 checkpoints, and deal blocks. A general strategy ranking would require a
 larger design that varies those conditions.</p>
-<h2 data-number="11.1"
+<h2 data-number="13.1"
 id="matched-policy-returns-across-every-declared-decision-game-configuration"><span
-class="header-section-number">11.1</span> Matched policy returns across
+class="header-section-number">13.1</span> Matched policy returns across
 every declared decision-game configuration</h2>
 <p>The comparative study evaluates 5 policy families across 15 declared
 decision-game configurations. Its focal experiment uses 64 independent
@@ -699,10 +699,10 @@ declared clockwise peers occupying the others. The receipt records seat
 means, absolute outcomes, candidate-minus-reference contrasts and their
 marginal intervals. The integration run above checks breadth and
 reproducibility with a smaller workload.</p>
-<p>The focal matrix fig. <a href="#fig:strategy-focal-abstract">14</a>
+<p>The focal matrix fig. <a href="index.html#fig:strategy-focal-abstract">3</a>
 shows where the candidate-minus-rule comparisons change direction. The
-native-unit plates figs. <a href="#fig:study-paired-payoffs">15</a>, <a
-href="#fig:study-paired-payoffs-continued">16</a> retain the scale for
+native-unit plates figs. <a href="#fig:study-paired-payoffs">16</a>, <a
+href="#fig:study-paired-payoffs-continued">17</a> retain the scale for
 each configuration. The contrast measures a change in team score for
 Hanabi, a difference in completion rate for Klondike, and a difference
 in native settlement elsewhere. Read each cell together with its
@@ -724,24 +724,14 @@ interval for rule-stochastic minus rule-informed payoff lies below zero
 while the adjusted test stays above its threshold. The focal matrix
 marks the adjusted decision and the native-unit plates show the
 pointwise intervals.</p>
-<figure id="fig:strategy-focal-abstract">
-<a class="figure-full-size-link" href="../figures/strategy_focal_abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, Where does substituting a policy change the mean payoff relative to deterministic rules?"><img src="../figures/strategy_focal_abstract.png"
-alt="A diagram shows matched deals, seat rotation, and fixed peers. The table gives candidate-minus-deterministic-rule mean payoff in each listed unit. Dots mark within-configuration Holm decisions. A footer counts all signs by candidate." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 14: Where does substituting a
-policy change the mean payoff relative to deterministic rules? Each cell
-is a candidate-minus-rule difference averaged over every focal seat in
-64 matched deal blocks for that configuration. Nonfocal seats use
-stochastic rules, with matched solo layouts for Klondike. Payoffs use
-the listed native units, including percentage points for completion. A
-dot marks a contrast that meets the within-configuration Holm threshold.
-The footer counts mean differences by sign across configurations with
-different outcomes. Pointwise intervals appear in the accompanying
-native-unit plates.</figcaption>
-</figure>
+<p>For each configuration the opening matrix averages over all focal
+seats in 64 matched deal blocks. Klondike uses paired solo layouts. The
+sign counts in the footer summarize the direction of differences across
+configurations. See the native-unit plots for pointwise intervals.</p>
 <figure id="fig:study-paired-payoffs">
-<a class="figure-full-size-link" href="../figures/study_paired_payoffs.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, Focal payoff differences from Baccarat through Hanabi."><img src="../figures/study_paired_payoffs.png"
+<a class="figure-full-size-link" href="../figures/study_paired_payoffs.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Focal payoff differences from Baccarat through Hanabi."><img src="../figures/study_paired_payoffs.png"
 alt="Panels for Baccarat through Hanabi show candidate payoff means minus deterministic rules in each game&#x27;s units. Confidence intervals resample whole deals with all seat assignments. The dashed line marks zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 15: Focal payoff differences from
+<figcaption>Figure 16: Focal payoff differences from
 Baccarat through Hanabi. Each point averages the candidate’s payoff
 minus deterministic rules across matched seats and 64 deal blocks. Rows
 identify policies and each horizontal axis uses the named game’s native
@@ -750,9 +740,9 @@ Other seats use stochastic rules. The continuation gives Hearts through
 UNO under the same comparison.</figcaption>
 </figure>
 <figure id="fig:study-paired-payoffs-continued">
-<a class="figure-full-size-link" href="../figures/study_paired_payoffs_continued.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 16, Focal payoff differences from Hearts through UNO."><img src="../figures/study_paired_payoffs_continued.png"
+<a class="figure-full-size-link" href="../figures/study_paired_payoffs_continued.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, Focal payoff differences from Hearts through UNO."><img src="../figures/study_paired_payoffs_continued.png"
 alt="Panels for Hearts through UNO show candidate payoff means minus deterministic rules in each game&#x27;s units. Confidence intervals resample whole deals with all seat assignments. The dashed line marks zero." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 16: Focal payoff differences from
+<figcaption>Figure 17: Focal payoff differences from
 Hearts through UNO. Each point averages the candidate’s payoff minus
 deterministic rules across matched seats and 64 deal blocks. Rows
 identify policies and horizontal axes use native units, including
@@ -761,9 +751,9 @@ intervals resampling complete deals. Other seats use stochastic rules,
 with matched solo layouts in Klondike. Compare directions within the
 named configuration and roster.</figcaption>
 </figure>
-<h2 data-number="11.2"
+<h2 data-number="13.2"
 id="head-to-head-expected-score-ratings-within-the-eligible-games"><span
-class="header-section-number">11.2</span> Head-to-head expected-score
+class="header-section-number">13.2</span> Head-to-head expected-score
 ratings within the eligible games</h2>
 <p>The head-to-head study uses 64 matched deals per pair in each of 5
 eligible configurations, recording 6,400 episodes. Both seat assignments
@@ -772,7 +762,7 @@ intervals fig. <a href="#fig:study-head-to-head">18</a> are specific to
 each game’s roster and win, tie and loss scoring. The underlying pair
 outcomes allow readers to inspect ties and check where a fitted common
 ordering compresses the observed matchup differences. The direct matchup
-matrix fig. <a href="#fig:strategy-matchup-abstract">17</a> shows those
+matrix fig. <a href="index.html#fig:strategy-matchup-abstract">4</a> shows those
 direct scores before fitting. In Five-card Draw the GNN earned 64.1% of
 available score against the neural policy. The 95% pointwise deal-block
 interval is 55.8% to 71.5%, using 64 deals. The pool fit gives it 44.0%
@@ -787,19 +777,10 @@ procedure.</p>
 lost 4 against the neural policy. The focal UNO experiment instead
 compares each policy while keeping the stochastic peer fixed. The two
 results answer different questions.</p>
-<figure id="fig:strategy-matchup-abstract">
-<a class="figure-full-size-link" href="../figures/strategy_matchup_abstract.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 17, How much score did each policy earn against a particular opponent?"><img src="../figures/strategy_matchup_abstract.png"
-alt="Game columns show the first policy&#x27;s score share against the second on seat-swapped deals. Dots mark estimates and lines give pointwise deal-block intervals. A highlighted GNN versus neural RL row varies across games. Five-card Draw arrows trace an observed cycle among GNN, neural RL, and rules." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 17: How much score did each policy
-earn against a particular opponent? Rows identify the policy pair and
-columns the game. Dots give the first policy’s observed share of points
-and lines give pointwise confidence intervals resampled by deal. A win
-earns full credit and a draw half. Both seat assignments from each of 64
-matched deals remain in the same block. The highlighted GNN versus
-neural row changes across games. The arrows trace the directions of the
-observed Five-card Draw cycle. The displayed intervals describe
-individual pairings.</figcaption>
-</figure>
+<p>Each pairing keeps both seat assignments from each of 64 matched
+deals in the same resampling block. In the opening matrix, follow the
+highlighted GNN versus neural row across games before reading the fitted
+scores.</p>
 <figure id="fig:study-head-to-head">
 <a class="figure-full-size-link" href="../figures/study_head_to_head.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 18, Head-to-head results from the committed benchmark study."><img src="../figures/study_head_to_head.png"
 alt="Separate panels show Elo-scale policy ratings and pointwise intervals from resampling duplicate deals. A separately labeled percentage axis shows three direct Five-card Draw intervals against fifty percent even score." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
@@ -812,9 +793,9 @@ both seat assignments and all pairs. The dashed line marks the
 within-game rating center. Each fit summarizes its own
 roster.</figcaption>
 </figure>
-<h2 data-number="11.3"
+<h2 data-number="13.3"
 id="robustness-across-independent-checkpoints-held-out-deals-and-peer-rosters"><span
-class="header-section-number">11.3</span> Robustness across independent
+class="header-section-number">13.3</span> Robustness across independent
 checkpoints, held-out deals, and peer rosters</h2>
 <p>The extension compares 4 independently trained neural checkpoints per
 game. Each checkpoint used 96 training episodes. The focal evaluation
@@ -888,9 +869,9 @@ comparator, and segment widths show their shares. Means use each game’s
 native payoff. Counts describe the tested checkpoints, and blank cells
 denote untested conditions.</figcaption>
 </figure>
-<h2 data-number="11.4"
+<h2 data-number="13.4"
 id="head-to-head-rating-sensitivity-at-measured-trainable-parameter-counts"><span
-class="header-section-number">11.4</span> Head-to-head rating
+class="header-section-number">13.4</span> Head-to-head rating
 sensitivity at measured trainable parameter counts</h2>
 <p>The expanded head-to-head study simulated 28,160 distinct
 seat-swapped episodes across 5 eligible two-seat games. fig. <a
@@ -912,9 +893,9 @@ Points can coincide. Segments show the observed minimum and maximum
 ratings across fits, and dashed lines mark the rating centers. The GNN’s
 fixed tensor cell count appears separately.</figcaption>
 </figure>
-<h2 data-number="11.5"
+<h2 data-number="13.5"
 id="held-out-learning-curves-and-the-size-of-the-adaptive-model-families"><span
-class="header-section-number">11.5</span> Held-out learning curves and
+class="header-section-number">13.5</span> Held-out learning curves and
 the size of the adaptive model families</h2>
 <p>The study evaluates 10 decision games and 15 game and seat
 configurations. Each trainable arm uses 3 independent training runs per
@@ -1019,9 +1000,9 @@ runs and 32 shared held-out deals per configuration. Peers use
 stochastic rules, with matched solo layouts for Klondike. The intervals
 apply to individual checkpoints on this shared schedule.</figcaption>
 </figure>
-<h3 data-number="11.5.1"
+<h3 data-number="13.5.1"
 id="recorded-payoffs-within-training-seeds-and-deals"><span
-class="header-section-number">11.5.1</span> Archived payoffs by training
+class="header-section-number">13.5.1</span> Archived payoffs by training
 seed and deal block</h3>
 <p>The archived learning diagnostic compares every recorded seat payoff
 with the payoff of fixed GNN for the same configuration, seed, deal, and
@@ -1111,9 +1092,9 @@ learnable coordinates after column normalization. Each neural weight and
 bias is both a stored scalar and an independent parameter. Fixed GNN
 stores the same tensor cells as joint A/B and fits none.</figcaption>
 </figure>
-<h2 data-number="11.6"
+<h2 data-number="13.6"
 id="decision-latency-and-model-size-on-matched-visible-workloads"><span
-class="header-section-number">11.6</span> Decision latency and model
+class="header-section-number">13.6</span> Decision latency and model
 size on matched visible workloads</h2>
 <p>The cost receipt profiles 5 policies over 15 configurations and
 records 50,260 policy decisions. Candidates within a configuration
@@ -1140,9 +1121,9 @@ count is shared across the studied seat counts of its game. The latency
 percentiles describe the warmed workload on the recorded
 machine.</figcaption>
 </figure>
-<h2 data-number="11.7"
+<h2 data-number="13.7"
 id="dealer-rules-shoe-composition-and-expected-returns-in-blackjack-and-baccarat"><span
-class="header-section-number">11.7</span> Dealer rules, shoe
+class="header-section-number">13.7</span> Dealer rules, shoe
 composition, and expected returns in Blackjack and Baccarat</h2>
 <p>Blackjack has two evidence paths. The dealer calculation enumerates
 draws with the stand-on-soft-seventeen rule. Its finite-shoe calculation
@@ -1222,9 +1203,9 @@ mark draw and stand. The rule specifies the action upon reaching each
 cell. Expected wager returns also depend on the probability of reaching
 that cell and on terminal payouts.</figcaption>
 </figure>
-<h2 data-number="11.8"
+<h2 data-number="13.8"
 id="small-game-strategic-oracles-and-exact-poker-hand-class-frequencies"><span
-class="header-section-number">11.8</span> Small-game strategic oracles
+class="header-section-number">13.8</span> Small-game strategic oracles
 and exact poker hand-class frequencies</h2>
 <p>Kuhn poker has an analytic value of <span
 class="math inline">\(-1/18\)</span> for the first seat under the
@@ -1313,9 +1294,9 @@ the denominators below give the enumerated set totals. Equity at
 specified holdings requires its own conditioning and
 enumeration.</figcaption>
 </figure>
-<h2 data-number="11.9"
+<h2 data-number="13.9"
 id="war-stopping-behavior-and-empirical-diagnostics-for-deck-shuffles"><span
-class="header-section-number">11.9</span> War stopping behavior and
+class="header-section-number">13.9</span> War stopping behavior and
 empirical diagnostics for deck shuffles</h2>
 <p>The War simulator detects cycles by tracking repeated complete
 pre-battle positions under its deterministic pickup rule. In the
@@ -1341,7 +1322,7 @@ Both panels show descriptive sample summaries.</figcaption>
 counts at each position to the deck’s declared multiplicities. It
 reports the ratio of the largest per-position discrepancy statistic to
 the recorded threshold. The largest ratio across decks is 0.74486, for
-Tarot, below the threshold in the validation atlas fig. <a href="index.html#fig:validation-atlas">3</a>. The check also verifies repeated-key
+Tarot, below the threshold in the validation atlas fig. <a href="index.html#fig:validation-atlas">5</a>. The check also verifies repeated-key
 reproducibility and the unchanged deck stream when seat-stream requests
 are reordered. Position counts can miss dependence among cards within a
 shuffle. Small-deck permutation tests and exact preservation checks

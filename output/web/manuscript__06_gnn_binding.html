@@ -646,12 +646,12 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="9" id="sec:gnn-binding"><span
-class="header-section-number">9</span> Executable GNN models for
+<h1 data-number="11" id="sec:gnn-binding"><span
+class="header-section-number">11</span> Executable GNN models for
 forecasts and legal decisions</h1>
-<h2 data-number="9.1"
+<h2 data-number="11.1"
 id="what-a-gnn-declaration-fixes-about-variables-factors-and-action-semantics"><span
-class="header-section-number">9.1</span> What a GNN declaration fixes
+class="header-section-number">11.1</span> What a GNN declaration fixes
 about variables, factors, and action semantics</h2>
 <p>Generalized Notation Notation represents a generative model as a
 structured text document. The original proposal connects linguistic,
@@ -661,7 +661,7 @@ data-cites="smekal2023gnn">(<a href="index.html#ref-smekal2023gnn" role="doc-bib
 implementation, the document declares a model name, state space,
 connections, parameterization, time, and ontology annotations. The
 <code>Equations</code> section describes the model for readers. The
-renderer implements the inference algorithm in sec. <a href="index.html#sec:active-inference">8</a>. The Cardference-specific extension,
+renderer implements the inference algorithm in sec. <a href="index.html#sec:active-inference">10</a>. The Cardference-specific extension,
 <code>CardGameBinding</code>, uses the <code>cards:</code> namespace to
 record the game, deck description, focal seat, and declared sources of
 the likelihood, transition, and preference arrays. The engine still owns
@@ -710,10 +710,10 @@ with control columns in model factor order, including singleton columns
 for factors with no declared control. Reporting this table makes the
 entries of <span class="math inline">\(E\)</span> interpretable
 independently of engine action IDs. Engine legality is applied at the
-actual decision as described in sec. <a href="index.html#sec:active-inference">8</a>.</p>
-<h2 data-number="9.2"
+actual decision as described in sec. <a href="index.html#sec:active-inference">10</a>.</p>
+<h2 data-number="11.2"
 id="how-shipped-model-documents-specialize-the-full-game-interface"><span
-class="header-section-number">9.2</span> How shipped model documents
+class="header-section-number">11.2</span> How shipped model documents
 specialize the full game interface</h2>
 <p>Every registered game with player decisions has a shipped play
 profile. Each GNN document declares its complete <span
@@ -749,7 +749,7 @@ the observation categories, the base priors <span
 class="math inline">\(D_0,D_1\)</span> index the factor states, and the
 policy prior <span class="math inline">\(E\)</span> follows the control
 order in the transition slices. Together these arrays support the
-opening queen calculation in eq. <a href="index.html#eq:aif-kuhn-play-forecast">23</a>. sec. <a href="index.html#sec:gnn-supplement">15</a> links the executable declaration and
+opening queen calculation in eq. <a href="index.html#eq:aif-kuhn-play-forecast">23</a>. sec. <a href="index.html#sec:gnn-supplement">17</a> links the executable declaration and
 demonstrates how to read a named transition slice, reproduce the score
 ordering of the two openings, and use the fixed and adaptive
 profiles.</p>
@@ -824,11 +824,11 @@ to the separate single-factor path. The binding receipt retains both the
 declaration and the effective derivation metadata, including the
 opponent policy name when present. Model Lab labels these probes
 separately from the play profiles. The trajectory audit follows the
-profiles used during play. fig. <a href="index.html#fig:game-capabilities">5</a>
+profiles used during play. fig. <a href="index.html#fig:game-capabilities">7</a>
 relates that coverage to the game catalog and classical evidence.</p>
-<h2 data-number="9.3"
+<h2 data-number="11.3"
 id="reading-a-runtime-tensor-and-its-base-prior-predictions"><span
-class="header-section-number">9.3</span> Reading bound tensors and
+class="header-section-number">11.3</span> Reading bound tensors and
 predictions before observing a hand</h2>
 <p>Model Lab selects the shipped documents by expected byte digest,
 parses the verified snapshot, and invokes the same game-specific binding
@@ -867,9 +867,9 @@ semantics also requires the independently reported shape, axis labels,
 and binding provenance. The tensor digest and the document digest
 identify different byte sequences.</p>
 <figure id="fig:model-tensor-atlas">
-<a class="figure-full-size-link" href="../figures/model_tensor_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Conditional distributions in the analytical GNN probes."><img src="../figures/model_tensor_atlas.png"
+<a class="figure-full-size-link" href="../figures/model_tensor_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Conditional distributions in the analytical GNN probes."><img src="../figures/model_tensor_atlas.png"
 alt="Four conditional tables from analytical GNN probes use a shared probability scale. Kuhn and Baccarat show outcome likelihoods at fixed states. Blackjack outlines hard sixteen in a hit transition matrix and labels its bust probability. Leduc shows the identity likelihood from the modeled board rank to its observation." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 9: Conditional distributions in
+<figcaption>Figure 11: Conditional distributions in
 the analytical GNN probes. The rows give observations or next states,
 and the columns give the conditioning state. Kuhn conditions on the
 public betting node with focal queen and opponent jack fixed. Blackjack
@@ -879,7 +879,7 @@ category to its observation. Baccarat gives settlement by wager for a
 resolved tie. Color encodes probability on the same scale across these
 deterministic runtime tensor slices.</figcaption>
 </figure>
-<p>The slices in fig. <a href="#fig:model-tensor-atlas">9</a> retain
+<p>The slices in fig. <a href="#fig:model-tensor-atlas">11</a> retain
 each model’s variable order. A selected view exposes the pattern of an
 actual runtime column or matrix, while the export permits checking the
 unshown slices. In the blackjack hand transition, for example, the
@@ -887,9 +887,9 @@ previous hand, round phase, and hit-or-stand control have separate axes.
 The hand labels distinguish hard and soft totals that share a numerical
 value.</p>
 <figure id="fig:play-transition-atlas">
-<a class="figure-full-size-link" href="../figures/play_transition_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Declared forecasts in the playable GNN models."><img src="../figures/play_transition_atlas.png"
+<a class="figure-full-size-link" href="../figures/play_transition_atlas.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, Declared forecasts in the playable GNN models."><img src="../figures/play_transition_atlas.png"
 alt="One three-by-three forecast transition slice per playable GNN model. Columns show adverse, balanced, and favorable latent outlook. Rows name the game&#x27;s next forecast categories. Each panel fixes the first listed move class and neutral cue. The printed probabilities are rounded." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 10: Declared forecasts in the
+<figcaption>Figure 12: Declared forecasts in the
 playable GNN models. Each panel fixes the first listed move class under
 the neutral cue. Read down a column for the distribution over successor
 consequence categories conditional on the current latent outlook. Cell
@@ -898,7 +898,7 @@ Lab, and the text rounds them for comparison. Each column belongs to a
 deterministic model tensor, with categories for ordinal decision
 value.</figcaption>
 </figure>
-<p>In fig. <a href="#fig:play-transition-atlas">10</a>, each column is
+<p>In fig. <a href="#fig:play-transition-atlas">12</a>, each column is
 the forecast distribution after a specified control and cue, conditional
 on the latent outlook. The consequence modality reads this factor
 through an identity likelihood. A uniform weight vector represents
@@ -932,9 +932,9 @@ model’s initial observation distribution is. It is a different quantity
 from the mutual information in the policy score and from the posterior
 uncertainty of an opponent’s card at a specific decision.</p>
 <figure id="fig:base-prior-predictive">
-<a class="figure-full-size-link" href="../figures/base_prior_predictive.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 11, Predicted observations under the analytical probes’ base factor priors."><img src="../figures/base_prior_predictive.png"
+<a class="figure-full-size-link" href="../figures/base_prior_predictive.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, Predicted observations under the analytical probes’ base factor priors."><img src="../figures/base_prior_predictive.png"
 alt="The diagram weights likelihood A by base latent priors D and sums over latent states. For each modality, a strip shows the resulting observation probabilities, a dot shows entropy in bits, and a separate column gives the positive category count over the total. The Leduc board prior is concentrated on no card yet." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 11: Predicted observations under
+<figcaption>Figure 13: Predicted observations under
 the analytical probes’ base factor priors. Each strip shows one modality
 in tensor order. Gray marks positions outside its category list, and
 white marks categories with zero probability. The points give Shannon
@@ -944,14 +944,14 @@ the category for no board card yet. These predictions marginalize the
 likelihood before conditioning on a hand or applying a
 policy.</figcaption>
 </figure>
-<p>In fig. <a href="#fig:base-prior-predictive">11</a>, modalities with
+<p>In fig. <a href="#fig:base-prior-predictive">13</a>, modalities with
 a deterministic initial readout contrast with modalities whose initial
 prediction spreads probability over categories. The same model may yield
 a concentrated posterior after the focal player’s hand is observed. That
-update uses the conditioned inference path in sec. <a href="index.html#sec:active-inference">8</a>.</p>
-<h2 data-number="9.4"
+update uses the conditioned inference path in sec. <a href="index.html#sec:active-inference">10</a>.</p>
+<h2 data-number="11.4"
 id="how-pinned-parsing-and-backend-checks-establish-structural-and-numerical-agreement"><span
-class="header-section-number">9.4</span> How pinned parsing and backend
+class="header-section-number">11.4</span> How pinned parsing and backend
 checks establish structural and numerical agreement</h2>
 <p>The application verifies each shipped GNN document’s byte digest and
 parses it with the pinned upstream
@@ -977,12 +977,12 @@ agreement in state posteriors, policy probabilities, signed expected
 free energy, and propagated priors. For the analytical examples, the
 binding derives arrays under the specified game assumptions. The
 seat-level audit separately checks decisions using live game
-observations and legal moves figs. <a href="index.html#fig:model-inference-audit">7</a>, <a
-href="#fig:gnn-execution-paths">12</a>.</p>
+observations and legal moves figs. <a href="index.html#fig:model-inference-audit">9</a>, <a
+href="#fig:gnn-execution-paths">14</a>.</p>
 <figure id="fig:gnn-execution-paths">
-<a class="figure-full-size-link" href="../figures/gnn_execution_paths.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 12, How Cardference runs and checks a GNN declaration."><img src="../figures/gnn_execution_paths.png"
+<a class="figure-full-size-link" href="../figures/gnn_execution_paths.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 14, How Cardference runs and checks a GNN declaration."><img src="../figures/gnn_execution_paths.png"
 alt="The default path parses shipped GNN bytes with the pinned upstream reader, then binds the card-game model for NumPy and Model Lab. The conformance gate compares with a local reference reader and tests both bindings on synthetic observations. Separate fixed-play and analytical fixtures compare the optional pymdp backend with NumPy." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 12: How Cardference runs and
+<figcaption>Figure 14: How Cardference runs and
 checks a GNN declaration. The application reads verified document bytes
 with the pinned upstream parser. Cardference binds the parsed structure
 and parameters with the card-game metadata, and NumPy updates beliefs

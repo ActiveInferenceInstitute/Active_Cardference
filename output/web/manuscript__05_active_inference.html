@@ -646,12 +646,12 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="8" id="sec:active-inference"><span
-class="header-section-number">8</span> How beliefs and preferences shape
-legal move choices</h1>
-<h2 data-number="8.1"
+<h1 data-number="10" id="sec:active-inference"><span
+class="header-section-number">10</span> How beliefs and preferences
+shape legal move choices</h1>
+<h2 data-number="10.1"
 id="from-declared-categorical-factors-to-the-posterior-belief-at-a-decision"><span
-class="header-section-number">8.1</span> From declared categorical
+class="header-section-number">10.1</span> From declared categorical
 factors to the posterior belief at a decision</h2>
 <p>The game engine defines which information reaches a seat. The agent
 then encodes that projection as observations of a partially observable
@@ -672,7 +672,7 @@ each successor factor depends on a subset <span
 class="math inline">\(\mathcal B_f\)</span> of the preceding state. The
 play and learning experiments execute these calculations in
 Cardference’s NumPy backend. The backend receives bound arrays and the
-encoded observation from the agent sec. <a href="index.html#sec:gnn-binding">9</a>.</p>
+encoded observation from the agent sec. <a href="index.html#sec:gnn-binding">11</a>.</p>
 <div class="table-scroll" role="region" tabindex="0" aria-label="Scrollable table: Table 2: Notation at the game and inference boundaries. The seat record \(q_i(h)\) describes information delivered by…"><table id="tbl:cardference-notation" data-responsive-table="true">
 <caption>Table 2: Notation at the game and inference boundaries. The
 seat record <span class="math inline">\(q_i(h)\)</span> describes
@@ -820,9 +820,9 @@ dependence. Agreement with a joint enumeration from the supplied product
 prior measures the current update under that prior <span
 class="citation" data-cites="wainwright2008variational">(<a href="index.html#ref-wainwright2008variational" role="doc-biblioref">Wainwright
 and Jordan 2008</a>)</span>.</p>
-<h2 data-number="8.2"
+<h2 data-number="10.2"
 id="base-priors-conditioned-initialization-and-exact-marginal-checks"><span
-class="header-section-number">8.2</span> Base priors, conditioned
+class="header-section-number">10.2</span> Base priors, conditioned
 initialization, and exact marginal checks</h2>
 <p>The static <span class="math inline">\(D\)</span> arrays hold base
 factor marginals. At a first decision the renderer uses an explicit
@@ -901,9 +901,9 @@ These comparisons establish arithmetic agreement for the fixed
 trajectories. Calibration against physical hidden state or performance
 against other policies requires a separate experiment.</p>
 <figure id="fig:model-inference-audit">
-<a class="figure-full-size-link" href="../figures/model_inference_audit.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Arithmetic checks on fixed focal decisions."><img src="../figures/model_inference_audit.png"
+<a class="figure-full-size-link" href="../figures/model_inference_audit.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 9, Arithmetic checks on fixed focal decisions."><img src="../figures/model_inference_audit.png"
 alt="Stacked bars count initial and later focal decisions by game. A table compares runtime and reference arithmetic through the maximum prior, posterior, score, and policy-probability discrepancies at the recorded precision. The reference uses previous runtime beliefs for propagation and current ones for rescoring." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 7: Arithmetic checks on fixed
+<figcaption>Figure 9: Arithmetic checks on fixed
 focal decisions. The bars count initial and later decisions in each
 game. The reference computes the propagated prior from the previous
 runtime belief and its executed control, then enumerates the declared
@@ -915,9 +915,9 @@ probability at the receipt’s recorded precision. These are fixed-case
 discrepancies.</figcaption>
 </figure>
 <figure id="fig:model-belief-trajectories">
-<a class="figure-full-size-link" href="../figures/model_belief_trajectories.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, Forecast updates on the first fixed trajectory with a later focal decision in each named game."><img src="../figures/model_belief_trajectories.png"
+<a class="figure-full-size-link" href="../figures/model_belief_trajectories.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 10, Forecast updates on the first fixed trajectory with a later focal decision in each named game."><img src="../figures/model_belief_trajectories.png"
 alt="Runtime posterior lines and hollow joint-reference markers show forecast probabilities for Hanabi, Hearts, Klondike, and UNO. Ticks identify the model initializer or the preceding move class and cue used to propagate the prior." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 8: Forecast updates on the first
+<figcaption>Figure 10: Forecast updates on the first
 fixed trajectory with a later focal decision in each named game. Lines
 give runtime posterior percentages by declared forecast category. Hollow
 markers give the independently enumerated marginals at the same
@@ -927,15 +927,15 @@ the transition tensor. These are conditional paths on the recorded
 deals.</figcaption>
 </figure>
 <p>The coverage summary in fig. <a
-href="#fig:model-inference-audit">7</a> and the example paths in fig. <a
-href="#fig:model-belief-trajectories">8</a> come from
+href="#fig:model-inference-audit">9</a> and the example paths in fig. <a
+href="#fig:model-belief-trajectories">10</a> come from
 <code>src/gnn_cards/validation/golden/model_inference_audit.json</code>.
 The receipt records the model and rule digests, game, seat count, phase,
 concrete move, and reference and runtime marginals for each case.</p>
-<h2 data-number="8.3"
+<h2 data-number="10.3"
 id="how-preferences-and-information-gain-contribute-to-policy-scores"><span
-class="header-section-number">8.3</span> How preferences and information
-gain contribute to policy scores</h2>
+class="header-section-number">10.3</span> How preferences and
+information gain contribute to policy scores</h2>
 <p>Under a given policy, let <span class="math inline">\(q(s)\)</span>
 be the predictive state distribution for a future step and let <span
 class="math inline">\(q_m(o)=\sum_s q(s)A_m(o\mid s^{\mathcal
@@ -1069,9 +1069,9 @@ as its objective. The separate single-factor
 from eq. <a href="#eq:aif-efe">18</a>, leaving the risk term and its
 predictive entropy. These variants implement distinct objectives and are
 identified separately in comparisons.</p>
-<h2 data-number="8.4"
+<h2 data-number="10.4"
 id="the-executable-kuhn-forecast-from-a-private-rank-to-a-legal-move"><span
-class="header-section-number">8.4</span> The executable Kuhn forecast
+class="header-section-number">10.4</span> The executable Kuhn forecast
 from a private rank to a legal move</h2>
 <p>The graphical abstract fig. <a href="index.html#fig:inference-atlas">2</a>
 shows the route from observation to choice. The executable arrays are
@@ -1134,10 +1134,10 @@ bet. Both choices agree with the recorded audit fig. <a href="index.html#fig:in
 <p>The rows of <span class="math inline">\(B_1\)</span> here describe
 model categories for losing chips, small or no change, and gaining
 chips. They are predictive outputs of the declaration. Realized payoffs
-come from the betting sequence and the game’s settlement rule secs. <a href="index.html#sec:gnn-binding">9</a>, <a href="index.html#sec:classical-results">11</a>.</p>
-<h2 data-number="8.5"
+come from the betting sequence and the game’s settlement rule secs. <a href="index.html#sec:gnn-binding">11</a>, <a href="index.html#sec:classical-results">13</a>.</p>
+<h2 data-number="10.5"
 id="what-a-bet-reveals-under-an-explicit-opponent-model"><span
-class="header-section-number">8.5</span> How an opponent’s bet changes
+class="header-section-number">10.5</span> How an opponent’s bet changes
 the reference belief</h2>
 <p>Suppose the focal player holds a queen. The remaining two ranks, jack
 and king, are initially equiprobable for the opponent because the deal
@@ -1183,9 +1183,9 @@ opening</a> uses the ordinal outlook distribution and the legal-move
 forecast. The analytical threshold applies to a subsequent decision
 facing a bet, with an opponent strategy and payoff rule stated
 explicitly.</p>
-<h2 data-number="8.6"
+<h2 data-number="10.6"
 id="where-legal-masks-planning-horizons-and-parameter-learning-enter"><span
-class="header-section-number">8.6</span> Where legal masks, planning
+class="header-section-number">10.6</span> Where legal masks, planning
 horizons, and parameter learning enter</h2>
 <p>The GNN agent ranks fixed-horizon policies and chooses the first
 whose initial control decodes to an enabled game action. The chosen
@@ -1242,9 +1242,9 @@ actions, with no backward smoothing over later observations or hidden
 card labels from the engine. Episode reset restores the belief prior and
 retains learned counts. Learning comparisons therefore depend on
 exposure order and episode boundaries as well as the model.</p>
-<h2 data-number="8.7"
+<h2 data-number="10.7"
 id="learning-likelihoods-and-transitions-in-the-factorized-gnn-play-models"><span
-class="header-section-number">8.7</span> Learning likelihoods and
+class="header-section-number">10.7</span> Learning likelihoods and
 transitions in the factorized GNN play models</h2>
 <p>The fixed and learning agents use the same GNN declaration,
 observation encoder, control map, and NumPy inference. The learning
