@@ -80,7 +80,11 @@ payoff lies below zero while the adjusted test stays above its threshold.
 The focal matrix marks the adjusted decision and the native-unit plates
 show the pointwise intervals.
 
-![Where does substituting a policy change the mean payoff relative to deterministic rules? Each cell is a candidate-minus-rule difference averaged over every focal seat in {{STUDY_FOCAL_DEALS_PER_CONFIG}} matched deal blocks for that configuration. Nonfocal seats use stochastic rules, with matched solo layouts for Klondike. Payoffs use the listed native units, including percentage points for completion. A dot marks a contrast that meets the within-configuration Holm threshold. The footer counts mean differences by sign across configurations with different outcomes. Pointwise intervals appear in the accompanying native-unit plates.](../../output/figures/strategy_focal_abstract.png){#fig:strategy-focal-abstract}
+For each configuration the opening matrix averages over all focal
+seats in {{STUDY_FOCAL_DEALS_PER_CONFIG}} matched deal blocks. Klondike
+uses paired solo layouts. The sign counts in the footer summarize the
+direction of differences across configurations. See the native-unit
+plots for pointwise intervals.
 
 ![Focal payoff differences from Baccarat through Hanabi. Each point averages the candidate's payoff minus deterministic rules across matched seats and {{STUDY_FOCAL_DEALS_PER_CONFIG}} deal blocks. Rows identify policies and each horizontal axis uses the named game's native unit. Bars are pointwise percentile intervals resampling complete deals. Other seats use stochastic rules. The continuation gives Hearts through UNO under the same comparison.](../../output/figures/study_paired_payoffs.png){#fig:study-paired-payoffs}
 
@@ -116,7 +120,10 @@ episodes and lost {{STUDY_UNO_GNN_LOSSES}} against the neural policy. The
 focal UNO experiment instead compares each policy while keeping the
 stochastic peer fixed. The two results answer different questions.
 
-![How much score did each policy earn against a particular opponent? Rows identify the policy pair and columns the game. Dots give the first policy's observed share of points and lines give pointwise confidence intervals resampled by deal. A win earns full credit and a draw half. Both seat assignments from each of {{STUDY_RATING_DEALS_PER_PAIR}} matched deals remain in the same block. The highlighted GNN versus neural row changes across games. The arrows trace the directions of the observed Five-card Draw cycle. The displayed intervals describe individual pairings.](../../output/figures/strategy_matchup_abstract.png){#fig:strategy-matchup-abstract}
+Each pairing keeps both seat assignments from each of
+{{STUDY_RATING_DEALS_PER_PAIR}} matched deals in the same resampling
+block. In the opening matrix, follow the highlighted GNN versus neural
+row across games before reading the fitted scores.
 
 ![Head-to-head results from the committed benchmark study. Points place each policy on the horizontal Elo scale using a separate Bradley–Terry fit for each eligible two-seat game. A win earns full credit and a tie half. Bars give pointwise confidence intervals from refitting after resampling complete deals with both seat assignments and all pairs. The dashed line marks the within-game rating center. Each fit summarizes its own roster.](../../output/figures/study_head_to_head.png){#fig:study-head-to-head}
 

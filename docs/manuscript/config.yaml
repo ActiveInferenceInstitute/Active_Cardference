@@ -14,6 +14,8 @@ paper:
   frontmatter:
     - "front_engine.md"
     - "front_inference.md"
+    - "front_focal.md"
+    - "front_matchup.md"
 
 authors:
   - name: "Daniel Ari Friedman"

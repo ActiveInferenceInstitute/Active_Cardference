@@ -1,5 +1,13 @@
 # Manuscript figure catalogue
 
+## Reading the opening sequence
+
+The [page guide](../README.md#read-the-illustrated-source-edition) follows a private observation through legal policy scores, then changes the question to measured play. The focal matrix reports payoff changes in each game’s own units. The matchup matrix reports shares of points and preserves paired seat assignments. The underlying benchmark and model records remain separate.
+
+The [figure receipt](../../../output/figures/figure_receipt.json) binds the generated cover and four figures by digest. The [opening-page test](../../../tests/test_opening_figures.py) verifies those bytes, page order, alternative text and unique figure labels before rendering.
+
+## Figure inventory
+
 Each link opens the full-size figure used in the paper. The [figure registry](../../../output/figures/figure_registry.json) records the figure labels and alternative text. The [figure receipt](../../../output/figures/figure_receipt.json) records the inputs, plotting environment, and output digests. The [rendering guide](rendering_pipeline.md) describes how the paper is rebuilt from these inputs.
 
 ## Orientation and methods
