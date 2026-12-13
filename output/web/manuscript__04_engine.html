@@ -646,12 +646,12 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="7" id="sec:engine"><span
-class="header-section-number">7</span> From game rules and legal moves
+<h1 data-number="9" id="sec:engine"><span
+class="header-section-number">9</span> From game rules and legal moves
 to replayable play</h1>
-<h2 data-number="7.1"
+<h2 data-number="9.1"
 id="how-rule-transitions-produce-events-that-reconstruct-an-episode"><span
-class="header-section-number">7.1</span> How rule transitions produce
+class="header-section-number">9.1</span> How rule transitions produce
 events that reconstruct an episode</h2>
 <p>The engine separates declared game metadata, rule hooks, and reusable
 card operations (fig. <a href="index.html#fig:engine-atlas">1</a>). A flat game
@@ -742,10 +742,10 @@ while a rerun uses the current transition code and agent implementations
 to generate new events. Policy comparisons therefore retain the rule,
 policy, and chance-stream identities needed to regenerate outcomes,
 alongside the ordered payoff evidence needed to recompute the reported
-statistics sec. <a href="index.html#sec:benchmark-methods">10</a>.</p>
-<h2 data-number="7.2"
+statistics sec. <a href="index.html#sec:benchmark-methods">12</a>.</p>
+<h2 data-number="9.2"
 id="what-the-acting-seat-and-opponent-learn-during-a-private-draw"><span
-class="header-section-number">7.2</span> What the acting seat and
+class="header-section-number">9.2</span> What the acting seat and
 opponent learn during a private draw</h2>
 <p>The core projection distinguishes access to a zone’s size, its top
 card, and all its cards. An owner grant gives the owner the contents and
@@ -780,12 +780,12 @@ reveals both remaining hands and uses the shared five-card evaluator.
 The tests in <code>tests/games/test_draw_five_game.py</code> exercise
 these branches, check conservation, and compare the opponent’s decision
 history with the hidden hand and muck.</p>
-<h2 data-number="7.3"
+<h2 data-number="9.3"
 id="private-replacement-and-public-revelation-in-the-two-full-deck-poker-variants"><span
-class="header-section-number">7.3</span> Private replacement and public
+class="header-section-number">9.3</span> Private replacement and public
 revelation in the two full-deck poker variants</h2>
 <p>The same French deck supports two different patterns of information
-acquisition fig. <a href="#fig:poker-rounds">6</a>. In heads-up
+acquisition fig. <a href="#fig:poker-rounds">8</a>. In heads-up
 Five-card Draw, each seat antes and receives a private hand. After the
 opening betting round, the seat chooses a subset of cards to discard,
 including the empty subset to stand pat. Its replacements go into its
@@ -821,9 +821,9 @@ data-cites="southey2005bayes brown2020rebel">(<a href="index.html#ref-southey200
 2005</a>; <a href="index.html#ref-brown2020rebel" role="doc-biblioref">Brown et
 al. 2020</a>)</span>.</p>
 <figure id="fig:poker-rounds">
-<a class="figure-full-size-link" href="../figures/poker_rounds.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, When information becomes available in heads-up fixed-limit poker."><img src="../figures/poker_rounds.png"
+<a class="figure-full-size-link" href="../figures/poker_rounds.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 8, When information becomes available in heads-up fixed-limit poker."><img src="../figures/poker_rounds.png"
 alt="Two ordered phase paths highlight private replacement and the public draw count in Five-card Draw. Texas Hold&#x27;em progressively reveals three, four, then five cards on the shared board, with the nonbutton seat opening after preflop. Either game can end by folding. Diamonds mark phases when cards can be dealt or revealed." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 6: When information becomes
+<figcaption>Figure 8: When information becomes
 available in heads-up fixed-limit poker. The declared phases run left to
 right, with diamonds marking opportunities to deal or reveal cards. In
 Five-card Draw, replacements are private and the draw count is public.
@@ -831,9 +831,9 @@ In Texas Hold’em, the successive board counts are public, hole cards
 stay private until showdown, and the nonbutton seat opens the postflop
 betting rounds. A fold can settle either game early.</figcaption>
 </figure>
-<h2 data-number="7.4"
+<h2 data-number="9.4"
 id="how-the-dashboard-takes-a-human-decision-through-the-episode-runner"><span
-class="header-section-number">7.4</span> How the dashboard takes a human
+class="header-section-number">9.4</span> How the dashboard takes a human
 decision through the episode runner</h2>
 <p>The dashboard opens a registered game at a supported seat count and
 pauses the episode runner at a human decision. It renders rule-projected
@@ -880,9 +880,9 @@ and whether the visible evidence follows the rule declaration. Automated
 seats run selectable policies where the game permits them. Interactive
 sessions are demonstrations. The committed validation records come from
 their own enumerators, simulators, and engine checks.</p>
-<h2 data-number="7.5"
+<h2 data-number="9.5"
 id="separate-chance-and-agent-streams-for-replay-and-coupled-comparisons"><span
-class="header-section-number">7.5</span> Separate chance and agent
+class="header-section-number">9.5</span> Separate chance and agent
 streams for replay and coupled comparisons</h2>
 <p><code>core/rng.py</code> implements the in-place-swap form of
 Fisher–Yates on a copy of the input sequence, following Durstenfeld’s

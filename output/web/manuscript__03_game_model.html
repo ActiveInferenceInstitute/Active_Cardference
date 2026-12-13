@@ -646,12 +646,12 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="6" id="sec:game-model"><span
-class="header-section-number">6</span> Extensive games, private cards,
+<h1 data-number="8" id="sec:game-model"><span
+class="header-section-number">8</span> Extensive games, private cards,
 and seat information</h1>
-<h2 data-number="6.1"
+<h2 data-number="8.1"
 id="card-types-physical-instances-and-the-histories-that-place-them"><span
-class="header-section-number">6.1</span> Card types, physical instances,
+class="header-section-number">8.1</span> Card types, physical instances,
 and the histories that place them</h2>
 <p>An extensive-form description separates the game history, the next
 actor, and the information available when that actor chooses. This is
@@ -732,9 +732,9 @@ house-banked game can give the seated players an aggregate nonzero
 payoff because a bank outside the seat vector receives the other side of
 the transfer. The payoff convention belongs in the game declaration
 before policies are compared.</p>
-<h2 data-number="6.2"
+<h2 data-number="8.2"
 id="a-modular-catalog-joins-deck-recipes-to-the-games-that-consume-them"><span
-class="header-section-number">6.2</span> A modular catalog joins deck
+class="header-section-number">8.2</span> A modular catalog joins deck
 recipes to the games that consume them</h2>
 <p>The deck registry describes what can exist at the table. The game
 registry describes what those cards can do. A recipe can list cards
@@ -766,7 +766,7 @@ availability are separate properties.</p>
 </div>
 <p><a href="#def:catalog-binding">Definition 3</a> separates the
 relation from the rules that execute a game. The catalog in fig. <a
-href="#fig:deck-game-map">4</a> includes packaged recipes and inline
+href="#fig:deck-game-map">6</a> includes packaged recipes and inline
 expressions referenced by games. Blackjack and Baccarat choose different
 repetitions of the French deck, and the Piquet and Euchre recipes filter
 it without an associated game module. Kuhn and Leduc enumerate smaller
@@ -776,9 +776,9 @@ include colored action cards and the separate wild types. The recipe
 provides stock composition. The selected game defines which cards are
 visible, which moves they permit, and how they affect payoff.</p>
 <figure id="fig:deck-game-map">
-<a class="figure-full-size-link" href="../figures/deck_game_map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 4, Deck recipes and their game bindings."><img src="../figures/deck_game_map.png"
+<a class="figure-full-size-link" href="../figures/deck_game_map.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 6, Deck recipes and their game bindings."><img src="../figures/deck_game_map.png"
 alt="The deck catalog includes packaged recipes and the inline repeat recipes used for Blackjack and Baccarat. Rows report each composition operation, named parent recipe, distinct card types, physical cards, and the identifiers of consuming games." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 4: Deck recipes and their game
+<figcaption>Figure 6: Deck recipes and their game
 bindings. The catalog groups packaged and inline recipes named in game
 declarations above the other packaged decks. Each row identifies the
 composition operation and any named inputs, resolved counts of distinct
@@ -786,7 +786,7 @@ card types and physical instances, and the consuming game identifiers.
 Repeated decks preserve the type count and increase the number of
 instances.</figcaption>
 </figure>
-<p>The game view in fig. <a href="#fig:game-capabilities">5</a>
+<p>The game view in fig. <a href="#fig:game-capabilities">7</a>
 separates supported seat counts and executable rules from shipped GNN
 documents and the scope of the committed evidence. Hanabi and UNO have
 declared seat ranges, while Hearts uses a fixed competitive table and
@@ -794,9 +794,9 @@ Klondike a solo configuration. These counts describe the implemented
 variants. A broader rule set can change the state space or legal
 decisions even when it uses the same deck.</p>
 <figure id="fig:game-capabilities">
-<a class="figure-full-size-link" href="../figures/game_capabilities.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 5, Engine support, GNN play declarations, and validation coverage by registered game."><img src="../figures/game_capabilities.png"
+<a class="figure-full-size-link" href="../figures/game_capabilities.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 7, Engine support, GNN play declarations, and validation coverage by registered game."><img src="../figures/game_capabilities.png"
 alt="For each registered game the table gives supported seats and engine status. A circle marks a shipped GNN play model and a diamond a committed game-specific classical record. The audit column counts focal decisions from the fixed trajectories recorded for that game. Dashes mark absent records." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 5: Engine support, GNN play
+<figcaption>Figure 7: Engine support, GNN play
 declarations, and validation coverage by registered game. Rows give
 supported seat counts and engine status. Circles mark shipped GNN play
 models and diamonds mark game-specific classical records. The audit
@@ -804,9 +804,9 @@ column counts focal decisions from the fixed trajectories across the
 recorded seat configurations for each game. Shared hand-ranking and
 shuffle checks are documented in the results.</figcaption>
 </figure>
-<h2 data-number="6.3"
+<h2 data-number="8.3"
 id="information-sets-define-what-a-legal-decision-can-depend-on"><span
-class="header-section-number">6.3</span> Information sets define what a
+class="header-section-number">8.3</span> Information sets define what a
 legal decision can depend on</h2>
 <p>For seat <span class="math inline">\(i\)</span>, let <span
 class="math inline">\(q_i(h)\)</span> contain its rule-permitted
@@ -886,9 +886,9 @@ game’s actual rules <span class="citation"
 data-cites="kaelbling1998planning hansen2004dynamic">(<a href="index.html#ref-kaelbling1998planning" role="doc-biblioref">Kaelbling et al.
 1998</a>; <a href="index.html#ref-hansen2004dynamic" role="doc-biblioref">Hansen
 et al. 2004</a>)</span>.</p>
-<h2 data-number="6.4"
+<h2 data-number="8.4"
 id="exact-sampling-distributions-after-visible-cards-are-removed"><span
-class="header-section-number">6.4</span> Exact sampling distributions
+class="header-section-number">8.4</span> Exact sampling distributions
 after visible cards are removed</h2>
 <p>Use <span class="math inline">\(c_t\)</span> for the residual
 multiplicity of type <span class="math inline">\(t\)</span> after
@@ -937,9 +937,9 @@ if draws are modeled as repeated independent samples from the opening
 type proportions. The ordered law supports action-dependent consumption
 of a stock. The unordered law supports tasks such as showdown equity
 when order leaves the hand score unchanged.</p>
-<h2 data-number="6.5"
+<h2 data-number="8.5"
 id="showdown-equity-conditional-on-fixed-holdings-and-a-known-board"><span
-class="header-section-number">6.5</span> Showdown equity conditional on
+class="header-section-number">8.5</span> Showdown equity conditional on
 fixed holdings and a known board</h2>
 <p>The Hold’em evaluator provides a finite enumeration example. Fix
 distinct hole cards <span class="math inline">\(h_A,h_B\)</span> and a

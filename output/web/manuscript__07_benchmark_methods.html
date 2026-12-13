@@ -646,12 +646,12 @@ mjx-container[display="true"] {
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <main id="main-content" tabindex="-1">
-<h1 data-number="10" id="sec:benchmark-methods"><span
-class="header-section-number">10</span> How matched deals and seat
+<h1 data-number="12" id="sec:benchmark-methods"><span
+class="header-section-number">12</span> How matched deals and seat
 rotation support policy comparisons</h1>
-<h2 data-number="10.1"
+<h2 data-number="12.1"
 id="define-the-game-policies-and-payoff-contrast-before-sampling"><span
-class="header-section-number">10.1</span> Define the game, policies, and
+class="header-section-number">12.1</span> Define the game, policies, and
 payoff contrast before sampling</h2>
 <p>A benchmark starts from a named game declaration, a roster that fills
 its seats, fixed agent and model settings, a root seed, a deal count,
@@ -668,7 +668,7 @@ revisions. The current package uses the pinned upstream GNN parser. The
 conformance gate compares the models produced by both readers and
 repeats the inference calculation on controlled inputs. The benchmark
 estimates describe their recorded execution environments and workloads
-sec. <a href="index.html#sec:gnn-binding">9</a>, tbl. <a href="index.html#tbl:reproduction-artifacts">7</a>.</p>
+sec. <a href="index.html#sec:gnn-binding">11</a>, tbl. <a href="index.html#tbl:reproduction-artifacts">7</a>.</p>
 <p>The comparison conditions on a game, an ordered roster, a model
 source, and an observation and action interface. For strategic
 opponents, changing the roster changes the induced distribution of play.
@@ -706,9 +706,9 @@ rule path for replay and throughput checks. It has no decision at which
 an agent policy can affect settlement. These distinctions follow from
 the rule contracts, independently of how many games the engine or
 dashboard can open.</p>
-<h2 data-number="10.2"
+<h2 data-number="12.2"
 id="compare-policy-families-with-a-matched-focal-tournament"><span
-class="header-section-number">10.2</span> Compare policy families with a
+class="header-section-number">12.2</span> Compare policy families with a
 matched focal tournament</h2>
 <p>The focal tournament fixes the clockwise peer roster relative to the
 candidate. For every independent deal block, it substitutes each
@@ -804,14 +804,14 @@ training variability require independently trained checkpoints <span
 class="citation" data-cites="henderson2018rl agarwal2021rl">(<a href="index.html#ref-henderson2018rl" role="doc-biblioref">Henderson et al.
 2018</a>; <a href="index.html#ref-agarwal2021rl" role="doc-biblioref">Agarwal et
 al. 2021</a>)</span>.</p>
-<p>The opening focal summary fig. <a href="index.html#fig:strategy-focal-abstract">14</a> displays the sign of the
+<p>The opening focal summary fig. <a href="index.html#fig:strategy-focal-abstract">3</a> displays the sign of the
 sample mean in eq. <a href="#eq:focal-block-contrast">33</a> and the
 decision from the recorded Holm procedure. Each game and seat
 configuration defines its own test family. The symbol for zero denotes a
 zero observed contrast. A contrast that does not pass the threshold
 remains unresolved by that test. This view preserves direction across
 outcomes with different meanings and units. The native-unit figure
-fig. <a href="index.html#fig:study-paired-payoffs">15</a> retains the effect
+fig. <a href="index.html#fig:study-paired-payoffs">16</a> retains the effect
 estimates and pointwise intervals for those same contrasts.</p>
 <p>The fixed peer roster defines the environment for the focal estimate.
 A comparison for a population of possible peers would average these
@@ -821,9 +821,9 @@ cross-play payoff tables to select mixtures and train response policies.
 Here each peer roster serves as an experimental condition, with the
 evaluation deals drawn under that condition <span class="citation"
 data-cites="lanctot2017unified">(<a href="index.html#ref-lanctot2017unified" role="doc-biblioref">Lanctot et al. 2017</a>)</span>.</p>
-<h2 data-number="10.3"
+<h2 data-number="12.3"
 id="separate-head-to-head-expected-score-from-native-payoff"><span
-class="header-section-number">10.3</span> Separate head-to-head expected
+class="header-section-number">12.3</span> Separate head-to-head expected
 score from native payoff</h2>
 <p>The study uses a distinct all-pairs round robin in two-seat Kuhn,
 Leduc, Five-card Draw, Texas Hold’em, and UNO. Every sampled game deal
@@ -876,7 +876,7 @@ roster. Matchup-specific differences can remain when policies have
 cyclic advantages. Cooperative team score, solitaire completion,
 automatic rules and house-bank outcomes retain their native estimands.
 Multiplayer configurations retain the focal substitution design.</p>
-<p>The direct matchup matrix fig. <a href="index.html#fig:strategy-matchup-abstract">17</a> shows <span
+<p>The direct matchup matrix fig. <a href="index.html#fig:strategy-matchup-abstract">4</a> shows <span
 class="math inline">\(\widehat S_{ab}=W_{ab}/L_{ab}\)</span> directly,
 with policies <span class="math inline">\(a\)</span> and <span
 class="math inline">\(b\)</span> named in each row and one game per
@@ -897,9 +897,9 @@ directed contrasts together. Selecting a cycle after examining the
 matrix calls for an independent set of deals or a procedure that
 accounts for the search over cycles. The displayed cycle reports the
 observed pair scores.</p>
-<h2 data-number="10.4"
+<h2 data-number="12.4"
 id="separate-training-replication-held-out-deals-and-peer-sensitivity"><span
-class="header-section-number">10.4</span> Separate training replication,
+class="header-section-number">12.4</span> Separate training replication,
 held-out deals, and peer sensitivity</h2>
 <p>The robustness extension repeats the REINFORCE procedure from
 independently initialized weights and training streams. It keeps the
@@ -958,9 +958,9 @@ policy because each fit is relative to its roster. Conditional rating
 intervals resample duplicate deals within a fit. A plotted range across
 the fitted point estimates describes the observed variation across those
 rosters.</p>
-<h3 data-number="10.4.1"
+<h3 data-number="12.4.1"
 id="count-trainable-scalars-for-the-tested-policy-configuration"><span
-class="header-section-number">10.4.1</span> What counts as a trainable
+class="header-section-number">12.4.1</span> What counts as a trainable
 parameter in each tested policy</h3>
 <p>For a neural checkpoint, the capacity count includes the
 input-to-hidden weights, hidden biases, and hidden-to-output weights
@@ -972,9 +972,9 @@ count in this comparison, while their algorithms and encoded features
 still determine behavior. Each rating point is drawn at its exact
 trainable count. A shared coordinate means that multiple policies use
 the same number of trainable scalars.</p>
-<h2 data-number="10.5"
+<h2 data-number="12.5"
 id="compare-a-and-b-learning-at-matched-training-budgets-on-held-out-deals"><span
-class="header-section-number">10.5</span> Compare likelihood and
+class="header-section-number">12.5</span> Compare likelihood and
 transition learning on held-out deals</h2>
 <p>For each game and seat configuration, the learning study trains
 independent replicates of the likelihood-only, transition-only, and
@@ -1011,9 +1011,9 @@ points therefore use correlated observations. A contrast of improvement
 between two budgets would use their difference within each training-run
 and deal pair, preserving those pairs in resampling. Separately plotted
 pointwise intervals quantify uncertainty at each budget.</p>
-<h2 data-number="10.6"
+<h2 data-number="12.6"
 id="compare-policy-cost-under-a-common-visible-decision-workload"><span
-class="header-section-number">10.6</span> Compare policy cost under a
+class="header-section-number">12.6</span> Compare policy cost under a
 common visible decision workload</h2>
 <p>A separate timing experiment uses an eager deal and a seeded
 stochastic rule policy to generate each trajectory. Every candidate
@@ -1059,14 +1059,14 @@ construction, fixed-point state inference and legal action handling add
 separate terms. The cost receipt exposes these workload dimensions and
 reports the game-specific feature work. Parameter storage, measured
 latency and payoff answer separate questions.</p>
-<h2 data-number="10.7"
+<h2 data-number="12.7"
 id="reuse-deck-orders-across-policies-and-rotate-seats-within-each-deal"><span
-class="header-section-number">10.7</span> Reuse deck orders across
+class="header-section-number">12.7</span> Reuse deck orders across
 policies and rotate seats within each deal</h2>
 <figure id="fig:duplicate-design">
-<a class="figure-full-size-link" href="../figures/duplicate_design.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 13, What changes when the same deal is played with seats exchanged?"><img src="../figures/duplicate_design.png"
+<a class="figure-full-size-link" href="../figures/duplicate_design.png" target="_blank" rel="noopener" aria-label="Open full-size Figure 15, What changes when the same deal is played with seats exchanged?"><img src="../figures/duplicate_design.png"
 alt="A heads-up example uses one fixed deck order twice and swaps the policies between seats. The difference between their average payoffs is one contrast per deal block. Bootstrap resampling keeps both seatings together." /><span class="figure-full-size-label" aria-hidden="true">Open full-size figure</span></a>
-<figcaption>Figure 13: What changes when the same
+<figcaption>Figure 15: What changes when the same
 deal is played with seats exchanged? The design diagram follows one
 shuffled deck into both seat assignments. Later draws can differ when
 policies take different actions. Payoffs are averaged over the assigned
@@ -1183,9 +1183,9 @@ class="citation"
 data-cites="glasserman1992guidelines hu2020otherplay">(<a href="index.html#ref-glasserman1992guidelines" role="doc-biblioref">Glasserman and
 Yao 1992</a>; <a href="index.html#ref-hu2020otherplay" role="doc-biblioref">Hu et
 al. 2020</a>)</span>.</p>
-<h2 data-number="10.8"
+<h2 data-number="12.8"
 id="measure-uncertainty-at-the-deal-level-and-record-the-experiment-budget"><span
-class="header-section-number">10.8</span> Measure uncertainty at the
+class="header-section-number">12.8</span> Measure uncertainty at the
 deal level and record the experiment budget</h2>
 <p>The harness reports episode-level payoff dispersion and computes each
 agent’s mean-payoff standard error from deal-block averages. For a
