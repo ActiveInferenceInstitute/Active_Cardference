@@ -15,7 +15,7 @@ See the [benchmark reproduction guide](../benchmarks/reproduction.md),
 
 ## Bundle origin
 
-This portable bundle was generated from [Skills revision fe9ab9a87ed8](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/fe9ab9a87ed866fc9ce06a7bae1dba78f02b6249).
+This portable bundle was generated from [Skills revision bf2042e70430](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/bf2042e70430b9ec5787559c7fca26b87d3c15aa).
 The [install receipt](.aii-skills-install.json) records SHA-256 digests for the exported entry points, references, and license files.
 The [catalog selection](repository-selection.json) lists the reviewed upstream revisions and
 the scope of retained checks. Read each skill's license alongside the enclosing
@@ -31,11 +31,16 @@ your chosen project. Use Python 3.14 or 3.15 and choose `codex`, `claude`, or `p
 skills_source=/path/to/aii-active-inference-skills
 project=/path/to/your-project
 target=codex
-test "$(git -C "$skills_source" rev-parse HEAD)" = "fe9ab9a87ed866fc9ce06a7bae1dba78f02b6249" && \
+test "$(git -C "$skills_source" rev-parse HEAD)" = "bf2042e70430b9ec5787559c7fca26b87d3c15aa" && \
 test -z "$(git -C "$skills_source" status --porcelain)" && \
 PYTHONPATH="$skills_source/src" python3 -m aii_skills export \
   --target "$target" --out "$project" --repository ActiveInferenceInstitute/Active_Cardference
 ```
 
-The selection includes its declared prerequisites. Use the local project
+The selection includes [Run a discrete perception model](aii-discrete-perception/SKILL.md)
+to work through a categorical Bayesian update and
+[Trace a research claim to its evidence](aii-trace-research-claim/SKILL.md)
+to verify the evidence behind a reported result.
+
+Use the local project
 documentation above to choose a fixture and runtime before running the procedure.
