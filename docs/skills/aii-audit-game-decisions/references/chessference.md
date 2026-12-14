@@ -18,3 +18,16 @@ uv run --locked --no-sync python -m pytest -q tests/test_efe.py
 The catalogue receipt `chess-decision` at `3c19fe9d064980dacaff1fcbcc83cdec0c03f479` reports 20 legal moves and 20 evaluated moves, with `a1a8` selected. The selected total and expected preference cost both equal `1.9715181794422119` in the receipt. The selected epistemic and future terms are zero. State information gain is disabled and parameter information gain is enabled for this profile. The retained normalization and decomposition checks used the recorded outcome arrays and a maximum decomposition residual of `1e-12` for acceptance.
 
 Record the model digest and enabled terms beside the legal and evaluated counts. Keep the distinction between an enabled term of magnitude zero and a disabled term. A different FEN, model, or term configuration calls for a separate observation.
+
+## Detect a disabled information term
+
+A zero gain leaves no numerical trace of a sign error. Use this synthetic component test with the [pinned Chessference scorer](https://github.com/ActiveInferenceInstitute/Active_Chessference/blob/3c19fe9d064980dacaff1fcbcc83cdec0c03f479/src/gnn_chess/aif/efe.py). Minimize cost. A costs 2 with future cost 1/4. Its parameter gain is 3/4 with weight 1/2. Its state gain is outcome entropy 7/8 less ambiguity 5/8. B has a fixed total of 7/4 and zero gains.
+
+| Terms subtracted from A | A score | Choice |
+| --- | ---: | --- |
+| Neither | 9/4 | B |
+| Weighted parameter gain | 15/8 | B |
+| State gain | 2 | B |
+| Both | 13/8 | A |
+
+Omitting either enabled term in the last row changes the decision. These synthetic values exercise the arithmetic only. The retained board and its legal actions remain a separate observation.
