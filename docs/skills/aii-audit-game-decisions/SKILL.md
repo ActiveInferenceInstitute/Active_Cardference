@@ -17,7 +17,7 @@ Use this workflow to check whether the emitted score explains a legal action in 
 
 ## First check
 
-For the fixed Chessference FEN in the reference, the retained `chess-decision` run evaluated 20 legal moves and chose `a1a8` with expected free energy close to `1.9715181794` and zero recorded decomposition residual. The retained `card-replay` run used Kuhn deal 0 and seed 7, selected `pass` first, and replayed the recorded terminal digest with seat-indexed payoffs −1 and +1. These observations cover their declared model and fixtures.
+For the fixed-position Chessference trace, return the chosen move, its legal-set membership, and any score decomposition residual. For the seed-7 Kuhn replay, compare the terminal digest and seat-indexed payoff vector. If you swap the seat labels, verify that the payoffs follow the seats before comparing results. A replay with the right move sequence and the wrong seat payoff fails the payoff check.
 
 ## Return a record
 
