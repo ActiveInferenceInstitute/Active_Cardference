@@ -167,6 +167,8 @@ def _chapter_names(composition: Path) -> list[str]:
 def _link_for_chapter(content: str, canonical: _Document, shell_ids: Counter[str]) -> str:
     chapter = _Document(content)
     for link in reversed(chapter.links):
+        if canonical.ids[link.fragment] > 1:
+            raise ValueError(f"ambiguous canonical link #{link.fragment}")
         matches = chapter.ids[link.fragment] + shell_ids[link.fragment]
         if matches == 1:
             continue
