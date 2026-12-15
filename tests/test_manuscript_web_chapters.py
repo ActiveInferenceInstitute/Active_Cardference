@@ -94,12 +94,30 @@ def test_standalone_chapters_use_canonical_citations_and_numbering(tmp_path: Pat
     assert all(path.read_bytes() == content for path, content in updated.items())
 
 
+def test_shell_only_target_stays_local(tmp_path: Path) -> None:
+    index, composition, chapters = _edition(tmp_path)
+    # The outer main element belongs to the standalone shell, not chapter content.
+    canonical = COMBINED.replace('id="main-content"', 'id="combined-main"')
+    index.write_text(canonical, encoding="utf-8")
+
+    finish_web_chapters(index, composition)
+
+    intro = chapters["intro"].read_text(encoding="utf-8")
+    assert '<a href="#main-content">go to top</a>' in intro
+    assert index.read_text(encoding="utf-8") == canonical
+
+
 @pytest.mark.parametrize(
     ("old", "replacement", "diagnostic"),
     [
         ('id="ref-doe2026"', 'id="ref-unrelated"', "unresolved canonical citations"),
         ('href="#fig:next"', 'href="#fig:missing"', "unresolved canonical link"),
         ('id="methods"', 'id="unexpected"', "no unique combined chapter"),
+        (
+            '<figure id="fig:next">',
+            '<span id="local"></span><figure id="fig:next">',
+            "ambiguous canonical link #local",
+        ),
     ],
 )
 def test_invalid_combined_reader_leaves_chapters_intact(
