@@ -22,3 +22,7 @@ A digest match and identical seat-indexed payoffs pass the terminal replay check
 ## Compare matching deals without hiding a failed replay
 
 Prepare the expected deal-and-seat keys before running two policies. Compare the legal action and terminal digest for each finished trajectory. If one policy fails before the terminal state for a key, keep that key in the planned cohort and mark its paired result incomplete. An exact zero-sum payoff checks replay integrity for a completed deal, even when the policy comparison remains incomplete.
+
+## Check the seat mapping through a replay
+
+Write the acting seat, pre-action state key, legal actions, and selected action before comparing the replay. For the terminal result, compare `(seat, payoff)` pairs rather than a sorted list of payoffs. Reversing the seat mapping preserves the multiset {−1, +1} and changes both payoffs assigned to the participants. If the replay has a different terminal digest, record the earliest move where the reconstructed state differs.
