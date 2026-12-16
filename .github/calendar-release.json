@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/Active_Cardference",
+  "tag": "v2026.12.16",
+  "mode": "python",
+  "anchors": [
+    "pyproject.toml",
+    "src/gnn_cards/__init__.py",
+    "scripts/check_release_package.py",
+    "codemeta.json",
+    "CITATION.cff"
+  ],
+  "rationale": "The gnn-cards software distribution and its current software metadata use the calendar version alongside the independent manuscript and model artifacts."
+}

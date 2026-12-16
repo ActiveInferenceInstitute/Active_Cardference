@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gnn-cards"
-version = "0.2.0"
+version = "2026.12.16"
 description = "A deck-generic card-game engine with GNN-specified active inference agents."
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
