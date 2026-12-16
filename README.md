@@ -45,11 +45,11 @@ See the [developer handoff](docs/design/handoff-v0.1.md) for the framework desig
 ## Install
 
 The distribution supports CPython 3.12–3.14 and requires NumPy 2.1 or later.
-From an activated virtual environment, install the built wheel and start the
-dashboard.
+Software distributions use the UTC release date as their version. From an activated
+virtual environment, install the built wheel and start the dashboard.
 
 ```bash
-python -m pip install /path/to/gnn_cards-0.2.0-py3-none-any.whl
+python -m pip install /path/to/gnn_cards-2026.12.16-py3-none-any.whl
 python -m gnn_cards.dashboard
 ```
 
