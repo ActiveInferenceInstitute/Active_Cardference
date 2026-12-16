@@ -9,8 +9,8 @@ commands.
 
 - **Article editor.** Review the author, affiliations, ORCID, title, abstract,
   and article license against [the manuscript configuration](manuscript/config.yaml).
-  Assign the first public preprint as article revision 1. The software package
-  has its own version, currently `0.2.0` in [the package metadata](../pyproject.toml).
+  Assign the first public preprint as article revision 1. Record the software
+  calendar version from [the package metadata](../pyproject.toml) separately.
 - **Repository owner.** Approve the tree, history, archive contents, and
   redistribution scope before changing visibility. Review the [licensing
   guide](licensing.md) for the terms carried by the offline reader.
@@ -40,9 +40,9 @@ suggested citation then use the DOI. Until one is assigned, the front matter
 shows the plain-text value from `publication.doi_status`.
 
 For a software metadata refresh, use the locked Template exporter with the
-article DOI removed from an in-memory copy of the config. Otherwise the
-exporter assigns that article identifier to the software citation and deposit
-metadata. Use the `TEMPLATE_REPO` and `CARD_MOUNT` paths from the
+software calendar version from `pyproject.toml` in an in-memory copy of the
+config. Remove the article DOI from that copy before exporting the software
+citation and deposit metadata. Use the `TEMPLATE_REPO` and `CARD_MOUNT` paths from the
 [rendering guide](manuscript/guides/rendering_pipeline.md#mount-the-cardference-source).
 
 ```bash
@@ -50,6 +50,7 @@ cd "$TEMPLATE_REPO"
 uv run --locked --no-sync python - "$CARD_MOUNT" <<'PYTHON'
 import json
 import sys
+import tomllib
 from pathlib import Path
 
 import yaml
@@ -61,6 +62,8 @@ from infrastructure.publishing.metadata.metadata_export import (
 
 project = Path(sys.argv[1])
 config = yaml.safe_load((project / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
+with (project / "pyproject.toml").open("rb") as package_file:
+    config["paper"]["version"] = tomllib.load(package_file)["project"]["version"]
 config["publication"].pop("doi", None)
 citation_path = project / "CITATION.cff"
 codemeta_path = project / "codemeta.json"

@@ -22,7 +22,7 @@ in [`AGENTS.md`](AGENTS.md).
 ## Environment prerequisites
 
 - [ ] **Verify the supported install range when the GNN pin changes.**
-  Cardference 0.2.0 supports Python 3.12–3.14 and requires NumPy 2.1 or newer.
+  Cardference supports Python 3.12–3.14 and requires NumPy 2.1 or newer.
   `./run.sh package` exercises the wheel and source distribution for each minor.
 - [ ] **Run GNN conformance with the locked parser.** `./run.sh gnn` uses the
   installed GNN wheel. Set `GNN_RUNTIME_PYTHON` to exercise another installation
