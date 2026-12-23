@@ -44,14 +44,16 @@ jobs:
       # used for the pinned GNN runtime. The
       # locked resolution was also verified locally on 3.13 and 3.14 with
       # uv 0.13.6 on 2026-11-02:
-      #   for v in 3.12 3.13 3.14; do uv sync --locked --extra dev --python "$v"; done
+      #   for v in 3.12 3.13 3.14; do uv sync --locked --extra dev --extra aif --python "$v"; done
       # Add a leg only when a compatibility need justifies it.
       - name: Set up Python 3.12
         run: uv python install 3.12
 
       # The locked environment includes the official upstream GNN wheel.
       - name: Install the locked environment
-        run: uv sync --locked --extra dev --python 3.12
+        # GATE_REQUIRE_PYMDP=1 requires the NumPy/pymdp equivalence fixtures;
+        # `aif` is the extra that provides inferactively-pymdp.
+        run: uv sync --locked --extra dev --extra aif --python 3.12
 
       - name: Lint
         run: ./run.sh lint
