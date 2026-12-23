@@ -390,7 +390,7 @@
     {
       "contract_match": true,
       "path": "output/pdf/active_cardference_combined.pdf",
-      "sha256": "89cdbbf8bc0823f66d9abd22377d4cc4fb4142c47b487138e05783c5cacea28b",
+      "sha256": "98d4746be9c797ed3c7ecd6439b07dbb7f17cec0dbf7a172e99467612f1afb45",
       "size_bytes": 7797124,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -417,7 +417,7 @@
     {
       "contract_match": true,
       "path": "output/reports/hydration_receipt.json",
-      "sha256": "07e8831f7c1d6ce93448b4f132c39148b4b34820cad444fdaa28aeef452cd53b",
+      "sha256": "7ae85293e3f4caa280a28695a2b1a07397bd8380e53427b59fe9b0ce1511fa97",
       "size_bytes": 67652,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
@@ -435,8 +435,8 @@
     {
       "contract_match": true,
       "path": "output/reports/render_binding.json",
-      "sha256": "ec5c26e0c080d527b13d49f0075d7e66f3af9e3eb8599912bf5144ed2f89b576",
-      "size_bytes": 1883,
+      "sha256": "3db41d97987516c7de6905e0b44daa9ec73faee30dc732c37a9bc7806f8b0bf9",
+      "size_bytes": 3435,
       "stage_name": "current-output-snapshot",
       "stage_num": 0,
       "timestamp": ""
