@@ -132,7 +132,7 @@
       "exists": true,
       "file_count": 4,
       "size_mb": "0.08",
-      "total_size_bytes": 82391,
+      "total_size_bytes": 81965,
       "largest_files": [
         {
           "name": "hydration_receipt.json",
@@ -225,7 +225,7 @@
     }
   },
   "total_files": 325,
-  "total_size_mb": 52.96334648132324,
+  "total_size_mb": 52.96294021606445,
   "largest_files": [
     {
       "name": "active_cardference_combined.pdf",
@@ -304,7 +304,7 @@
     "web": 23.860774040222168,
     "figures": 6.743486404418945,
     "data": 0.004942893981933594,
-    "reports": 0.07857418060302734,
+    "reports": 0.07816791534423828,
     "benchmarks": 7.403571128845215,
     "root": 7.435916900634766
   },

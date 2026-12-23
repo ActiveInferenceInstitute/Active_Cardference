@@ -6,15 +6,15 @@
     },
     "output/pdf/active_cardference_combined.pdf": {
       "bytes": 7797124,
-      "sha256": "89cdbbf8bc0823f66d9abd22377d4cc4fb4142c47b487138e05783c5cacea28b"
+      "sha256": "98d4746be9c797ed3c7ecd6439b07dbb7f17cec0dbf7a172e99467612f1afb45"
     },
     "output/reports/hydration_receipt.json": {
       "bytes": 67652,
-      "sha256": "07e8831f7c1d6ce93448b4f132c39148b4b34820cad444fdaa28aeef452cd53b"
+      "sha256": "7ae85293e3f4caa280a28695a2b1a07397bd8380e53427b59fe9b0ce1511fa97"
     },
     "output/reports/rendered_provenance.json": {
       "bytes": 7272,
-      "sha256": "913f3ad7c65ce7bc8a550640537a47c8e5f2e6add01ea8e1524208b6944614be"
+      "sha256": "983161dc7756af32f396020ccd5f18664bff6e45f51e0166139c5d50232ef474"
     },
     "output/web/index.html": {
       "bytes": 332379,
@@ -23,21 +23,40 @@
   },
   "manuscript_date": "2026-12-03",
   "movement_since_previous": {
-    "commits": [],
-    "commits_since": 0,
+    "commits": [
+      "af51f7d Merge pull request #30 from ActiveInferenceInstitute/fix/uv-version-range",
+      "fc0ad39 fix(tooling): accept uv 0.14 in the required-version range",
+      "32139dc Merge pull request #29 from ActiveInferenceInstitute/dependabot/uv/hypothesis-6.171.0",
+      "75770d8 Merge pull request #28 from ActiveInferenceInstitute/dependabot/uv/ruff-0.17.7",
+      "c5d100f Bump hypothesis from 6.170.28 to 6.171.0",
+      "1a15eb9 Bump ruff from 0.17.6 to 0.17.7",
+      "4561ce3 Merge pull request #27 from ActiveInferenceInstitute/codex/calendar-records-20261216",
+      "7a242e7 Adopt UTC calendar versioning for the Python distribution",
+      "fb00a17 Merge pull request #26 from ActiveInferenceInstitute/codex/cardference-chapter-anchor",
+      "8135f77 Reject ambiguous combined-edition fragments before selecting a local chapter link",
+      "99d087e Merge pull request #24 from ActiveInferenceInstitute/codex/skills-v040-refresh",
+      "0aa30b0 Refresh the Active Inference Skills v0.4.0 bundle",
+      "b41c3a9 Merge pull request #23 from ActiveInferenceInstitute/codex/refresh-game-audits",
+      "a9a42a4 Refresh the pinned game audit and expose zero-gain sign errors",
+      "6a08d42 Merge pull request #22 from ActiveInferenceInstitute/codex/skills-managed-refresh-20261213",
+      "2f2305c Refresh Cardference\u2019s managed Skills bundle",
+      "9fb7aa0 Merge pull request #21 from ActiveInferenceInstitute/codex/monochrome-manuscript",
+      "ecc11dc Refresh the locally checked paper and render binding from 017dc716"
+    ],
+    "commits_since": 18,
     "commits_truncated": false,
     "previous_reachable": true,
-    "previous_receipt_sha256": "6afa79ac628c21283915c2458652a14aed0d0200ad0b9fb760862174006f612b",
+    "previous_receipt_sha256": "913f3ad7c65ce7bc8a550640537a47c8e5f2e6add01ea8e1524208b6944614be",
     "previous_source_commit": "017dc7165c2ebd2e4b63c848172bcbe2bae1163e"
   },
   "project": "working/active_cardference",
-  "receipt_sha256": "913f3ad7c65ce7bc8a550640537a47c8e5f2e6add01ea8e1524208b6944614be",
+  "receipt_sha256": "983161dc7756af32f396020ccd5f18664bff6e45f51e0166139c5d50232ef474",
   "schema_version": "manuscript-render-binding-v1",
-  "source_commit": "017dc7165c2ebd2e4b63c848172bcbe2bae1163e",
-  "source_commit_subject": "Keep code examples in the print palette while retaining language metadata",
-  "source_commit_time_utc": "2026-12-13T06:48:23Z",
-  "source_date_epoch": "1797144503",
-  "source_tree": "73fdea4456111924d05bdb00dc80229b247e413e",
+  "source_commit": "af51f7d5876b4879e10442ba69b16c82a0f76e0f",
+  "source_commit_subject": "Merge pull request #30 from ActiveInferenceInstitute/fix/uv-version-range",
+  "source_commit_time_utc": "2026-12-23T16:31:53Z",
+  "source_date_epoch": "1798043513",
+  "source_tree": "25a4ccc26e2ed6a208fc7e0ad6bfabed7553f6e7",
   "stages": [
     "render",
     "validate",
