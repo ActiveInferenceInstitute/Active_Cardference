@@ -6,6 +6,10 @@
 uv sync --locked --extra dev --extra aif
 ```
 
+Use uv 0.13.7. The gate's tested version is declared once as `UV_GATE_VERSION`
+in [run.sh](run.sh), which refuses any other uv before running an arm;
+`[tool.uv] required-version` is the supported range.
+
 Run the contributor commands from a Git checkout. The core depends on NumPy
 and the hash-pinned upstream GNN package. The sync command also installs the
 development tools and explicit `aif` dependencies.
