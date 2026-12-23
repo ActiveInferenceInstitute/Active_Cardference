@@ -126,4 +126,7 @@ source = ["gnn_cards"]
 branch = true
 
 [tool.uv]
-required-version = ">=0.13.7,<0.15"
+# 0.14 changed pyproject.toml validation, so bound installs to the line the
+# gate and CI actually test. run.sh declares the same release as
+# UV_GATE_VERSION; this range narrows the formerly open-ended <0.15 bound.
+required-version = ">=0.13.7,<0.14"
