@@ -88,7 +88,7 @@ source-addressed benchmark reproduction, and manuscript rendering.
 The `gnn` arm reads [`../specs/gnn-pin.json`](../specs/gnn-pin.json)
 (schema `gnn-importer-pin/v1`): repository
 `ActiveInferenceInstitute/Generalized_Notation_Notation`, tag `v6.0.0`, commit
-`574a43ed25670d52e1e6c0a8418ab25cb2f47041`, with the five parser-file SHA-256
+`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`, with the five parser-file SHA-256
 digests the validator re-checks against the installed package.
 
 The arm invokes the pinned reader with `python -m gnn.importers check --repo .

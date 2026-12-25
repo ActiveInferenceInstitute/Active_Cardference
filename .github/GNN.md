@@ -9,7 +9,7 @@ code.
 The arm reads [`../specs/gnn-pin.json`](../specs/gnn-pin.json) (schema
 `gnn-importer-pin/v1`), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`) and records the SHA-256 of the five
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`) and records the SHA-256 of the five
 parser files the validator re-checks against the installed package.
 The ordinary installed runtime uses the upstream wheel pinned by URL and
 SHA-256 in [`../pyproject.toml`](../pyproject.toml).

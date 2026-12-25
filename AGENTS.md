@@ -88,7 +88,7 @@ conformance tools.
 
 - repository: `ActiveInferenceInstitute/Generalized_Notation_Notation`
 - tag: `v6.0.0`
-- commit: `574a43ed25670d52e1e6c0a8418ab25cb2f47041`
+- commit: `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`
 - parser file digests are recorded in the pin
 
 The pinned revision's `gnn.importers` owns the pin schema. The `gnn` arm
@@ -101,7 +101,7 @@ at the pinned commit.
 
 ```bash
 gnn_path=README.md
-git -C ../Generalized_Notation_Notation show "574a43ed25670d52e1e6c0a8418ab25cb2f47041:$gnn_path"
+git -C ../Generalized_Notation_Notation show "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4:$gnn_path"
 ```
 
 Read a historical Cardference model from its Cardference commit. Ordinary

@@ -245,7 +245,7 @@ Active inference agents are declared in GNN documents. The canonical pin is
 
 - repository: `ActiveInferenceInstitute/Generalized_Notation_Notation`
 - tag: `v6.0.0`
-- commit: `574a43ed25670d52e1e6c0a8418ab25cb2f47041`
+- commit: `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`
 - parser file digests are recorded in the pin
 
 The `gnn` gate invokes the pinned revision's `gnn.importers` reader with

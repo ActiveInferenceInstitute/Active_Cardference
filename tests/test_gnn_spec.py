@@ -280,7 +280,7 @@ def test_pin_records_the_canonical_gnn_revision() -> None:
     pin = _pin_payload()
     assert pin["schema"] == "gnn-importer-pin/v1"
     assert pin["tag"] == "v6.0.0"
-    assert pin["commit"] == "574a43ed25670d52e1e6c0a8418ab25cb2f47041"
+    assert pin["commit"] == "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4"
     assert str(pin["repository"]).endswith("/Generalized_Notation_Notation")
     assert len(pin["parser_files"]) == 5
 
