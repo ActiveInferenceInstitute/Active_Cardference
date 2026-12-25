@@ -9,8 +9,8 @@
 | Upstream GNN specification and prose documentation | CC-BY-4.0 by default. [The upstream inventory][gnn-reuse] lists file-specific exceptions and the [upstream notice][gnn-notice] records third-party attributions. Cardference authors its own models in the GNN notation. |
 | NumPy | BSD-3-Clause runtime dependency |
 
-[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/REUSE.toml
-[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/NOTICE
+[gnn-reuse]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/REUSE.toml
+[gnn-notice]: https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/NOTICE
 
 ## Offline reader assets
 
