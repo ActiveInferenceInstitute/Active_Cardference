@@ -471,7 +471,7 @@ def run_robustness(
     counts = config.player_counts()
     focal: list[dict[str, Any]] = []
     sensitivity = []
-    raw_focal = []
+    raw_focal: list[dict[str, Any]] = []
     models = []
     ratings = None
     raw_ratings = None
