@@ -15,7 +15,7 @@ recorded measurements.
 - [`CONTRIBUTING.md`](../CONTRIBUTING.md) — branch, gate, and review rules.
 - [`TODO.md`](../TODO.md) — owner-facing backlog.
 - [`../.github/GNN.md`](../.github/GNN.md) — what the conformance job parses.
-- [`../manuscript/AGENTS.md`](manuscript/AGENTS.md) — manuscript editing rules.
+- [`manuscript/AGENTS.md`](manuscript/AGENTS.md) — manuscript editing rules.
 - [`../tests/README.md`](../tests/README.md) — test areas, markers, and related gates.
 
 ## Gates and evidence

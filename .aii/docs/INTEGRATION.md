@@ -45,7 +45,7 @@
 | `src/gnn_cards` | `code` | Core package (card engine, GNN binding, agents, benchmarks). |
 | `tests` | `test` | Test suite. |
 | `docs` | `doc` | Documentation tree. |
-| `manuscript` | `publication` | Manuscript sources for Active Inference at the Card Table. |
+| `docs/manuscript` | `publication` | Manuscript sources for Active Inference at the Card Table. |
 | `specs` | `data` | GNN binding and specification inputs, including the parser pin. |
 
 ## Portable tasks
