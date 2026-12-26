@@ -165,7 +165,7 @@ and manuscript reproduction. The sdist provides the installable package.
 - Authoritative handoff: [`docs/design/handoff-v0.1.md`](docs/design/handoff-v0.1.md)
 - Generated validation receipts: `docs/_build/gnn/validation-receipt.json`
   (gitignored)
-- Manuscript pipeline: [`docs/manuscript/rendering_pipeline.md`](docs/manuscript/guides/rendering_pipeline.md);
+- Manuscript pipeline: [`docs/manuscript/guides/rendering_pipeline.md`](docs/manuscript/guides/rendering_pipeline.md);
   render with `uv run python scripts/manuscript/render.py --template-root <locked checkout>`.
   The committed `output/reports/rendered_provenance.json` binds the rendered
   surfaces to their source fingerprints.
