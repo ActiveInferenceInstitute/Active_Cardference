@@ -94,13 +94,18 @@ def level_for_zone(zone: Zone, player: int) -> VisibilityLevel:
     return VisibilityMask.from_spec(zone.visibility).level_for(player)
 
 
+def _effective_level(zone: Zone, player: int, level: VisibilityLevel) -> VisibilityLevel:
+    """Resolve an owner grant without changing the declared level in the view."""
+    if level is VisibilityLevel.OWNER:
+        return VisibilityLevel.ALL if zone.owner == player else VisibilityLevel.COUNT
+    return level
+
+
 def visible_instances(state: State, zone_id: ZoneId, player: int) -> tuple[int, ...]:
     """Return the zone's instance ids that ``player`` can enumerate, in zone order."""
     zone = state.zone(zone_id)
-    level = level_for_zone(zone, player)
+    level = _effective_level(zone, player, level_for_zone(zone, player))
     if level is VisibilityLevel.ALL:
-        return zone.cards
-    if level is VisibilityLevel.OWNER and zone.owner == player:
         return zone.cards
     known = state.face_up | state.private_reveals.get(player, frozenset())
     if level is VisibilityLevel.TOP and zone.top is not None:
@@ -118,26 +123,24 @@ def visible_count(state: State, zone_id: ZoneId, player: int) -> int | None:
 
 
 def public_instances(state: State, zone_id: ZoneId) -> tuple[int, ...]:
-    """Return the zone's instance ids that every seat sees at once."""
+    """Return cards shared by zone grants or face up, in zone order."""
     zone = state.zone(zone_id)
-    visible: set[int] = set()
     spec = zone.visibility
     if isinstance(spec, str):
+        # A global owner grant can cover every seat only at a one-seat table.
         level = VisibilityLevel(spec)
-        if level is VisibilityLevel.ALL:
-            visible = set(zone.cards)
-        elif level is VisibilityLevel.TOP and zone.top is not None:
-            visible = {zone.top}
-    elif state.n_players:
-        levels = [level_for_zone(zone, player) for player in range(state.n_players)]
-        if all(level is VisibilityLevel.ALL for level in levels):
-            visible = set(zone.cards)
-        elif zone.top is not None and all(
-            level in (VisibilityLevel.ALL, VisibilityLevel.TOP) for level in levels
-        ):
-            visible = {zone.top}
-    visible |= set(state.face_up) & set(zone.cards)
-    return tuple(card for card in zone.cards if card in visible)
+        levels = {_effective_level(zone, 0, level) if state.n_players == 1 else level}
+    else:
+        mask = VisibilityMask.from_spec(spec)
+        levels = {
+            _effective_level(zone, player, mask.level_for(player))
+            for player in range(state.n_players)
+        }
+    if levels == {VisibilityLevel.ALL}:
+        return zone.cards
+    # An unspecified seat count cannot make a per-seat mapping public.
+    top = zone.top if levels and levels <= {VisibilityLevel.ALL, VisibilityLevel.TOP} else None
+    return tuple(card for card in zone.cards if card == top or card in state.face_up)
 
 
 def known_instances(state: State, player: int) -> frozenset[int]:
@@ -163,9 +166,7 @@ def visible_view(state: State, player: int) -> Mapping[str, Any]:
     for zone_id, zone in state.zones.items():
         level = level_for_zone(zone, player)
         known = visible_instances(state, zone_id, player)
-        sees_all = level is VisibilityLevel.ALL or (
-            level is VisibilityLevel.OWNER and zone.owner == player
-        )
+        sees_all = _effective_level(zone, player, level) is VisibilityLevel.ALL
         zones[zone_id] = MappingProxyType(
             {
                 "owner": zone.owner,

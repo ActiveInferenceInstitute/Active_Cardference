@@ -8,7 +8,7 @@ Handoff §14 and §6.3. Guarantees:
   reports the root seed's bit length.
 - PCG64DXSM (default), PCG64, Philox, or SFC64 as the bit generator; the
   manifest records the name and the NumPy version. 32-bit-output generators
-  (MT19937) are excluded so every bounded draw is a single 64-bit word.
+  (MT19937) are excluded so each rejection attempt uses a full 64-bit word.
 - Streams are key-addressed: the same key always yields the same stream
   regardless of call order, and deck streams and agent streams are distinct
   keys. Agent randomness never perturbs the deck stream.
@@ -39,6 +39,7 @@ _BIT_GENERATORS: dict[str, type[np.random.BitGenerator]] = {
 }
 _SUPPORTED_BIT_GENERATORS = frozenset(_BIT_GENERATORS)
 _UINT64_MODULUS = 1 << 64
+_UINT64_MASK = _UINT64_MODULUS - 1
 _KEY_ENCODING_BYTES = 32
 
 
@@ -151,8 +152,9 @@ class CRNRegistry:
 def bounded_below(rng: np.random.Generator, n: int) -> int:
     """Return an unbiased integer in ``[0, n)``.
 
-    Uses Lemire's multiply-shift method with rejection: draw a 64-bit word
-    ``x``, reject while ``x < 2**64 % n``, then return ``(x * n) >> 64``.
+    For ``1 <= n <= 2**64``, multiply a uniform 64-bit word by ``n``. Lemire's
+    method rejects products whose low word is below ``2**64 % n`` and returns
+    the high word. Each output then has exactly ``2**64 // n`` accepted inputs.
     """
     if n <= 0:
         raise ValueError("n must be positive")
@@ -162,9 +164,9 @@ def bounded_below(rng: np.random.Generator, n: int) -> int:
         return 0
     threshold = _UINT64_MODULUS % n
     while True:
-        raw = int(rng.bit_generator.random_raw())
-        if raw >= threshold:
-            return (raw * n) >> 64
+        product = int(rng.bit_generator.random_raw()) * n
+        if (product & _UINT64_MASK) >= threshold:
+            return product >> 64
 
 
 def fisher_yates(cards: Sequence[int], rng: np.random.Generator) -> tuple[int, ...]:

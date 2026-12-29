@@ -45,14 +45,39 @@ class _ScriptedRng:
         return np.uint64(self.values.pop(0))
 
 
-def test_bounded_below_rejects_below_the_threshold() -> None:
-    # For n=3 the threshold is 2**64 % 3 == 1, so a first draw of 0 is rejected.
-    scripted = _ScriptedRng([0, (1 << 64) - 1])
-    assert bounded_below(scripted, 3) == 2  # type: ignore[arg-type]
-    assert scripted.draws == 2
-    scripted = _ScriptedRng([5])
-    assert bounded_below(scripted, 3) == 0  # type: ignore[arg-type]
-    assert scripted.draws == 1
+def test_bounded_below_rejects_on_the_low_product_word() -> None:
+    # For n=6 the threshold is 4. Both 0 and 2**63 give low word 0,
+    # while the small raw draw 1 gives low word 6 and must be accepted.
+    scripted = _ScriptedRng([0, 1 << 63, 1])
+    assert bounded_below(scripted, 6) == 0  # type: ignore[arg-type]
+    assert scripted.draws == 3
+
+
+def test_bounded_below_reaches_both_ends_of_large_ranges() -> None:
+    modulus = 1 << 64
+    n = (1 << 63) + 1
+    scripted = _ScriptedRng([1, modulus - 1, modulus - 1])
+    assert bounded_below(scripted, n) == 0  # type: ignore[arg-type]
+    # The second product's low word equals the threshold, so it is accepted.
+    assert bounded_below(scripted, n) == n - 1  # type: ignore[arg-type]
+    assert bounded_below(scripted, modulus) == modulus - 1  # type: ignore[arg-type]
+    assert scripted.draws == 3
+
+
+@pytest.mark.parametrize("bins", [3, 6, 52, 129, 255])
+def test_bounded_below_equal_multiplicities_in_a_complete_block(bins: int) -> None:
+    # Scaling n by 2**56 makes a block of 256 raw words exercise every
+    # low-word residue of the corresponding 8-bit multiply-and-reject rule.
+    # Each subsequent block shifts the outputs by exactly 'bins'.
+    n = bins << 56
+    scripted = _ScriptedRng(list(range(256)))
+    per_bin = 256 // bins
+    draws = [
+        bounded_below(scripted, n)  # type: ignore[arg-type]
+        for _ in range(per_bin * bins)
+    ]
+    assert scripted.draws == 256
+    assert np.bincount(draws, minlength=bins).tolist() == [per_bin] * bins
 
 
 def test_bounded_below_rejects_invalid_bounds() -> None:

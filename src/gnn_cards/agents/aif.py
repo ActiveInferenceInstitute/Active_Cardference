@@ -41,7 +41,6 @@ reported as not implemented by :func:`ladder_status` rather than approximated.
 
 from __future__ import annotations
 
-import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
@@ -58,6 +57,7 @@ from gnn_cards.api import (
     Observation,
     PublicOrPrivateEvent,
 )
+from gnn_cards.gnn.binding import declared_beta
 from gnn_cards.spec import read_gnn
 
 ArrayF = npt.NDArray[np.float64]
@@ -65,7 +65,6 @@ ArrayI = npt.NDArray[np.int64]
 ArrayB = npt.NDArray[np.bool_]
 
 _STOCHASTIC_TOL = 1e-8
-_BETA_RE = re.compile(r"beta\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)")
 
 
 def _as_array(value: Sequence[float] | ArrayF, *, name: str, ndim: int) -> ArrayF:
@@ -882,10 +881,10 @@ class ActiveInferenceAgent:
         """Build an agent from a GNN document plus externally derived A/B.
 
         The document supplies ``C`` (first ``C_*`` parameter) and ``D`` (first
-        ``D_*`` parameter) when present, and ``beta`` from a ``beta=...`` token in
-        the ``CardGameBinding`` section when ``beta`` is not passed. ``A`` and
-        ``B`` must be supplied: deriving them from game rules belongs to the
-        GNN/AIF layer, and this agent refuses to guess.
+        ``D_*`` parameter). The outer ``beta`` argument of ``cards:C_source`` takes
+        precedence over the caller's ``beta``. If the source omits it, the agent
+        uses the caller's value, falling back to ``1.0`` if it is ``None``.
+        Supply ``A`` and ``B`` from the GNN/AIF layer's derivation of the game rules.
         """
         document = read_gnn(path)
         preferences: ArrayF | None = None
@@ -895,13 +894,7 @@ class ActiveInferenceAgent:
                 preferences = np.asarray(value, dtype=np.float64)
             if key.startswith("D_") and prior is None:
                 prior = np.asarray(value, dtype=np.float64)
-        binding_beta: float | None = None
-        for binding_key, binding_value in document.bindings.items():
-            if binding_key.endswith("beta") or "beta=" in binding_value:
-                match = _BETA_RE.search(binding_value)
-                if match is not None:
-                    binding_beta = float(match.group(1))
-                    break
+        binding_beta = declared_beta(document)
         if binding_beta is not None:
             resolved_beta = binding_beta
         elif beta is not None:

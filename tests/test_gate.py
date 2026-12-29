@@ -10,9 +10,8 @@ temporary Git repositories and directory trees, not stand-ins.
 from __future__ import annotations
 
 import importlib.util
-import os
-import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
 
@@ -34,32 +33,17 @@ def _load_gate() -> ModuleType:
     return _load("gate")
 
 
-def _git(repo: Path, *args: str) -> str:
-    """Run Git in ``repo`` with no inherited repository selection or identity."""
-    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
-    env |= {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
-    identity = ["-c", "user.name=gate-test", "-c", "user.email=gate-test@example.invalid"]
-    result = subprocess.run(
-        ["git", "-C", str(repo), *identity, *args],
-        capture_output=True,
-        text=True,
-        check=True,
-        env=env,
-    )
-    return result.stdout.strip()
-
-
-def _measured_repo(tmp_path: Path) -> tuple[Path, Path, str]:
+def _measured_repo(tmp_path: Path, git: Callable[..., str]) -> tuple[Path, Path, str]:
     """Return ``(repo, metrics, commit)`` for a one-commit repository."""
     repo = tmp_path / "repo"
     (repo / "src").mkdir(parents=True)
     (repo / "docs").mkdir()
     (repo / "src" / "module.py").write_text("VALUE = 1\n", encoding="utf-8")
     (repo / "docs" / "notes.md").write_text("notes\n", encoding="utf-8")
-    _git(tmp_path, "init", "--quiet", str(repo))
-    _git(repo, "add", ".")
-    _git(repo, "commit", "--quiet", "-m", "measured tree")
-    commit = _git(repo, "rev-parse", "--short", "HEAD")
+    git(tmp_path, "init", "--quiet", str(repo))
+    git(repo, "add", ".")
+    git(repo, "commit", "--quiet", "-m", "measured tree")
+    commit = git(repo, "rev-parse", "--short", "HEAD")
     metrics = repo / "docs" / "gate-metrics.md"
     return repo, metrics, commit
 
@@ -96,38 +80,40 @@ def test_explicit_conformance_runtime_cannot_fall_back(monkeypatch, tmp_path: Pa
         gate._pinned_parser()
 
 
-def test_metrics_are_current_until_a_measured_path_moves(tmp_path: Path) -> None:
+def test_metrics_are_current_until_a_measured_path_moves(
+    tmp_path: Path, git: Callable[..., str],
+) -> None:
     gate = _load_gate()
-    repo, metrics, commit = _measured_repo(tmp_path)
+    repo, metrics, commit = _measured_repo(tmp_path, git)
     _write_metrics(gate, metrics, commit)
     assert gate._metrics_freshness(repo, metrics) == 0
 
     # Committing the receipt and editing documentation leaves the measured
     # arms untouched, so the receipt still describes the tree.
     (repo / "docs" / "notes.md").write_text("revised notes\n", encoding="utf-8")
-    _git(repo, "add", ".")
-    _git(repo, "commit", "--quiet", "-m", "record the receipt")
+    git(repo, "add", ".")
+    git(repo, "commit", "--quiet", "-m", "record the receipt")
     assert gate._metrics_freshness(repo, metrics) == 0
 
     # A guide beside the code is documentation too.
     (repo / "src" / "AGENTS.md").write_text("guide\n", encoding="utf-8")
-    _git(repo, "add", ".")
-    _git(repo, "commit", "--quiet", "-m", "add a module guide")
+    git(repo, "add", ".")
+    git(repo, "commit", "--quiet", "-m", "add a module guide")
     assert gate._metrics_freshness(repo, metrics) == 0
 
     # An uncommitted edit under a measured path already counts as movement.
     (repo / "src" / "module.py").write_text("VALUE = 2\n", encoding="utf-8")
     assert gate._metrics_freshness(repo, metrics) == 1
-    _git(repo, "add", ".")
-    _git(repo, "commit", "--quiet", "-m", "change the measured tree")
+    git(repo, "add", ".")
+    git(repo, "commit", "--quiet", "-m", "change the measured tree")
     assert gate._metrics_freshness(repo, metrics) == 1
 
 
 def test_metrics_from_an_unreadable_or_modified_tree_are_never_current(
-    tmp_path: Path,
+    tmp_path: Path, git: Callable[..., str],
 ) -> None:
     gate = _load_gate()
-    repo, metrics, commit = _measured_repo(tmp_path)
+    repo, metrics, commit = _measured_repo(tmp_path, git)
 
     assert gate._metrics_freshness(repo, metrics) == 1  # no receipt at all
 
@@ -240,9 +226,11 @@ def test_run_drops_named_variables_from_the_child_environment(
     assert out.read_text(encoding="utf-8") == "absent kept"
 
 
-def test_a_receipt_recording_a_failing_arm_is_never_current(tmp_path: Path) -> None:
+def test_a_receipt_recording_a_failing_arm_is_never_current(
+    tmp_path: Path, git: Callable[..., str],
+) -> None:
     gate = _load_gate()
-    repo, metrics, commit = _measured_repo(tmp_path)
+    repo, metrics, commit = _measured_repo(tmp_path, git)
     _write_metrics(gate, metrics, commit)
     text = metrics.read_text(encoding="utf-8")
     metrics.write_text(text.replace("| pass |", "| FAIL (1) |", 1), encoding="utf-8")

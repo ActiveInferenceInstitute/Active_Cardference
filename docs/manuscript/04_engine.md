@@ -223,15 +223,17 @@ word $x$ in $[0,M)$ and target range $[0,n)$, Lemire's method forms
 $y=nx$, rejects if $y\bmod M<M\bmod n$, and otherwise returns
 $\lfloor y/M\rfloor$ [@lemire2019interval].
 
-::: {.remark #rem:bounded-rejection title="Bounded-integer implementation limit"}
-The current `bounded_below` tests $x<M\bmod n$ as its rejection condition.
+::: {.remark #rem:bounded-rejection title="Bounded-integer limit in the recorded runs"}
+The earlier `bounded_below` implementation tested $x<M\bmod n$ for rejection.
 To see the consequence, take $n=6$ and the engine's word range
 $M=2^{64}=6q+4$. Before rejection, $q+1$ raw inputs map to zero. All four
 rejected inputs are in that bin, leaving $q-3$ accepted inputs for zero.
 Uniformity among the $6q$ accepted inputs would require $q$ per bin.
 Thus [@prop:residual-deal] describes the ideal shuffle law. The recorded
 shuffle statistics are empirical sanity checks and do not prove uniformity
-of the implemented sampler.
+of that sampler. The corrected implementation tests the low word of $y$
+as in Lemire's method above. The recorded runs retain their original
+sampling rule and should be reproduced at their recorded revision.
 :::
 
 Actual runs use key-addressed pseudorandom streams. The seed manifest

@@ -4,7 +4,7 @@ import argparse
 import importlib
 import json
 import os
-import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -55,11 +55,8 @@ def test_golden_cli_no_output_checks_and_explicit_output_writes(
 
 
 def test_explicit_output_can_update_the_owner_record_in_a_source_checkout(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, git: Callable[..., str],
 ) -> None:
-    def git(*argv: str) -> None:
-        subprocess.run(["git", "-C", str(tmp_path), *argv], check=True, capture_output=True)
-
     package = tmp_path / "src/gnn_cards"
     goldens = package / "validation/golden"
     goldens.mkdir(parents=True)
@@ -67,8 +64,8 @@ def test_explicit_output_can_update_the_owner_record_in_a_source_checkout(
     (tmp_path / "pyproject.toml").write_text('[project]\nname = "gnn-cards"\n')
     target = goldens / "test.json"
     target.write_text('{}\n')
-    git("init", "-q")
-    git("add", ".")
+    git(tmp_path, "init", "-q")
+    git(tmp_path, "add", ".")
     monkeypatch.setattr(golden, "GOLDEN_DIR", goldens)
 
     args = golden.parse_record_args(argparse.ArgumentParser(), ["--out", str(target)], target)
