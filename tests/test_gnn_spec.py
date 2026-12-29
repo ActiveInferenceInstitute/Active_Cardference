@@ -231,6 +231,42 @@ def test_partial_document_supplies_first_c_and_d_to_the_agent(tmp_path) -> None:
     assert agent.beta == 2.0
 
 
+@pytest.mark.parametrize(
+    ("binding", "argument", "expected"),
+    [
+        ("cards:C_source=payoff_to_logpref(beta=2.0)", 4.0, 2.0),
+        ("cards:C_source=payoff_to_logpref(beta=2.0)", None, 2.0),
+        ("cards:C_source=payoff_to_logpref(beta = 2.0)", 4.0, 2.0),
+        (
+            "cards:A_source=derived(beta=9.0)\ncards:C_source=payoff_to_logpref(beta=2.0)",
+            4.0,
+            2.0,
+        ),
+        ("cards:B_source=derived(beta=9.0)", 4.0, 4.0),
+        ("cards:C_source=derived(opponent=learned(beta=9.0))", None, 1.0),
+        ("cards:C_source=derived", 4.0, 4.0),
+        ("cards:C_source=derived", None, 1.0),
+    ],
+)
+def test_from_gnn_beta_precedence(
+    tmp_path: Path, binding: str, argument: float | None, expected: float
+) -> None:
+    path = tmp_path / "preferences.gnn.md"
+    path.write_text(
+        "## InitialParameterization\nC_0={(-1,1)}\nD_0={(0.5,0.5)}\n"
+        f"## CardGameBinding\n{binding}\n",
+        encoding="utf-8",
+    )
+    agent = ActiveInferenceAgent.from_gnn(
+        str(path),
+        A=np.eye(2),
+        B=np.stack((np.eye(2), np.eye(2)), axis=-1),
+        action_names=("pass", "bet"),
+        beta=argument,
+    )
+    assert agent.beta == expected
+
+
 def test_declared_variables_match_the_reader(spec: GNNSpec) -> None:
     observed = {
         name: (tuple(variable.dimensions), variable.data_type)

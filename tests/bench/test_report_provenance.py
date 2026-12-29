@@ -1,6 +1,6 @@
 """Ensure benchmark receipts identify the loaded files rather than the caller's checkout."""
 
-import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -8,14 +8,7 @@ import pytest
 from gnn_cards.bench import report
 
 
-def _git(root: Path, *args: str) -> str:
-    return subprocess.check_output([
-        "git", "-C", str(root), "-c", "user.name=Test", "-c", "user.email=test@example.org",
-        *args,
-    ], text=True).strip()
-
-
-def _checkout(root: Path) -> Path:
+def _checkout(root: Path, git: Callable[..., str]) -> Path:
     package = root / "src/gnn_cards"
     package.mkdir(parents=True)
     (package / "__init__.py").write_text('# Package initializer.\n')
@@ -23,20 +16,31 @@ def _checkout(root: Path) -> Path:
     (root / "pyproject.toml").write_text(
         f'[project]\nname = "gnn-cards"\ndescription = "{root.name}"\n',
     )
-    _git(root, "init", "-q")
-    _git(root, "add", ".")
-    _git(root, "commit", "-qm", "Initial files")
+    git(root, "init", "-q")
+    git(root, "add", ".")
+    git(root, "commit", "-qm", "Initial files")
     return package
 
 
+def test_checkout_keeps_the_index_inside_the_temporary_repository(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest,
+) -> None:
+    sentinel = tmp_path / "foreign.index"
+    monkeypatch.setenv("GIT_INDEX_FILE", str(sentinel))
+    checkout = tmp_path / "checkout"
+    _checkout(checkout, request.getfixturevalue("git"))
+    assert (checkout / ".git/index").is_file()
+    assert not sentinel.exists()
+
+
 def test_checkout_revision_requires_the_loaded_runtime_bytes(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, git: Callable[..., str],
 ) -> None:
     checkout = tmp_path / "checkout"
-    package = _checkout(checkout)
+    package = _checkout(checkout, git)
     unrelated = tmp_path / "other"
-    _checkout(unrelated)
-    revision = _git(checkout, "rev-parse", "HEAD")
+    _checkout(unrelated, git)
+    revision = git(checkout, "rev-parse", "HEAD")
     monkeypatch.setattr(report, "_PACKAGE_ROOT", package)
     monkeypatch.chdir(unrelated)
     monkeypatch.setenv("GIT_DIR", str(unrelated / ".git"))
@@ -61,9 +65,9 @@ def test_checkout_revision_requires_the_loaded_runtime_bytes(
 
 
 def test_installed_package_records_metadata_and_source_hash_without_checkout_revision(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, git: Callable[..., str],
 ) -> None:
-    _checkout(tmp_path)
+    _checkout(tmp_path, git)
     site = tmp_path / ".venv/lib/site-packages"
     installed = site / "gnn_cards"
     installed.mkdir(parents=True)

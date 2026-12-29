@@ -168,7 +168,11 @@ label outside a table raises `DeckViewError` naming the attribute and the value
   per-player mapping whose unlisted seats default to `none`.
   `visibility.visible_view` projects one seat's view, `public_view` the view
   every seat shares, and `known_instances`/`unknown_instances` split the placed
-  cards by whether a seat identifies them.
+  cards by whether a seat identifies them. Public cards include face-up cards
+  and those granted to every seat after resolving `owner` for each player.
+  For example, granting the owner `owner` and the other seat `top` makes the
+  top card public. With no seat count, only global grants and face-up cards
+  establish public visibility. Private reveals stay in per-seat projections.
 - Primitive operations: `shuffle` (methods `uniform`, `riffle_gsr[:k]`,
   `overhand[:k]`, `csm[:k]`, `none`), `cut`, `move` (with `deal`, `draw`,
   `burn`, `discard`, and `play` aliases), `reveal`, `peek`,
@@ -180,10 +184,15 @@ label outside a table raises `DeckViewError` naming the attribute and the value
   projections. `EventLog.replay` folds those deltas over the recorded initial
   snapshot, so replay never re-draws a shuffle; `EventLog.for_player` is the
   observation history of one seat.
-- Uniform shuffle uses Lemire bounded integers (no modulo bias). `csm` is a
-  modelled continuous shuffler — each round lifts every card and reinserts it at
-  a uniformly random position — not a physical riffle; its exact one-round
-  transition matrix and mixing curve are recorded in `tests/core/test_rng.py`.
+- Uniform shuffle uses Lemire bounded integers. Each attempt multiplies a
+  uniform word by the bound, tests the low word for rejection and returns
+  the high word on acceptance. Earlier revisions tested the raw draw. The
+  two rules can consume different draws for the same seed. Use the recorded
+  revision for historical runs or replay the logged transitions directly.
+- `csm` models a continuous shuffler. Each round lifts every card and reinserts
+  it at a uniformly random position. The model makes no claim about physical
+  riffles. Its exact one-round transition matrix and mixing curve are recorded
+  in `tests/core/test_rng.py`.
 - Lazy dealing (`deal_lazy`, `DealMode.LAZY`) samples the next card from the
   remainder at draw time. It is statistically identical to eager shuffle but
   breaks common random numbers across agents that draw different numbers of
@@ -243,6 +252,10 @@ label outside a table raises `DeckViewError` naming the attribute and the value
   declared policy prior E to assign policy probabilities.
 - The play profiles supply categorical preferences directly. The analytical
   bindings can scale payoff-derived preferences with the declared `beta`.
+  `ActiveInferenceAgent.from_gnn` reads the outer `beta` argument of
+  `cards:C_source` with `declared_beta`. If absent, it uses the caller's
+  `beta`, then the default of `1.0`. Other bindings and nested calls have
+  no effect on this preference scale.
   Analytical Kuhn conditions the rival's rank on the observed own rank under
   a deal without replacement. The compact play profiles infer a categorical
   outlook from the acting seat's cue.

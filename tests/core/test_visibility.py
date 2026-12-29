@@ -8,6 +8,8 @@ from typing import Any
 import pytest
 
 from gnn_cards.core.deck import DeckSpec, load_deck
+from gnn_cards.core.log import EventLog
+from gnn_cards.core.ops import reveal
 from gnn_cards.core.visibility import (
     VisibilityLevel,
     VisibilityMask,
@@ -94,6 +96,58 @@ def test_owner_level(deck6: DeckSpec) -> None:
     assert public_instances(state, "hand0") == ()
 
 
+@pytest.mark.parametrize(
+    ("n_players", "owner", "visibility", "expected"),
+    [
+        (1, 0, "owner", (2, 0, 1)),
+        (1, None, "owner", ()),
+        (2, 1, {0: "all", 1: "owner"}, (2, 0, 1)),
+        (2, 0, {0: "owner", 1: "top"}, (1,)),
+        (2, 0, {0: "all", 1: "owner"}, ()),
+        (3, 0, {0: "owner", 1: "all"}, ()),
+    ],
+)
+def test_public_owner_grants_match_the_intersection_of_seat_views(
+    deck6: DeckSpec,
+    n_players: int,
+    owner: int | None,
+    visibility: str | dict[int, str],
+    expected: tuple[int, ...],
+) -> None:
+    cards = (2, 0, 1)
+    state = build_state(deck6, {"stack": (cards, visibility, owner)}, n_players=n_players)
+    views = [visible_instances(state, "stack", p) for p in range(n_players)]
+    assert tuple(card for card in cards if all(card in view for view in views)) == expected
+    assert public_instances(state, "stack") == expected
+    assert public_view(state)["zones"]["stack"]["cards"] == expected
+
+
+def test_public_owner_grants_preserve_face_up_and_private_cards(deck6: DeckSpec) -> None:
+    state = build_state(
+        deck6,
+        {"stack": ((2, 0, 1), {0: "owner", 1: "top"}, 0)},
+        n_players=2,
+        face_up=frozenset({2}),
+        private={0: frozenset({0})},
+    )
+    assert public_instances(state, "stack") == (2, 1)
+    assert visible_instances(state, "stack", 1) == (2, 1)
+    assert public_instances(state.with_n_players(0), "stack") == (2,)
+
+
+def test_revealing_an_owner_zone_to_the_other_seat_publishes_the_cards(deck6: DeckSpec) -> None:
+    state = build_state(deck6, {"hand": ((2, 0, 1), "owner", 0)}, n_players=2)
+    after, events = reveal(state, "hand", to=[1])
+    assert public_instances(state, "hand") == ()
+    assert public_instances(after, "hand") == (2, 0, 1)
+    assert events[0].public["cards"] == [0, 1, 2]
+    assert not events[0].private
+    log = EventLog.begin(state).append(events)
+    assert log.replay(deck6) == after
+    for player in range(2):
+        assert log.for_player(player)[0]["cards"] == [0, 1, 2]
+
+
 def test_mapping_levels_default_to_none(deck6: DeckSpec) -> None:
     state = build_state(deck6, {"tableau": ((0, 1, 2), {0: "all"})}, n_players=2)
     assert visible_instances(state, "tableau", 0) == (0, 1, 2)
@@ -125,6 +179,7 @@ def test_private_reveals_reach_one_seat_only(deck4: DeckSpec) -> None:
     state = state.reveal_to(1, frozenset({2}))
     assert visible_instances(state, "deck", 1) == (2,)
     assert visible_instances(state, "deck", 0) == ()
+    assert public_instances(state, "deck") == ()
     assert known_instances(state, 1) == frozenset({2})
     assert unknown_instances(state, 1) == frozenset({0, 1, 3})
     assert known_instances(state, 0) == frozenset()
