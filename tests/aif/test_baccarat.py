@@ -160,14 +160,25 @@ def test_phase_resolves_once_and_the_bet_is_set_by_the_control() -> None:
 
 
 def test_infinite_shoe_is_a_documented_simplification() -> None:
-    """The stationary shoe keeps the banker and player edges but not the tie edge."""
+    """The stationary shoe keeps the rank frequencies and drops only depletion."""
 
-    exact = baccarat_edges(baccarat_outcome_distribution("eight_deck"))
-    stationary = baccarat_edges(baccarat_outcome_distribution("infinite"))
+    exact_distribution = baccarat_outcome_distribution("eight_deck")
+    stationary_distribution = baccarat_outcome_distribution("infinite")
+    # Ten, jack, queen and king all count as zero, so the with-replacement draw
+    # is 4/13 for zero and 1/13 for each other value. Removing depletion alone
+    # moves no outcome probability by more than a few parts in ten thousand; a
+    # draw that is uniform over the ten values moves the tie by over six in a
+    # thousand.
+    assert np.max(np.abs(stationary_distribution - exact_distribution)) < 5e-4
+    assert np.allclose(stationary_distribution, [0.458428, 0.446147, 0.095426], atol=5e-6)
+    exact = baccarat_edges(exact_distribution)
+    stationary = baccarat_edges(stationary_distribution)
     assert 100 * abs(stationary["banker"] - exact["banker"]) < 0.1
     assert 100 * abs(stationary["player"] - exact["player"]) < 0.1
-    # The tie bet is the sensitivity: depletion changes it materially.
-    assert 100 * abs(stationary["tie"] - exact["tie"]) > 1.0
+    # The tie bet is the sensitivity: depletion moves it by about a quarter point.
+    assert 0.2 < 100 * abs(stationary["tie"] - exact["tie"]) < 0.3
+    for edges in (exact, stationary):
+        assert edges["tie"] < edges["player"] < edges["banker"] < 0.0
     model = baccarat_model(BACCARAT_DIMS, beta=1.0, policy_len=1, shoe="infinite")
     assert model.metadata["shoe"] == "infinite"
 
