@@ -74,7 +74,7 @@ def test_the_cli_plays_blackjack_through_the_real_loader_and_binding(
     assert payload["receipt"]["results"] == payload["results"]
     assert payload["receipt"]["sample_size"] == 40
     assert payload["receipt"]["digest"] == (
-        "fbae06deb85ec47636496d0f82db1a9ef3a577a527a2bbd07fa631f7aef3cb61"
+        "534beafedd63041901ec0e42dcca227137b4a79291f424c68cbff987fdf92227"
     )
     assert payload["results"]["driver"]["kind"] == "engine-backed"
     assert payload["results"]["driver"]["synthetic"] is False

@@ -464,21 +464,21 @@
   },
   "estimate": {
     "rounds": 1000000,
-    "mean_edge": -0.004612,
-    "standard_error": 0.0011421300424719744,
+    "mean_edge": -0.0044875,
+    "standard_error": 0.0011432285070427388,
     "ci95": [
-      -0.006850574883245069,
-      -0.00237342511675493
+      -0.006728227873803769,
+      -0.002246772126196232
     ],
     "published_point": -0.004,
-    "z_score": -0.5358409088648213,
-    "wins": 422655,
-    "losses": 492793,
-    "pushes": 84552,
-    "win_rate": 0.422655,
-    "loss_rate": 0.492793,
-    "push_rate": 0.084552,
-    "surrender_rate": 0.048557,
+    "z_score": -0.4264239362444233,
+    "wins": 423505,
+    "losses": 491651,
+    "pushes": 84844,
+    "win_rate": 0.423505,
+    "loss_rate": 0.491651,
+    "push_rate": 0.084844,
+    "surrender_rate": 0.044822,
     "acceptance_band": [
       -0.006,
       -0.001
@@ -487,14 +487,14 @@
   "counting": {
     "rounds": 1000000,
     "penetration": 0.75,
-    "shoes": 23116,
-    "slope_per_true_count": 0.006189622334148007,
-    "slope_standard_error": 0.00048237597467996635,
+    "shoes": 23140,
+    "slope_per_true_count": 0.006141304497257367,
+    "slope_standard_error": 0.0004828820723515718,
     "slope_ci95": [
-      0.005244165423775273,
-      0.00713507924452074
+      0.005194855635448286,
+      0.007087753359066447
     ],
-    "intercept": -0.003915936373258472,
+    "intercept": -0.004062312922702003,
     "classical_slope": 0.005,
     "acceptance_band": [
       0.002,
@@ -518,112 +518,112 @@
         "mean_edge": -0.375
       },
       "-13": {
-        "rounds": 42,
-        "mean_edge": -0.15476190476190477
+        "rounds": 43,
+        "mean_edge": -0.1744186046511628
       },
       "-12": {
-        "rounds": 104,
-        "mean_edge": -0.11538461538461539
+        "rounds": 106,
+        "mean_edge": -0.13679245283018868
       },
       "-11": {
-        "rounds": 235,
-        "mean_edge": -0.1723404255319149
+        "rounds": 234,
+        "mean_edge": -0.17307692307692307
       },
       "-10": {
-        "rounds": 558,
-        "mean_edge": -0.10752688172043011
+        "rounds": 556,
+        "mean_edge": -0.11870503597122302
       },
       "-9": {
-        "rounds": 1012,
-        "mean_edge": -0.0983201581027668
+        "rounds": 1014,
+        "mean_edge": -0.06854043392504931
       },
       "-8": {
-        "rounds": 2012,
-        "mean_edge": -0.04324055666003976
+        "rounds": 2014,
+        "mean_edge": -0.0374875868917577
       },
       "-7": {
-        "rounds": 3912,
-        "mean_edge": -0.04946319018404908
+        "rounds": 3899,
+        "mean_edge": -0.043344447294177996
       },
       "-6": {
-        "rounds": 7167,
-        "mean_edge": -0.023789591181805497
+        "rounds": 7162,
+        "mean_edge": -0.031625244345154985
       },
       "-5": {
-        "rounds": 12821,
-        "mean_edge": -0.04633023945090087
+        "rounds": 12810,
+        "mean_edge": -0.047150663544106165
       },
       "-4": {
-        "rounds": 22162,
-        "mean_edge": -0.03645880335709774
+        "rounds": 22117,
+        "mean_edge": -0.0406474657503278
       },
       "-3": {
-        "rounds": 38446,
-        "mean_edge": -0.024228788430525932
+        "rounds": 38484,
+        "mean_edge": -0.024984409105082633
       },
       "-2": {
-        "rounds": 67432,
-        "mean_edge": -0.022066674575869024
+        "rounds": 67451,
+        "mean_edge": -0.02118574965530533
       },
       "-1": {
-        "rounds": 123472,
-        "mean_edge": -0.017728715822210705
+        "rounds": 123477,
+        "mean_edge": -0.01680879839970197
       },
       "0": {
-        "rounds": 454904,
-        "mean_edge": -0.0017289362151135185
+        "rounds": 454893,
+        "mean_edge": -0.0016619292888657333
       },
       "1": {
-        "rounds": 117744,
-        "mean_edge": 0.00801314716673461
+        "rounds": 117698,
+        "mean_edge": 0.007485258882903703
       },
       "2": {
-        "rounds": 64373,
-        "mean_edge": 0.007371102791543039
+        "rounds": 64414,
+        "mean_edge": 0.006388362778278014
       },
       "3": {
-        "rounds": 37292,
-        "mean_edge": 0.023999785476777863
+        "rounds": 37301,
+        "mean_edge": 0.022010133776574355
       },
       "4": {
-        "rounds": 21243,
-        "mean_edge": 0.0090382714305889
+        "rounds": 21233,
+        "mean_edge": 0.007158668110959355
       },
       "5": {
-        "rounds": 11714,
-        "mean_edge": 0.0139149735359399
+        "rounds": 11747,
+        "mean_edge": 0.016940495445645697
       },
       "6": {
-        "rounds": 6193,
-        "mean_edge": 0.06014855481995802
+        "rounds": 6181,
+        "mean_edge": 0.06010354311600065
       },
       "7": {
-        "rounds": 3460,
-        "mean_edge": 0.03641618497109827
+        "rounds": 3461,
+        "mean_edge": 0.03366079167870557
       },
       "8": {
-        "rounds": 1875,
-        "mean_edge": 0.03546666666666667
+        "rounds": 1879,
+        "mean_edge": 0.032464076636508785
       },
       "9": {
-        "rounds": 939,
-        "mean_edge": 0.0154419595314164
+        "rounds": 932,
+        "mean_edge": 0.016630901287553648
       },
       "10": {
-        "rounds": 435,
-        "mean_edge": 0.01264367816091954
+        "rounds": 442,
+        "mean_edge": 0.013574660633484163
       },
       "11": {
-        "rounds": 211,
-        "mean_edge": -0.04739336492890995
+        "rounds": 209,
+        "mean_edge": -0.03827751196172249
       },
       "12": {
-        "rounds": 107,
-        "mean_edge": -0.014018691588785047
+        "rounds": 109,
+        "mean_edge": 0.0045871559633027525
       },
       "13": {
-        "rounds": 69,
-        "mean_edge": 0.13768115942028986
+        "rounds": 68,
+        "mean_edge": 0.1323529411764706
       },
       "14": {
         "rounds": 26,
@@ -669,17 +669,17 @@
       },
       {
         "rule": "-0.006 <= estimate <= -0.001 (the published 6D/S17/DAS/LS/3:2 band)",
-        "observed": -0.004612,
+        "observed": -0.0044875,
         "passed": true
       },
       {
         "rule": "|estimate - -0.004| <= 3.0 standard errors (regression bound, not a hypothesis test)",
-        "observed": -0.5358409088648213,
+        "observed": -0.4264239362444233,
         "passed": true
       },
       {
         "rule": "0.002 <= Hi-Lo slope <= 0.008 per true count (regression band around the classical +0.005)",
-        "observed": 0.006189622334148007,
+        "observed": 0.006141304497257367,
         "passed": true
       },
       {
