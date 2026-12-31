@@ -1,6 +1,6 @@
 {
   "bindings_path": "docs/manuscript/hydration_bindings.json",
-  "bindings_sha256": "c5545e065669e9fc2146cdbf20962d771284e286d1c58b34b27ad732a7ea3253",
+  "bindings_sha256": "72282948913e13a9731b8184a4744d9369670c01b3d398b77699572bdd53e901",
   "claims": [
     {
       "extract": {
@@ -8,10 +8,10 @@
         "pointer": "/estimate/mean_edge"
       },
       "format": "percent:4",
-      "formatted_value": "-0.4612",
-      "raw_value": -0.004612,
+      "formatted_value": "-0.4488",
+      "raw_value": -0.0044875,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_EDGE"
     },
     {
@@ -20,10 +20,10 @@
         "pointer": "/estimate/standard_error"
       },
       "format": "percent:4",
-      "formatted_value": "0.1142",
-      "raw_value": 0.0011421300424719744,
+      "formatted_value": "0.1143",
+      "raw_value": 0.0011432285070427388,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_EDGE_STANDARD_ERROR"
     },
     {
@@ -35,7 +35,7 @@
       "formatted_value": "1,000,000",
       "raw_value": 1000000,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_EDGE_ROUNDS"
     },
     {
@@ -47,7 +47,7 @@
       "formatted_value": "-0.4000",
       "raw_value": -0.004,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_PUBLISHED_POINT"
     },
     {
@@ -59,7 +59,7 @@
       "formatted_value": "-0.6000",
       "raw_value": -0.006,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_BAND_LOW"
     },
     {
@@ -71,7 +71,7 @@
       "formatted_value": "-0.1000",
       "raw_value": -0.001,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_BAND_HIGH"
     },
     {
@@ -84,7 +84,7 @@
       "formatted_value": "7",
       "raw_value": 7,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_ACCEPTANCE_CHECKS_PASSED"
     },
     {
@@ -96,7 +96,7 @@
       "formatted_value": "6",
       "raw_value": 6,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_DECKS"
     },
     {
@@ -108,7 +108,7 @@
       "formatted_value": "1.5",
       "raw_value": 1.5,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_PAYS"
     },
     {
@@ -116,10 +116,10 @@
         "kind": "source_digest"
       },
       "format": "sha256:8",
-      "formatted_value": "3b3eda30",
-      "raw_value": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "formatted_value": "812d2a9d",
+      "raw_value": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_RECORD_SHA256_SHORT"
     },
     {
@@ -128,10 +128,10 @@
         "pointer": "/estimate/ci95/0"
       },
       "format": "percent:4",
-      "formatted_value": "-0.6851",
-      "raw_value": -0.006850574883245069,
+      "formatted_value": "-0.6728",
+      "raw_value": -0.006728227873803769,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_CI_LOW"
     },
     {
@@ -140,10 +140,10 @@
         "pointer": "/estimate/ci95/1"
       },
       "format": "percent:4",
-      "formatted_value": "-0.2373",
-      "raw_value": -0.00237342511675493,
+      "formatted_value": "-0.2247",
+      "raw_value": -0.002246772126196232,
       "source_path": "src/gnn_cards/validation/golden/blackjack.json",
-      "source_sha256": "3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9",
+      "source_sha256": "812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645",
       "token": "BLACKJACK_CI_HIGH"
     },
     {
@@ -1684,10 +1684,10 @@
     }
   ],
   "declared_but_unused": [],
-  "generated_at_utc": "2026-12-23T16:31:53Z",
+  "generated_at_utc": null,
   "producer": "scripts/manuscript/hydrate.py",
   "schema_version": "manuscript-hydration-receipt-v1",
-  "source_date_epoch": "1798043513",
+  "source_date_epoch": null,
   "tokens_in_prose": {
     "ARCHIVED_HANABI_DEALS_PER_SEED": [
       "08_results.md",
@@ -2141,5 +2141,5 @@
       "08_results.md"
     ]
   },
-  "variables_sha256": "eab9219d75c91feed19060a1cfc634dc0130050426a887c54456c638c7d32bf7"
+  "variables_sha256": "cc58500852bf2552d974c9f03eabc2782ed6444c71a9ca1ff6c21b35a7524c3e"
 }

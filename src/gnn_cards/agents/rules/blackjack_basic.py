@@ -20,8 +20,8 @@ back per the rules below).
 Late surrender
 --------------
 The ``R`` cells are the late-surrender set *for the declared rule set*, checked
-by Monte Carlo rather than copied: hard 15 against a ten or an ace, and hard 16
-against 9, 10, and ace. Under late surrender a surrendered hand still loses to a
+by Monte Carlo rather than copied: hard 15 against a ten, and hard 16 against 9,
+10, and ace. Under late surrender a surrendered hand still loses to a
 dealer blackjack, so the baseline to beat is
 ``-(0.5 + 0.5 * P(dealer blackjack | upcard))`` and not ``-0.5``. Standing minus
 that baseline, from 40,000 simulated hands per cell (seed 20261102, six decks,
@@ -39,10 +39,32 @@ hard 16       ace         -0.114
 hard 17       ace         +0.018
 ============  ==========  =========
 
-Every negative gap is at least eight Monte Carlo standard errors, so those cells
-surrender. Hard 17 against an ace is the opposite case: standing is better by
-0.018 (about five standard errors), so it stays out of the set. Re-derive the
-table with ``uv run pytest tests/agents/test_blackjack_chart.py -m slow -s``.
+Every negative gap is at least eight Monte Carlo standard errors, so surrender
+beats standing in those cells. Hard 17 against an ace is the opposite case:
+standing is better by 0.018 (about five standard errors), so it stays out of the
+set.
+
+Beating standing is necessary, not sufficient: the alternative in these cells is
+hitting. Hard 15 against an ace is out of the set for that reason. Under S17
+hitting it beats surrender, measured on paired shoes through the rule core's
+``play_out`` with the chart playing every later decision (seed 20261102; a dealer
+natural ends the round at the peek in both arms):
+
+============  ==========  ===============  ===============
+hand          upcard      hit - surrender  paired trials
+============  ==========  ===============  ===============
+10,5          ace         +0.0088          200,000
+9,6           ace         +0.0131          200,000
+8,7           ace         +0.0200          200,000
+10,5          ten         -0.0042          100,000
+10,6          ace         -0.0066          100,000
+============  ==========  ===============  ===============
+
+The three hard 15s against an ace are positive by 5.7, 8.4 and 12.8 standard
+errors, so the cell hits. Hard 15 against a ten is within two standard errors of
+a tie at this sample and keeps the canonical surrender; hard 16 against an ace
+surrenders by three. Re-derive both tables with
+``uv run pytest tests/agents/test_blackjack_chart.py -m slow -s``.
 
 Marginal soft-double cells differ by a few tenths of a percent between published
 charts; the table states its cells explicitly so a reader can compare them rather
@@ -153,7 +175,7 @@ _HARD_ROWS: dict[int, str] = {
     12: "HHSSSHHHHH",
     13: "SSSSSHHHHH",
     14: "SSSSSHHHHH",
-    15: "SSSSSHHHRR",
+    15: "SSSSSHHHRH",
     16: "SSSSSHHRRR",
     17: "SSSSSSSSSS",
     18: "SSSSSSSSSS",
@@ -191,7 +213,6 @@ _PAIR_ROWS: dict[int, str] = {
 _SURRENDER_CELLS: frozenset[tuple[int, int]] = frozenset(
     {
         (15, 10),
-        (15, 11),
         (16, 9),
         (16, 10),
         (16, 11),

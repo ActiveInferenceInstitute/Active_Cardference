@@ -92,7 +92,7 @@ negative stake, and a late surrender -0.5. Phases: `deal`, `play`, `settle`.
 
 Command (run from the repository root, after `uv sync --locked --extra dev`),
 with the record's committed run recorded in `validation/golden/blackjack.json`
-(sha256 `3b3eda30e40f8c81b4b064d5c8bfbcd6119f5406197df3540f66f2be5ed87da9`):
+(sha256 `812d2a9d7fc2878c16b9e693a795d6ac6f98d97d7ba5a43367def8007f621645`):
 
 ```
 PYTHONPATH=src .venv/bin/python -m gnn_cards.validation.blackjack_golden \
@@ -113,20 +113,25 @@ estimate matches, counting matches, example matches, rules matches`.
   three computed models, and sets `published_model = single_deck` to mark which
   one the acceptance check compares against.
 - The basic-strategy house edge for this ruleset, measured on the rule core with
-  the agents lane's chart: **−0.4612 %** ± 0.1142 % (95 % CI −0.6851 % to
-  −0.2373 %) over 1,000,000 rounds, **z = −0.54** against the published −0.4 %.
-  Win/loss/push rates 0.4227/0.4928/0.0846, surrender rate 0.0486. The chart the
-  number depends on was repaired twice, in two change sets. First the hard 12–14
+  the agents lane's chart: **−0.4488 %** ± 0.1143 % (95 % CI −0.6728 % to
+  −0.2247 %) over 1,000,000 rounds, **z = −0.43** against the published −0.4 %.
+  Win/loss/push rates 0.4235/0.4917/0.0848, surrender rate 0.0448. The chart the
+  number depends on was repaired three times, in three change sets. First the hard 12–14
   vs dealer 7 cells were made to hit and the surrender test was moved after the
   soft/hard branch, without which the same run measured −1.2367 % ± 0.1141 %.
   Then the 4,4 pair row, which split against a 4 and hit against a 6, was
   measured on paired shoes and corrected (#46), moving this figure from
-  −0.4548 % to the −0.4612 % above; the record was rebuilt with it. The
+  −0.4548 % to −0.4612 %; the record was rebuilt with it. Last, hard 15 against
+  a dealer ace, which surrendered, was measured on paired shoes and made to hit
+  (#43): under S17 with the dealer's peek, hitting beats the −0.5 surrender by
+  0.009 to 0.020 units per hand depending on the composition, which moved the
+  figure to the −0.4488 % above and the surrender rate from 0.0486 to 0.0448;
+  the record was rebuilt again. The
   500,000-round run taken after the first repair and before the second measured
   −0.4706 % ± 0.1614 %; its interval overlaps this one and both sit inside the
   published band.
-- A Hi-Lo true-count slope of **+0.6190 %** ± 0.0482 % per true count (95 % CI
-  +0.5244 % to +0.7135 %) over the same million rounds, against the classical
+- A Hi-Lo true-count slope of **+0.6141 %** ± 0.0483 % per true count (95 % CI
+  +0.5195 % to +0.7088 %) over the same million rounds, against the classical
   ≈ +0.5 %.
 - The engine-versus-core comparison described above (5 profiles x 24 deals,
   exact agreement).

@@ -17,7 +17,7 @@ record's acceptance checks measuring a house edge, not by reading the table; thi
 table is the pin that would have caught them first, and the count assertions
 below keep it from being quietly trimmed to a size that passes.
 
-The hard-hand surrender cells themselves (15 vs 10/A, 16 vs 9/10/A) and the
+The hard-hand surrender cells themselves (15 vs 10, 16 vs 9/10/A) and the
 anchors at the end are cells both variants agree on: a failure there is a
 different problem from a failure above it.
 """

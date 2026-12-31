@@ -33,6 +33,27 @@ declared rule set: it split against a 4 and hit against a 6, the wrong side of
 both cells by 0.032 and 0.046 of a unit of EV, at about four hands in 10,000 --
 the defect class the aggregate house edge cannot see and a named cell can.
 
+A cell belongs in the surrender set only if surrender also beats *hitting*.
+Hard 15 against an ace passes the standing comparison and fails this one: under
+S17 hitting is better. Both arms play the same shoe through ``play_out``, the
+chart playing every decision after the forced one; a dealer natural ends the
+round at the peek in both arms, so the late-surrender baseline is measured, not
+assumed:
+
+============  ==========  ==================================
+hand          upcard      hit - surrender (t, paired trials)
+============  ==========  ==================================
+10,5          ace         +0.0088 (t +5.7, 200,000)
+9,6           ace         +0.0131 (t +8.4, 200,000)
+8,7           ace         +0.0200 (t +12.8, 200,000)
+10,5          ten         -0.0042 (t -1.7, 100,000)
+10,6          ace         -0.0066 (t -3.0, 100,000)
+============  ==========  ==================================
+
+The row before this measurement read ``"SSSSSHHHRR"`` and surrendered the first
+three cells. Hard 15 against a ten is a near-tie at this sample and keeps the
+canonical surrender; hard 16 against an ace stays a surrender.
+
 Numbers printed by this module are the receipt for the cells in
 :data:`gnn_cards.agents.rules.blackjack_basic._SURRENDER_CELLS`; run it with
 
@@ -169,6 +190,12 @@ def test_surrender_cells_against_the_late_surrender_baseline() -> None:
     for cell in sorted(_SURRENDER_CELLS):
         stand, error, baseline, gap = table[cell]
         assert gap < -4.0 * error, f"cell {cell} does not beat standing: {gap:+.5f}"
+    # Hard 15 against an ace also loses standing, by the same margin as hard 16.
+    # Beating standing is necessary, not sufficient: the cell is a hit, and
+    # ``test_hard_fifteen_hits_against_an_ace`` measures hitting against surrender.
+    stand, error, baseline, gap = table[(15, 11)]
+    assert gap < -4.0 * error, f"cell (15, 11) should lose standing: {gap:+.5f}"
+    assert (15, 11) not in _SURRENDER_CELLS
     # Hard 17 against an ace is the cell kept out of the set, and the reason is
     # that standing is measurably better there.
     stand, error, baseline, gap = table[(17, 11)]
@@ -310,3 +337,99 @@ def test_the_pair_row_plays_four_fours_where_splitting_wins() -> None:
     assert basic_strategy_action(8, False, 4, pair_rank=4) == "hit"
     assert basic_strategy_action(8, False, 5, pair_rank=4) == "split"
     assert basic_strategy_action(8, False, 6, pair_rank=4) == "split"
+
+
+# --- hard 15 against an ace ---------------------------------------------------
+
+#: Two-card hard 15s, the paired trials each is measured on, and the control
+#: cells that stay in the surrender set.
+_FIFTEENS: tuple[tuple[int, int], ...] = ((10, 5), (9, 6), (8, 7))
+_HIT_TRIALS: int = 200_000
+_CONTROL_TRIALS: int = 100_000
+_CONTROLS: tuple[tuple[tuple[int, int], int], ...] = (((10, 5), 10), ((10, 6), 11))
+#: Enough drawn cards for the hole card, the player's hits and the dealer's play.
+_HIT_DRAWS: int = 24
+
+
+def _hit_minus_surrender(
+    hand: tuple[int, int], dealer: int, trials: int, rng: np.random.Generator
+) -> tuple[float, float, float, float]:
+    """Return ``(EV(hit), EV(surrender), gap, se)`` for ``hand`` against ``dealer``.
+
+    Both arms play the same shoe through the rule core's ``play_out``. A dealer
+    natural ends the round at the peek, before either arm acts, so those deals
+    lose one unit in both arms and contribute a gap of exactly zero: this is the
+    late-surrender baseline, measured rather than assumed.
+    """
+    deck = load_deck(SHOE)
+    values = views.blackjack_value(deck)
+    by_rank = _shoe_instances(deck)
+    base = _shoe_counts()
+    starting_cursor: dict[int, int] = {}
+    fixed: list[int] = []
+    for rank in (hand[0], dealer, hand[1]):
+        position = starting_cursor.get(rank, 0)
+        fixed.append(int(by_rank[rank][position]))
+        starting_cursor[rank] = position + 1
+        base[rank - 2] -= 1
+    hits = np.empty(trials, dtype=np.float64)
+    surrenders = np.empty(trials, dtype=np.float64)
+    for trial in range(trials):
+        counts = base.copy()
+        cursor = dict(starting_cursor)
+        shoe = list(fixed)
+        for _card in range(_HIT_DRAWS):
+            rank = _draw(counts, rng)
+            position = cursor.get(rank, 0)
+            shoe.append(int(by_rank[rank][position]))
+            cursor[rank] = position + 1
+        arms = []
+        for forced in (rules.HIT, rules.SURRENDER):
+            policy = _forced_then_chart(deck, values, forced)
+            round_ = rules.play_out(deck, shoe, n_seats=1, policies=[policy])
+            if round_.dealer_natural:
+                assert not round_.decisions[0]
+            else:
+                assert round_.decisions[0][0][1] == forced
+            arms.append(round_.seats[0].payoff)
+        hits[trial], surrenders[trial] = arms
+    gaps = hits - surrenders
+    error = float(gaps.std(ddof=1) / np.sqrt(trials))
+    return float(hits.mean()), float(surrenders.mean()), float(gaps.mean()), error
+
+
+def test_hard_fifteen_hits_against_an_ace() -> None:
+    """Standing loses to surrender there, but hitting beats both under S17."""
+    print("\nhand    upcard  trials   EV(hit)      EV(surrender)  hit - surrender  se       t")
+
+    def show(hand: tuple[int, int], dealer: int, trials: int) -> tuple[float, float]:
+        rng = SeedTree(root_seed=SEED).generator(f"hit-row-{hand[0]}-{hand[1]}-{dealer}")
+        hit, surrender, gap, error = _hit_minus_surrender(hand, dealer, trials, rng)
+        upcard = "A" if dealer == 11 else str(dealer)
+        print(
+            f"{hand[0]:>2},{hand[1]:<4} {upcard:>6}  {trials:>7}  {hit:>+.5f}  {surrender:>+.5f}  "
+            f"{gap:>+15.5f}  {error:.5f}  {gap / error:>+6.2f}"
+        )
+        return gap, error
+
+    pooled = []
+    for hand in _FIFTEENS:
+        gap, error = show(hand, 11, _HIT_TRIALS)
+        assert gap > 0.0, f"hitting {hand} against an ace does not beat surrender: {gap:+.5f}"
+        pooled.append((gap, error))
+    mean = sum(gap for gap, _ in pooled) / len(pooled)
+    spread = sum(error**2 for _, error in pooled) ** 0.5 / len(pooled)
+    assert mean > 3.0 * spread, f"hard 15 against an ace is not a hit by 3 se: {mean:+.5f}"
+    # The same measurement keeps the neighbouring cells where they are.
+    # Hard 16 against an ace surrenders by three standard errors at this sample,
+    # asserted at two; hard 15 against a ten is the known near-tie, so only its
+    # direction is asserted.
+    for hand, dealer in _CONTROLS:
+        gap, error = show(hand, dealer, _CONTROL_TRIALS)
+        bound = -2.0 * error if (sum(hand), dealer) == (16, 11) else 0.0
+        assert gap < bound, f"{hand} against {dealer} should still surrender: {gap:+.5f}"
+    assert (15, 11) not in _SURRENDER_CELLS
+    assert _HARD_ROWS[15] == "SSSSSHHHRH"
+    assert basic_strategy_action(15, False, 11) == "hit"
+    assert basic_strategy_action(15, False, 10) == "surrender"
+    assert basic_strategy_action(16, False, 11) == "surrender"

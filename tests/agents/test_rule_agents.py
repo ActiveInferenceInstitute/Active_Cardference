@@ -54,11 +54,11 @@ def test_declared_chart_cells() -> None:
     assert basic_strategy_action(16, False, 9) == "surrender"
     assert basic_strategy_action(16, False, 11) == "surrender"
     assert basic_strategy_action(15, False, 10) == "surrender"
-    # Hard 15 hits against 7-9; ten and ace are surrender cells.
+    # Hard 15 hits against 7-9 and against an ace (S17); only the ten surrenders.
     assert basic_strategy_action(15, False, 7) == "hit"
     assert basic_strategy_action(15, False, 8) == "hit"
     assert basic_strategy_action(15, False, 9) == "hit"
-    assert basic_strategy_action(15, False, 11) == "surrender"
+    assert basic_strategy_action(15, False, 11) == "hit"
     # Hard 17 stands; the surrender set is exactly the late-surrender set.
     assert basic_strategy_action(17, False, 11) == "stand"
     # Doubling range for hard totals.
