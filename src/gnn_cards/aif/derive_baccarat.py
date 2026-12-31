@@ -62,7 +62,10 @@ BACCARAT_DIMS: Final[ModelDims] = ModelDims(
 # Card values are totals modulo ten: 10, J, Q, K count as zero.
 _CARD_VALUES: Final[tuple[int, ...]] = tuple(range(10))
 _EIGHT_DECK_SHOE: Final[tuple[int, ...]] = (128,) + (32,) * 9
-_INFINITE_SHOE: Final[tuple[int, ...]] = (1,) * 10
+# Rank frequencies of a standard deck, drawn with replacement: four of every
+# thirteen ranks count as zero, so the zero value carries weight 4 and each
+# other value weight 1.
+_INFINITE_SHOE: Final[tuple[int, ...]] = (4,) + (1,) * 9
 
 _BANKER: Final = 0
 _PLAYER: Final = 1
