@@ -29,6 +29,16 @@ def test_zone_validation() -> None:
         Zone(id="hand", capacity=-1)
 
 
+def test_zone_capacity_rejects_bool() -> None:
+    """Capacity is a card count. True/False must not be stored as 1/0."""
+    with pytest.raises(ValueError, match="capacity"):
+        Zone(id="hand", capacity=True)
+    with pytest.raises(ValueError, match="capacity"):
+        Zone(id="hand", capacity=False)
+    assert Zone(id="hand", capacity=0).capacity == 0
+    assert Zone(id="hand", capacity=1).capacity == 1
+
+
 def test_zone_accessors_and_copies() -> None:
     zone = Zone(id="hand", owner=0, visibility={0: "all"}, cards=(2, 0, 7))
     assert zone.count == 3
