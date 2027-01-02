@@ -1,0 +1,12 @@
+{
+  "schema": "aii-readiness/v1",
+  "repo": "ActiveInferenceInstitute/Active_Cardference",
+  "tier": "python-library",
+  "standard_version": "1.1.0",
+  "default_branch": "main",
+  "baseline": {
+    "commit": "a26ad380a2aeea62ee224e6ef712cb9cda90119f",
+    "measured_at": "2027-01-01"
+  },
+  "waivers": []
+}
