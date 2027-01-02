@@ -84,8 +84,12 @@ class Zone:
             raise ValueError(f"owner must be a non-negative player index, got {self.owner!r}")
         if self.ordering not in _ORDERINGS:
             raise ValueError(f"unsupported ordering: {self.ordering!r}")
-        if self.capacity is not None and self.capacity < 0:
-            raise ValueError("capacity must be non-negative")
+        if self.capacity is not None and (
+            isinstance(self.capacity, bool)
+            or not isinstance(self.capacity, int)
+            or self.capacity < 0
+        ):
+            raise ValueError("capacity must be a non-negative int")
         cards = tuple(self.cards)
         if len(set(cards)) != len(cards):
             raise ValueError(f"zone {self.id!r} holds duplicate card instances")
